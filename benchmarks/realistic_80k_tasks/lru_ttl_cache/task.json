@@ -1,0 +1,1 @@
+{"id": "lru_ttl_cache", "title": "LRU eviction and TTL expiry", "core": true, "musts": ["lru_by_access", "ttl_with_clock", "len_excludes_expired", "stats_exact", "stdlib_only"]}

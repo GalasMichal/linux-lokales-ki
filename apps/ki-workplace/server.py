@@ -68,6 +68,8 @@ VIDEO_MODEL_FILES = {
     "vae": COMFY_MODELS / "vae" / "wan2.2_vae.safetensors",
 }
 ALLOWED_SIZES = {512, 768, 1024}
+# Text-to-image only: 9:16 / 16:9 for Shorts at ~1 MP, same pixel budget as 1024x1024.
+ALLOWED_IMAGE_PAIRS = {(768, 1344), (1344, 768)}
 ALLOWED_VIDEO_SIZES = {(704, 1280), (1280, 704), (480, 832), (832, 480)}
 ALLOWED_VIDEO_LENGTHS = {49, 81}
 MAX_PROMPT_CHARS = 4000
@@ -183,8 +185,8 @@ def parse_image_request(data: Any) -> dict[str, Any]:
     except (TypeError, ValueError) as exc:
         raise AppError("Breite, Höhe und Seed müssen ganze Zahlen sein.") from exc
 
-    if width not in ALLOWED_SIZES or height not in ALLOWED_SIZES:
-        raise AppError("Erlaubte Bildgrößen sind 512, 768 oder 1024 Pixel.")
+    if (width, height) not in ALLOWED_IMAGE_PAIRS and (width not in ALLOWED_SIZES or height not in ALLOWED_SIZES):
+        raise AppError("Erlaubte Bildgrößen sind 512, 768 oder 1024 Pixel, oder 768x1344 / 1344x768.")
     if not 0 <= seed <= 18_446_744_073_709_551_615:
         raise AppError("Der Seed liegt außerhalb des erlaubten Bereichs.")
 

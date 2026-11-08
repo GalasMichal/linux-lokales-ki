@@ -1,0 +1,1 @@
+{"id": "inventory_reserve", "title": "Stock reservations and atomic orders", "core": true, "musts": ["atomic_orders", "never_negative", "error_hierarchy", "release_unknown_keyerror", "stdlib_only"]}

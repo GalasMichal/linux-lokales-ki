@@ -1,0 +1,94 @@
+{
+  "ts": "2026-11-08T23:20:27+0100",
+  "task": "room_booking",
+  "title": "Room booking overlaps and free slots",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "2ae06f28-8dbf-4732-93ef-4e677e220dae",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/room_booking-r2",
+  "elapsed_s": 31.48,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": ")\n>       s.book(\"A\", 600, 630)\n\ntest_visible.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <scheduler.Scheduler object at 0x7f1756fc4410>, room = 'A', start = 600\nend = 630\n\n    def book(self, room: str, start: int, end: int) -> None:\n        items = self.bookings.setdefault(room, [])\n        items.append((start, end))\n        for other in items[:-1]:\n            if overlaps(other, (start, end)):\n>               raise Conflict(room)\nE               scheduler.Conflict: A\n\nscheduler.py:17: Conflict\n=========================== short test summary info ============================\nFAILED test_visible.py::test_back_to_back - scheduler.Conflict: A\nFAILED test_visible.py::test_free_slots_sorted_and_merged - scheduler.Conflic...\n2 failed in 0.03s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "============\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/room_booking/hidden/test_musts.py::test_conflict_and_state_unchanged\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/room_booking/hidden/test_musts.py::test_invalid[600-600]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/room_booking/hidden/test_musts.py::test_invalid[700-600]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/room_booking/hidden/test_musts.py::test_rooms_independent\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/room_booking/hidden/test_musts.py::test_clip_and_full_day\n5 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: find \"/srv/ai/workspaces/flint-realistic-20261108/quality-final11/room_booking-r2\" -type f | head -50 && echo \"---\" && ls -la \"/srv/ai/workspaces/flint-realistic-20261108/quality-final11/room_booking-r2\"",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 4,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14386
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24530,
+      "swap_used_mib": 4279
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 6.5,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

@@ -1,0 +1,1 @@
+{"id": "business_days", "title": "Business day math for SLA due dates", "core": true, "musts": ["half_open_count", "holidays", "end_before_start", "add_negative_and_zero", "stdlib_only"]}

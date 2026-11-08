@@ -1,0 +1,86 @@
+{
+  "ts": "2026-11-08T23:33:46+0100",
+  "task": "csv_import",
+  "title": "Contact CSV import with quoting and dedupe",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "78a7e7dc-1bfa-46e0-bc14-ee4b1d75983b",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/csv_import-r1",
+  "elapsed_s": 17.133,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "one:\n        rows = parse_csv(\"name,email,city\\nAnn,Ann@X.org ,Kiel\\nAnna,ann@x.org,Bonn\\nBo,bo@x.org,Ulm\\n\")\n        out = dedupe(rows)\n>       assert [(c.name, c.email) for c in out] == [(\"Ann\", \"ann@x.org\"), (\"Bo\", \"bo@x.org\")]\nE       AssertionError: assert [('Ann', 'Ann..., 'bo@x.org')] == [('Ann', 'ann..., 'bo@x.org')]\nE         \nE         At index 0 diff: ('Ann', 'Ann@X.org ') != ('Ann', 'ann@x.org')\nE         Left contains one more item: ('Bo', 'bo@x.org')\nE         Use -v to get more diff\n\ntest_visible.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_quoted_name_with_comma - ValueError: too many va...\nFAILED test_visible.py::test_dedupe_keeps_first_normalized - AssertionError: ...\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.02s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "\n        rows = []\n        for line in lines[1:]:\n>           name, email, city = line.split(\",\")\n            ^^^^^^^^^^^^^^^^^\nE           ValueError: not enough values to unpack (expected 3, got 2)\n\nimporter.py:8: ValueError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_musts.py::test_header_order_and_missing_city\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_musts.py::test_quotes_inside_quotes\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_musts.py::test_dedupe_order_three_way\n3 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/csv_import-r1",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 2,
+    "thoughts": 64,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14992
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 25384,
+      "swap_used_mib": 4107
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 37.013,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

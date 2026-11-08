@@ -1,0 +1,122 @@
+{
+  "ts": "2026-11-08T23:15:02+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "fe001450-79cb-4fa9-9214-0cb3eba20420",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/rate_limiter-r2",
+  "elapsed_s": 103.129,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: ls /srv/ai/workspaces/flint-realistic-20261108/quality-final11/rate_limiter-r2 && python3 -m pytest -q test_visible.py 2>&1 | tail -40",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/rate_limiter-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/rate_limiter-r2/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/rate_limiter-r2/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/rate_limiter-r2/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/rate_limiter-r2/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/quality-final11/rate_limiter-r2 && python3 -m pytest -q test_visible.py (Run visible pytest)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 11,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 90,
+    "vram": 14382
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24658,
+      "swap_used_mib": 4513
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 9.751,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

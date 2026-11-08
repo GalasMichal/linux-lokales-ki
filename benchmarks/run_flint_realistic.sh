@@ -29,6 +29,8 @@ VARIANTS=(
   "flint-think-v2 bench-flint-64k-think medium"
   "flint-think-strict bench-flint-64k-think medium"
   "quality-strict local-quality none"
+  "flint-final11 bench-flint-64k-think medium"
+  "quality-final11 local-quality none"
 )
 [[ -n "${ONLY_VARIANT:-}" ]] && VARIANTS=("$(printf '%s\n' "${VARIANTS[@]}" | grep "^$ONLY_VARIANT ")")
 

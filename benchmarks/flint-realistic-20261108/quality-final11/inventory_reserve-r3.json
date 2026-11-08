@@ -1,0 +1,138 @@
+{
+  "ts": "2026-11-08T22:26:22+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "124b2f6f-b47a-4549-a8cd-0d083e9c8c33",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/inventory_reserve-r3",
+  "elapsed_s": 219.179,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "fStock):\n            place_order(s, [(\"a\", 2), (\"a\", 2)])\n>       assert s.available(\"a\") == 3\nE       AssertionError: assert 1 == 3\nE        +  where 1 = available('a')\nE        +    where available = <stock.Stock object at 0x7f430e464410>.available\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py:23: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_atomic_failure\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_same_sku_twice_in_order\n2 failed, 4 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in flint-realistic-20261108/quality-final11/inventory_reserve-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/inventory_reserve-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/inventory_reserve-r3/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:write_file,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/flint-realistic-20261108/quality-final11/inventory_reserve-r3' && python3 -m pytest -q test_visible.py (Run visible pytest)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/flint-realistic-20261108/quality-final11/inventory_reserve-r3' && python3 -m pytest -q test_visible.py (Re-run visible pytest)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 7,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 7,
+    "tools": 15,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14382
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24220,
+      "swap_used_mib": 3840
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 4.112,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

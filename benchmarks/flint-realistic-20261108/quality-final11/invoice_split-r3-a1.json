@@ -1,0 +1,146 @@
+{
+  "ts": "2026-11-08T22:40:49+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "373958a0-cb3f-4989-8b4b-22528494d6fd",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/invoice_split-r3",
+  "elapsed_s": 419.789,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:read_file,write_file,edit,run_shell_command,list_dir,glob,grep_search",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la \"/srv/ai/workspaces/flint-realistic-20261108/quality-final11/invoice_split-r3\"",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd \"/srv/ai/workspaces/flint-realistic-20261108/quality-final11/invoice_split-r3\" && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 10,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 10,
+    "tools": 17,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14382
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24689,
+      "swap_used_mib": 4430
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 5.073,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

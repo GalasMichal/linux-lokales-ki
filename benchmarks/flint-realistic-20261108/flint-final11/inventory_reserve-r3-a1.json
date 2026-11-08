@@ -1,0 +1,138 @@
+{
+  "ts": "2026-11-08T23:43:36+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "781f43d0-7712-40be-a52d-0982f03be71c",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/inventory_reserve-r3",
+  "elapsed_s": 91.85,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/flint-final11/inventory_reserve-r3 -type f | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r3/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-final11/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-final11/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: pwd; ls",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q /srv/ai/workspaces/flint-realistic-20261108/flint-final11/inventory_reserve-r3/test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 6,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 15,
+    "thoughts": 2310,
+    "n_gen": 0,
+    "gpu_util": 76,
+    "vram": 15006
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 26018,
+      "swap_used_mib": 4010
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 4.068,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

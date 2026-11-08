@@ -1,0 +1,82 @@
+{
+  "ts": "2026-11-08T22:55:18+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "b7201931-f277-4841-8522-352566fcb911",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/lru_ttl_cache-r1",
+  "elapsed_s": 21.986,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "9be0>)\n\ntest_visible.py:18: AssertionError\n_______________________________ test_ttl_expiry ________________________________\n\n    def test_ttl_expiry() -> None:\n        clk = Clock()\n        c = Cache(maxsize=5, ttl=10, clock=clk)\n        c.set(\"k\", \"v\")\n        clk.t = 9.9\n        assert c.get(\"k\") == \"v\"\n        clk.t = 10.0\n>       assert c.get(\"k\") is None\nE       AssertionError: assert 'v' is None\nE        +  where 'v' = get('k')\nE        +    where get = <cache.Cache object at 0x7f1b34478410>.get\n\ntest_visible.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_lru_by_access - AssertionError: assert ('a' in <...\nFAILED test_visible.py::test_ttl_expiry - AssertionError: assert 'v' is None\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "ic_80k_tasks/lru_ttl_cache/hidden/test_musts.py:53: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_update_does_not_evict_and_refreshes\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_set_resets_ttl_and_len_excludes_expired\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_stats_exact\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_bad_maxsize\n4 failed, 3 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 1,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14382
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24763,
+      "swap_used_mib": 4515
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 4.202,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

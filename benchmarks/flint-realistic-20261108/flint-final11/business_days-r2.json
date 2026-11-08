@@ -1,0 +1,118 @@
+{
+  "ts": "2026-11-08T23:26:59+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "cae52e5a-2195-41e3-bdbe-70a8224ed1db",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/business_days-r2",
+  "elapsed_s": 75.518,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/business_days-r2",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/flint-realistic-20261108/flint-final11/business_days-r2/**'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/business_days-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "Edit",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-final11/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/flint-final11/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd \"/srv/ai/workspaces/flint-realistic-20261108/flint-final11/business_days-r2\" && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 10,
+    "thoughts": 2402,
+    "n_gen": 0,
+    "gpu_util": 77,
+    "vram": 15000
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 25580,
+      "swap_used_mib": 4410
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 24.268,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL       ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    Stopping..."
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

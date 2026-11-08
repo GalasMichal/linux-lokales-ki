@@ -1,0 +1,1 @@
+{"id": "json_patch", "title": "JSON Patch subset with pointer escaping", "core": true, "musts": ["no_input_mutation", "pointer_unescape_order", "list_append_dash", "atomic_patch", "stdlib_only"]}

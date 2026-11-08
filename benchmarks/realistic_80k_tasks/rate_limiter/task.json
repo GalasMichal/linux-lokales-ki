@@ -1,0 +1,2 @@
+{"id": "rate_limiter", "title": "Token bucket refill and per-key limits", "core": true,
+ "musts": ["injected_clock", "cap_at_capacity", "cost_validation", "per_key_isolation", "stdlib_only"]}

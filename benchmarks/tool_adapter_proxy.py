@@ -39,9 +39,9 @@ PARAM_ALIASES = {
     "file_path": ("path", "filepath", "filename", "file", "target_file"),
     "absolute_path": ("path", "file_path", "filepath"),
     "old_string": ("old_str", "old", "old_text", "search"),
-    "new_string": ("new_str", "new", "new_text", "replacement"),
+    "new_string": ("new_str", "new", "new_text", "replacement", "file_str", "edit_text", "edit_string"),
     "command": ("cmd", "script", "commands"),
-    "content": ("text", "contents", "file_text", "data"),
+    "content": ("text", "contents", "file_text", "data", "file_plain"),
     "path": ("dir", "directory", "dir_path", "folder"),
     "pattern": ("query", "regex", "glob"),
 }
@@ -87,6 +87,12 @@ def map_args(args: dict, schema: dict, core: bool = False) -> dict:
     if not props or not isinstance(args, dict):
         return args
     out = dict(args)
+    # Single-entry multi-edit list (`edits: [{old_str, new_str}]`) flattens into one edit.
+    edits = out.get("edits")
+    if "old_string" in props and isinstance(edits, list) and len(edits) == 1 and isinstance(edits[0], dict):
+        out.pop("edits")
+        for key, value in edits[0].items():
+            out.setdefault(key, value)
     # Shell working dir: Qwen's `directory` is workspace-relative, so prefix a cd instead.
     if "command" in props and isinstance(out.get("command"), str):
         for key in WORKDIR_KEYS:

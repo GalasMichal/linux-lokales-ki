@@ -1,0 +1,114 @@
+{
+  "ts": "2026-11-08T22:14:19+0100",
+  "task": "csv_import",
+  "title": "Contact CSV import with quoting and dedupe",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "43192587-bb65-4ed0-b0cb-077d710eb19a",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/csv_import-r1",
+  "elapsed_s": 94.856,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".....                                                                    [100%]\n5 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob,write_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in flint-realistic-20261108/quality-final11/csv_import-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/csv_import-r1/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/csv_import-r1/model.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/csv_import-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/csv_import-r1/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/quality-final11/csv_import-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 9,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 90,
+    "vram": 14453
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24354,
+      "swap_used_mib": 3896
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 4.162,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

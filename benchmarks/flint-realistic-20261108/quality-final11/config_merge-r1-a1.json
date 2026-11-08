@@ -1,0 +1,122 @@
+{
+  "ts": "2026-11-08T22:09:46+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "3883f21f-7477-4259-bfd8-42f47c6cca36",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/config_merge-r1",
+  "elapsed_s": 219.672,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,glob,edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/flint-realistic-20261108/quality-final11/config_merge-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/config_merge-r1/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/config_merge-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/quality-final11/config_merge-r1 && python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/quality-final11/config_merge-r1 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 11,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 80,
+    "vram": 14620
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 18692,
+      "swap_used_mib": 5544
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 37.972,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL       ",
+        "local-quality:latest    bb8caefbec9e    20 GB    49%/51% CPU/GPU    65536      llamacpp    Stopping..."
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

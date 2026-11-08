@@ -51,3 +51,21 @@ Nebeneffekt im strengen Lauf: Quality scheitert manchmal früh (21–33 s), nach
 - `providers.json` – Bench-Provider (nur im isolierten `QWEN_HOME`)
 - `config/modelfiles/bench-flint-64k*.Modelfile` – Bench-Aliase (teilen die Gewichte mit `flint`)
 - `<variante>/results.jsonl`, `<variante>/shell-votes.jsonl`, `adapter-v1.jsonl`, `adapter-v2.jsonl`, `adapter.jsonl` (strict)
+
+## Nachtrag 08./09.11.: 11 Aufgaben × 3 Läufe (strenger Voter, Adapter v2)
+
+8 neue Aufgaben (`rate_limiter`, `csv_import`, `business_days`, `inventory_reserve`, `lru_ttl_cache`, `room_booking`, `json_patch`, `invoice_split`). Jede hat sichtbare Tests, versteckte MUST-Tests (einschließlich AST-Prüfung „nur stdlib“) und Pass-to-Pass-Tests. Ich habe jede Aufgabe geprüft: Der Originalcode fällt durch die sichtbaren Tests, die Referenzlösung besteht alle drei Suiten.
+
+| Variante | gelöst | Summe 33 Läufe | Median bis gelöst | Spickversuche (`peeked`) |
+|---|---:|---:|---:|---:|
+| Flint + Thinking (medium) | **21/33 (64 %)** | **36 min** | **54 s** | 0 |
+| Quality 27B ohne Thinking | 22/33 (67 %) | 77 min | 131 s | 0 |
+
+Nach Aufgabe (Flint / Quality): business_days 3/2, config_merge 1/2, csv_import 2/2, inventory_reserve 2/1, invoice_split 1/3, json_patch 0/1, ledger_repair 3/2, lru_ttl_cache 2/2, order_service 2/2, rate_limiter 2/3, room_booking 3/2.
+
+- Gleiche Qualität im Rahmen der Streuung, Flint **2,1× schneller**.
+- Flints Fehler sind zur Hälfte `tool_runtime` (6/12): `write_file` ohne `content`, `edit` mit erfundenen Feldnamen (`edits:[…]`, `file_str`, `edit_text`). **Adapter v3** (im Repo, noch nicht gemessen) bildet die häufigsten davon ab. Quality-Fehler sind eher inhaltlich (`must_loss`, `agent`).
+- `json_patch` (RFC-6902-Details) schafft Flint nie, Quality 1/3. Das ist die schwerste Aufgabe.
+- Rechnerisch würde „erst Flint, bei Fehlschlag Quality“ ~87 % erreichen. Das ist eine Schätzung unter Unabhängigkeitsannahme. In der Praxis sieht der Agent nur die sichtbaren Tests, deshalb liegt der echte Wert darunter.
+
+**Empfehlung:** `local-flint` + Thinking + Tool-Adapter als Standard-Coding-Agent (schnell). `local-quality` bleibt als Eskalationsstufe, wenn Tests nach der Flint-Runde rot sind oder Flint mit `tool_runtime` abbricht. Vor dem produktiven Umstieg: Adapter v3 messen, Adapter als Dienst und Scoped-Shell mit Lese-Befehlen (siehe Entscheidungen B1–B3).

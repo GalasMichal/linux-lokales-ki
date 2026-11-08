@@ -1,0 +1,150 @@
+{
+  "ts": "2026-11-09T00:00:45+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "914ade8d-4d16-4782-a649-32ad2bf009d5",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/lru_ttl_cache-r1",
+  "elapsed_s": 107.493,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "5be0>)\n\ntest_visible.py:18: AssertionError\n_______________________________ test_ttl_expiry ________________________________\n\n    def test_ttl_expiry() -> None:\n        clk = Clock()\n        c = Cache(maxsize=5, ttl=10, clock=clk)\n        c.set(\"k\", \"v\")\n        clk.t = 9.9\n        assert c.get(\"k\") == \"v\"\n        clk.t = 10.0\n>       assert c.get(\"k\") is None\nE       AssertionError: assert 'v' is None\nE        +  where 'v' = get('k')\nE        +    where get = <cache.Cache object at 0x7f7642cb4410>.get\n\ntest_visible.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_lru_by_access - AssertionError: assert ('a' in <...\nFAILED test_visible.py::test_ttl_expiry - AssertionError: assert 'v' is None\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "ic_80k_tasks/lru_ttl_cache/hidden/test_musts.py:53: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_update_does_not_evict_and_refreshes\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_set_resets_ttl_and_len_excludes_expired\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_stats_exact\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_bad_maxsize\n4 failed, 3 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/flint-final11/lru_ttl_cache-r1 -type f -name \"*.py\" | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/lru_ttl_cache-r1/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/lru_ttl_cache-r1/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/lru_ttl_cache-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/flint-realistic-20261108/flint-final11/lru_ttl_cache-r1 && python3 -m pytest -q test_visible.py 2>&1 | tail -30",
+      "status": "completed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: pwd && ls -la && python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: echo hello && pwd",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | cat",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | cat",
+      "status": "completed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 10,
+  "peeked": false,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 18,
+    "thoughts": 4578,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 15006
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24957,
+      "swap_used_mib": 3801
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 44.678,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

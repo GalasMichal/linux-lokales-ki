@@ -223,3 +223,9 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
 - Flint braucht den Tool-Adapter (`benchmarks/tool_adapter_proxy.py`): eigene Toolnamen/Parameter (`shell`, `path`, `workdir`).
 - **Bug behoben:** `night_scoped_shell.is_shell_item` hat jeden Shell-Befehl als `non_shell` freigegeben (auch Oktober-Läufe). Jetzt streng, Selbsttest 17/17.
 - Kein Produktiv-Cutover. `~/.qwen/settings.json` unverändert. Nächster Schritt: mehr Aufgaben, dann Entscheidung über `local-flint` als Supervisor.
+
+## 2026-11-09 — 11-Aufgaben-Vergleich, Short-Video-Pipeline (nur Vorschlag)
+
+- 11 Realistic-Aufgaben × 3: Flint + Thinking **21/33** in 36 min, `local-quality` **22/33** in 77 min. Keine `peeked`-Läufe. Vorschlag: Flint Standard, Quality Eskalation. Wartet auf Mikes Entscheidung.
+- Neu `apps/short-video/make_short.py` (Storyboard → Piper → FLUX → Wan-Clips → ASS-Untertitel → 1080×1920). Kein Dienst, nur CLI.
+- `ki-tts` (OpenAI-Route) und Hochformat im Arbeitsplatz nur im Repo, **nicht ausgerollt**. Offene Punkte: `docs/MORGEN_ENTSCHEIDUNGEN_2026-11-09.md`.

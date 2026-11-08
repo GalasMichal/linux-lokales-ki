@@ -1,0 +1,142 @@
+{
+  "ts": "2026-11-08T23:41:56+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "6a2db276-7741-4b65-a4e6-788c4a051240",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/inventory_reserve-r2",
+  "elapsed_s": 113.452,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "                        [100%]\n=================================== FAILURES ===================================\n____________________________ test_release_restores _____________________________\n\n    def test_release_restores() -> None:\n        s = Stock()\n        s.add(\"pear\", 1)\n        rid = s.reserve(\"pear\", 1)\n        assert s.available(\"pear\") == 0\n        s.release(rid)\n>       assert s.available(\"pear\") == 1\nE       AssertionError: assert 2 == 1\nE        +  where 2 = available('pear')\nE        +    where available = <stock.Stock object at 0x7f7056dc4410>.available\n\ntest_visible.py:22: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_release_restores - AssertionError: assert 2 == 1\n1 failed, 2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "fStock):\n            place_order(s, [(\"a\", 2), (\"a\", 2)])\n>       assert s.available(\"a\") == 3\nE       AssertionError: assert 5 == 3\nE        +  where 5 = available('a')\nE        +    where available = <stock.Stock object at 0x7f81326fc410>.available\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py:23: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_atomic_failure\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_same_sku_twice_in_order\n2 failed, 4 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/flint-realistic-20261108/flint-final11/inventory_reserve-r2/**'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-final11/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-final11/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-final11/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 6,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 16,
+    "thoughts": 3734,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14992
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 26014,
+      "swap_used_mib": 4011
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 3.976,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

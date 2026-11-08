@@ -3,11 +3,15 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
+import re
+import shutil
 import subprocess
 import tempfile
 import uuid
+import wave
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +31,11 @@ LANG_VOICES: dict[str, str] = {
     "tr": "tr_TR-dfki-medium",
 }
 
-MAX_TEXT_CHARS = 500
+# Long narration (e.g. a 60 s short) is split into sentence chunks for Piper.
+MAX_TEXT_CHARS = 5000
+CHUNK_CHARS = 400
+# OpenAI voice names (Open WebUI default "alloy") fall back to German.
+DEFAULT_LANG = "de"
 
 
 class AppError(Exception):
@@ -61,28 +69,108 @@ def parse_synthesize(body: dict[str, Any]) -> tuple[str, str]:
     return text, lang
 
 
-def synthesize_wav(text: str, lang: str) -> bytes:
+def split_text(text: str, limit: int = CHUNK_CHARS) -> list[str]:
+    """Split on sentence ends; hard-wrap on spaces only when one sentence is longer than limit."""
+    chunks: list[str] = []
+    current = ""
+    for sentence in re.split(r"(?<=[.!?…])\s+", text.strip()):
+        while len(sentence) > limit:
+            cut = sentence.rfind(" ", 0, limit)
+            cut = cut if cut > 0 else limit
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.append(sentence[:cut].strip())
+            sentence = sentence[cut:].strip()
+        if current and len(current) + 1 + len(sentence) > limit:
+            chunks.append(current)
+            current = sentence
+        else:
+            current = f"{current} {sentence}".strip()
+    if current:
+        chunks.append(current)
+    return [c for c in chunks if c]
+
+
+def parse_speed(raw: Any) -> float:
+    try:
+        speed = float(raw if raw is not None else 1.0)
+    except (TypeError, ValueError):
+        raise AppError("speed must be a number")
+    if not 0.5 <= speed <= 2.0:
+        raise AppError("speed must be between 0.5 and 2.0")
+    return speed
+
+
+def concat_wavs(parts: list[bytes]) -> bytes:
+    out = io.BytesIO()
+    with wave.open(out, "wb") as dst:
+        for i, blob in enumerate(parts):
+            with wave.open(io.BytesIO(blob), "rb") as src:
+                if i == 0:
+                    dst.setparams(src.getparams())
+                dst.writeframes(src.readframes(src.getnframes()))
+    return out.getvalue()
+
+
+def synthesize_wav(text: str, lang: str, speed: float = 1.0) -> bytes:
     if not PIPER_BIN.is_file():
         raise AppError(f"Piper binary not found: {PIPER_BIN}", 503)
     model = voice_model(lang)
+    parts = []
     with tempfile.TemporaryDirectory(prefix="ki-tts-") as tmp:
-        out = Path(tmp) / f"{uuid.uuid4().hex}.wav"
-        proc = subprocess.run(
-            [
-                str(PIPER_BIN),
-                "--model",
-                str(model),
-                "--output_file",
-                str(out),
-            ],
-            input=text.encode("utf-8"),
-            capture_output=True,
-            check=False,
-        )
-        if proc.returncode != 0 or not out.is_file():
-            detail = proc.stderr.decode("utf-8", errors="replace")[:400]
-            raise AppError(f"Piper failed: {detail or proc.returncode}", 500)
-        return out.read_bytes()
+        for chunk in split_text(text):
+            out = Path(tmp) / f"{uuid.uuid4().hex}.wav"
+            proc = subprocess.run(
+                [
+                    str(PIPER_BIN),
+                    "--model",
+                    str(model),
+                    "--length_scale",
+                    f"{1.0 / speed:.3f}",
+                    "--output_file",
+                    str(out),
+                ],
+                input=chunk.encode("utf-8"),
+                capture_output=True,
+                check=False,
+            )
+            if proc.returncode != 0 or not out.is_file():
+                detail = proc.stderr.decode("utf-8", errors="replace")[:400]
+                raise AppError(f"Piper failed: {detail or proc.returncode}", 500)
+            parts.append(out.read_bytes())
+    return concat_wavs(parts)
+
+
+def wav_to_mp3(data: bytes) -> bytes:
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise AppError("mp3 needs ffmpeg; request response_format=wav", 503)
+    proc = subprocess.run(
+        [ffmpeg, "-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-f", "mp3", "-q:a", "4", "pipe:1"],
+        input=data,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise AppError("ffmpeg mp3 encode failed", 500)
+    return proc.stdout
+
+
+def parse_openai_speech(body: dict[str, Any]) -> tuple[str, str, float, str]:
+    """OpenAI /v1/audio/speech: `voice` is a language code (de, en, …); unknown names use DEFAULT_LANG."""
+    text = body.get("input")
+    if not isinstance(text, str) or not text.strip():
+        raise AppError("input must be a non-empty string")
+    text = text.strip()
+    if len(text) > MAX_TEXT_CHARS:
+        raise AppError(f"input must be at most {MAX_TEXT_CHARS} characters")
+    voice = str(body.get("voice") or DEFAULT_LANG).strip().lower()[:2]
+    lang = voice if voice in LANG_VOICES else DEFAULT_LANG
+    fmt = str(body.get("response_format") or "mp3").lower()
+    if fmt not in ("mp3", "wav"):
+        raise AppError("response_format must be mp3 or wav")
+    return text, lang, parse_speed(body.get("speed")), fmt
 
 
 async def api_status(_request: web.Request) -> web.Response:
@@ -115,7 +203,21 @@ async def api_synthesize(request: web.Request) -> web.Response:
     if not isinstance(body, dict):
         raise AppError("JSON body must be an object")
     text, lang = parse_synthesize(body)
-    data = synthesize_wav(text, lang)
+    data = synthesize_wav(text, lang, parse_speed(body.get("speed")))
+    return web.Response(body=data, content_type="audio/wav")
+
+
+async def api_openai_speech(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+    except json.JSONDecodeError:
+        raise AppError("Invalid JSON body")
+    if not isinstance(body, dict):
+        raise AppError("JSON body must be an object")
+    text, lang, speed, fmt = parse_openai_speech(body)
+    data = synthesize_wav(text, lang, speed)
+    if fmt == "mp3":
+        return web.Response(body=wav_to_mp3(data), content_type="audio/mpeg")
     return web.Response(body=data, content_type="audio/wav")
 
 
@@ -131,6 +233,7 @@ def create_app() -> web.Application:
     app = web.Application(middlewares=[error_middleware])
     app.router.add_get("/api/tts/status", api_status)
     app.router.add_post("/api/tts/synthesize", api_synthesize)
+    app.router.add_post("/v1/audio/speech", api_openai_speech)
     return app
 
 

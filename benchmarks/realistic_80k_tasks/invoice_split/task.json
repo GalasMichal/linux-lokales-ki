@@ -1,0 +1,1 @@
+{"id": "invoice_split", "title": "Exact money allocation and tax rounding", "core": true, "musts": ["sum_exact", "half_up", "decimal_out", "weights_validation", "stdlib_only"]}

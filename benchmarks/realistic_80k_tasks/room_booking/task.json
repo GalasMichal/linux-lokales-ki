@@ -1,0 +1,1 @@
+{"id": "room_booking", "title": "Room booking overlaps and free slots", "core": true, "musts": ["half_open", "invalid_interval", "rooms_independent", "free_slots_merge", "failed_booking_no_change", "stdlib_only"]}

@@ -47,5 +47,8 @@
 - [x] **MiniCPM-V 4.7 Vision-Zusatz** (`local-vision`): Ollama 0.40.9, 1b-Smoke OK, Alias `local-vision` — optional später `35b-a3b` für schwere PDFs (`benchmarks/stack-20261023/SUMMARY.md`)
 - [x] **Flint `local-flint`:** Realistic-Coding 64K vs. local-quality (`benchmarks/flint-realistic-20261108/SUMMARY.md`): mit Thinking + Tool-Adapter gleichwertig, 3–4× schneller
 - [x] Shell-Voter-Bug (`non_shell` für alle Befehle) behoben, Selbsttest 17/17
-- [ ] Realistic-Aufgaben auf 10–20 erweitern, dann Entscheidung `local-flint` als Supervisor (mit Adapter)
+- [x] Realistic-Aufgaben auf 11 erweitert: Flint 21/33 (36 min) vs. Quality 22/33 (77 min)
+- [ ] Entscheidung `local-flint` als Standard-Coding-Agent + Quality als Eskalation (Mike, `docs/MORGEN_ENTSCHEIDUNGEN_2026-11-09.md` B1)
+- [ ] Adapter v3 (edits/file_str-Aliase) messen
+- [ ] Short-Video-Pipeline (`apps/short-video/`): Whisper-Untertitel, Qwen3-TTS-Backend, Formate nach Mikes Wahl
 - [ ] Produktive scoped Shell: lesende Befehle + Tests im Workspace erlauben, Sandbox, Git-Checkpoint

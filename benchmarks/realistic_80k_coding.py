@@ -184,7 +184,7 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
     before = {"mem": meminfo(), "warmup": warmup}
     t0 = time.perf_counter()
     since = time.strftime("%Y-%m-%d %H:%M:%S")
-    created = e2e.http_json("POST", "/session", {"cwd": SESSION_CWD})
+    created = scoped.create_session(SESSION_CWD)
     sid = created["sessionId"]
     if created.get("attached"):
         try:
@@ -226,6 +226,10 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
     tools = [{"name": t.get("name") or t.get("title"), "status": t.get("status")} for t in collector.tools]
     score = score_workspace(task_dir, workspace)
     tools_failed = sum(1 for t in tools if str(t.get("status")).lower() == "failed")
+    # Hidden tests live in the repo, which the agent may read. Flag runs that looked there.
+    peeked = any(
+        tok in str(t.get("name") or "") for t in tools for tok in ("/hidden", "realistic_80k_tasks", "test_musts", "test_pass_to_pass")
+    )
     report = {
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "task": task_id,
@@ -250,6 +254,7 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
         "score": score,
         "tools": tools,
         "tools_failed": tools_failed,
+        "peeked": peeked,
         "votes": len(collector.votes),
         "vote_log_tail": [],
         "prompt_error": prompt_error,
@@ -317,7 +322,7 @@ def write_status() -> None:
         "| Task | resolved | must_loss | agent |",
         "|---|---|---|---|",
     ]
-    for task in ("order_service", "config_merge", "ledger_repair"):
+    for task in (t.name for t in list_tasks()):
         v = by.get(task)
         if not v:
             lines.append(f"| {task} | — | — | — |")

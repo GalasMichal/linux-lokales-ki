@@ -1,0 +1,114 @@
+{
+  "ts": "2026-11-08T23:46:32+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "92ba7d0d-f8eb-4efd-ab8f-7d224bdd9570",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/invoice_split-r2",
+  "elapsed_s": 67.719,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "== [Decimal('33....imal('33.33')]\nE         \nE         At index 0 diff: 33.33 != Decimal('33.34')\nE         Use -v to get more diff\n\ntest_visible.py:9: AssertionError\n_______________________________ test_half_up_tax _______________________________\n\n    def test_half_up_tax() -> None:\n>       assert line_total(\"0.25\", \"0.5\") == Decimal(\"0.38\")\nE       AssertionError: assert 0.38 == Decimal('0.38')\nE        +  where 0.38 = line_total('0.25', '0.5')\nE        +  and   Decimal('0.38') = Decimal('0.38')\n\ntest_visible.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_three_way_split_sums - AssertionError: assert [3...\nFAILED test_visible.py::test_half_up_tax - AssertionError: assert 0.38 == Dec...\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "rgest_remainder\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_half_up_everywhere\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_types\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights0]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights1]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights2]\n6 failed, 2 passed in 0.04s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/invoice_split-r2",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/flint-realistic-20261108/flint-final11/invoice_split-r2/**/*'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/invoice_split-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 9,
+    "thoughts": 3024,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14992
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 25997,
+      "swap_used_mib": 3914
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 3.846,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

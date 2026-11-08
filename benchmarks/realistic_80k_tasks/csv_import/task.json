@@ -1,0 +1,1 @@
+{"id": "csv_import", "title": "Contact CSV import with quoting and dedupe", "core": true, "musts": ["header_driven", "missing_email_valueerror", "quoted_fields", "dedupe_first_normalized", "stdlib_only"]}

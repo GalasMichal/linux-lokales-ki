@@ -31,6 +31,12 @@ class ImageRequestTests(unittest.TestCase):
         with self.assertRaises(MODULE.AppError):
             MODULE.parse_image_request({"prompt": "x", "width": 2048, "height": 1024, "seed": 42})
 
+    def test_portrait_pair_allowed_for_text_to_image(self):
+        parsed = MODULE.parse_image_request({"prompt": "x", "width": 768, "height": 1344, "seed": 1})
+        self.assertEqual((parsed["width"], parsed["height"]), (768, 1344))
+        with self.assertRaises(MODULE.AppError):
+            MODULE.parse_image_request({"prompt": "x", "width": 1344, "height": 1344, "seed": 1})
+
     def test_negative_seed_is_rejected(self):
         with self.assertRaises(MODULE.AppError):
             MODULE.parse_image_request({"prompt": "x", "width": 512, "height": 512, "seed": -1})

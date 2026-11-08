@@ -1,0 +1,118 @@
+{
+  "ts": "2026-11-08T22:57:50+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e0d9672a-ad28-43ce-b6c0-2f72a57f93eb",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/lru_ttl_cache-r2",
+  "elapsed_s": 143.736,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:glob,read_file,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in flint-realistic-20261108/quality-final11/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/lru_ttl_cache-r2/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/lru_ttl_cache-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/flint-realistic-20261108/quality-final11/lru_ttl_cache-r2' && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 10,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 95,
+    "vram": 14390
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24741,
+      "swap_used_mib": 4505
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 4.099,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

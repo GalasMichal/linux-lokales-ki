@@ -1,0 +1,110 @@
+{
+  "ts": "2026-11-09T00:13:17+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "9f4782fc-a991-4e38-9a8a-3abef6e82641",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-final11/rate_limiter-r3",
+  "elapsed_s": 32.048,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "17: AssertionError\n____________________________ test_keys_are_isolated ____________________________\n\n    def test_keys_are_isolated() -> None:\n        clock = FakeClock()\n        reg = LimiterRegistry(capacity=2, refill_per_sec=0, clock=clock)\n        assert reg.allow(\"alice\", 2)\n        assert not reg.allow(\"alice\")\n>       assert reg.allow(\"bob\")\nE       AssertionError: assert False\nE        +  where False = allow('bob')\nE        +    where allow = <registry.LimiterRegistry object at 0x7f68ba09e270>.allow\n\ntest_visible.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_refill_uses_injected_clock - assert not True\nFAILED test_visible.py::test_keys_are_isolated - AssertionError: assert False\n2 failed in 0.03s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "./../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_capped_after_long_idle\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_cost_validation[0]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_cost_validation[-1]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_cost_validation[5]\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_registry_buckets_independent_over_time\n6 failed, 1 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/rate_limiter-r3",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/flint-realistic-20261108/flint-final11/rate_limiter-r3/**/*'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/rate_limiter-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/rate_limiter-r3/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-final11/rate_limiter-r3/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit",
+      "status": "failed"
+    },
+    {
+      "name": "Edit",
+      "status": "failed"
+    },
+    {
+      "name": "Edit",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 8,
+    "thoughts": 285,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14992
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 25148,
+      "swap_used_mib": 4014
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 64.675,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    14 GB    8%/92% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

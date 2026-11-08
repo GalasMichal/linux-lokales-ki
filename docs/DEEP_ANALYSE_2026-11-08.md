@@ -132,3 +132,9 @@ Zwei sinnvolle Wege, beide **optional und abschaltbar**, damit die Regel „kein
 3. Scoped Shell in die Produktion: Allowlist + Deny + Sandbox + Git-Checkpoint.
 4. Aufgaben-Set auf 10–20 erweitern, Zeit pro gelöster Aufgabe messen.
 5. Danach Ollama und Qwen Code updaten, jeweils mit dem Harness als Regressionstest.
+
+## Nachtrag 09.11.: 11 Aufgaben und Medien
+
+- Coding mit 11 Aufgaben × 3 Läufen: Flint 21/33 in 36 min, Quality 22/33 in 77 min (`benchmarks/flint-realistic-20261108/SUMMARY.md`).
+- Stimme/Bild/Video und 60-s-Short: `benchmarks/media-20261108/REPORT.md`.
+- Offene Entscheidungen: `docs/MORGEN_ENTSCHEIDUNGEN_2026-11-09.md`.

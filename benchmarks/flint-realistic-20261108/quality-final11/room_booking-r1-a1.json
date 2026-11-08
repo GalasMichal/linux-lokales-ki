@@ -1,0 +1,118 @@
+{
+  "ts": "2026-11-08T23:19:45+0100",
+  "task": "room_booking",
+  "title": "Room booking overlaps and free slots",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "841ccd8f-7cda-4324-b837-ae466f52d311",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/room_booking-r1",
+  "elapsed_s": 140.087,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,list_dir,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in flint-realistic-20261108/quality-final11/room_booking-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/room_booking-r1/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/room_booking-r1/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/room_booking-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/room_booking-r1/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/room_booking-r1/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/quality-final11/room_booking-r1] (Run the visible tests.)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 10,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14386
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24772,
+      "swap_used_mib": 4525
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 18.609,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

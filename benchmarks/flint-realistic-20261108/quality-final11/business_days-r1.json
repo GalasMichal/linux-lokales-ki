@@ -1,0 +1,134 @@
+{
+  "ts": "2026-11-08T22:01:29+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "8c23002f-b0b1-4224-a43f-1266f3baef5a",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-final11/business_days-r1",
+  "elapsed_s": 194.793,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "weekend_and_weekday() -> None:\n>       assert add_business_days(date(2026, 11, 7), 0) == date(2026, 11, 9)\nE       assert datetime.date(2026, 11, 8) == datetime.date(2026, 11, 9)\nE        +  where datetime.date(2026, 11, 8) = add_business_days(datetime.date(2026, 11, 7), 0)\nE        +    where datetime.date(2026, 11, 7) = date(2026, 11, 7)\nE        +  and   datetime.date(2026, 11, 9) = date(2026, 11, 9)\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py:30: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py::test_zero_on_weekend_and_weekday\n1 failed, 6 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,glob,run_shell_command,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in flint-realistic-20261108/quality-final11/business_days-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/business_days-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/business_days-r1/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-final11/business_days-r1/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | tail -20 [in /srv/ai/workspaces/flint-realistic-20261108/quality-final11/business_days-r1] (Run visible tests to confirm failures)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/business_days-r1/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-final11/business_days-r1/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-final11/business_days-r1/check_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 14,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 4,
+    "vram": 14340
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22541,
+      "swap_used_mib": 4927
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 7.012,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    20 GB    49%/51% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

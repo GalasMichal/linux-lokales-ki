@@ -503,11 +503,25 @@ def session_tool_names(base: str) -> list[str]:
             pass
 
 
+def create_session(cwd: str, wait_s: float = 120) -> dict:
+    """POST /session, retrying while the freshly started daemon reports daemon_runtime_starting."""
+    import quality_cutover_e2e as e2e
+
+    deadline = time.time() + wait_s
+    while True:
+        try:
+            return e2e.http_json("POST", "/session", {"cwd": cwd})
+        except RuntimeError as exc:
+            if "daemon_runtime_starting" not in str(exc) or time.time() > deadline:
+                raise
+            time.sleep(3)
+
+
 def run_probe_prompt(base: str, prompt: str, model_id: str = "local-fast(openai)") -> dict:
     import quality_cutover_e2e as e2e
 
     e2e.BASE = base
-    created = e2e.http_json("POST", "/session", {"cwd": WORKSPACE})
+    created = create_session(WORKSPACE)
     sid = created["sessionId"]
     if created.get("attached"):
         e2e.http_json("DELETE", f"/session/{sid}")
