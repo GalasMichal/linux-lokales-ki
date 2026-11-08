@@ -1,0 +1,3 @@
+# Zusatz Vision/OCR (MiniCPM-V). 1b = Smoke/leicht; für schwere PDFs später 35b-a3b.
+FROM openbmb/minicpm-v4.7:1b
+PARAMETER num_ctx 16384
