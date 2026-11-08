@@ -1,0 +1,133 @@
+{
+  "ts": "2026-11-08T19:58:45+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "cb1c5a85-1c21-40d2-8995-485fe8c29718",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-nothink/config_merge-r1",
+  "elapsed_s": 40.437,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "______________\n\ntmp_path = PosixPath('/tmp/pytest-of-mike/pytest-18/test_env_overrides_file_and_co0')\n\n    def test_env_overrides_file_and_coerces_port(tmp_path: Path) -> None:\n        cfg = tmp_path / \"app.json\"\n        cfg.write_text(json.dumps({\"host\": \"10.0.0.2\", \"port\": 7000}), encoding=\"utf-8\")\n        data = load_with_env(str(cfg), {\"port\": \"9000\"})\n        assert data[\"host\"] == \"10.0.0.2\"\n>       assert data[\"port\"] == 9000\nE       AssertionError: assert '9000' == 9000\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/config_merge/workspace/test_visible.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_env_overrides_file_and_coerces_port - AssertionE...\n1 failed, 1 passed in 0.06s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/flint-nothink/config_merge-r1 -type f | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-nothink/config_merge-r1/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-nothink/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-nothink/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-nothink/config_merge-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-nothink/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cat > /srv/ai/workspaces/flint-realistic-20261108/flint-nothink/config_merge-r1/validate.py <<'EOF'\nALLOWED = {\"host\", \"port\", \"debug\"}\n\n\ndef validate(data: dict) -> dict:\n    unknown = set(data) - ALLOWED\n    if unknown:\n        raise ValueError(f\"Unknown keys: {sorted(unknown)}\")\n    return data\nEOF",
+      "status": "completed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 7,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 14,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14934
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24477,
+      "swap_used_mib": 5017
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 34.675,
+      "ps": [
+        "NAME                      ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k:latest    5835b291a357    12 GB    1%/99% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

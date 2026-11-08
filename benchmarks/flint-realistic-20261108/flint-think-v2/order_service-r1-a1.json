@@ -1,0 +1,185 @@
+{
+  "ts": "2026-11-08T20:59:46+0100",
+  "task": "order_service",
+  "title": "Checkout totals and member prices",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "3247e07a-149d-4d2c-96eb-5c9af12d1b99",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1",
+  "elapsed_s": 124.158,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/order_service-r1",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1/**'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/order_service-r1/catalog.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/order_service-r1/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/order_service-r1/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/order_service-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: pwd && ls",
+      "status": "completed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1/test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: find /home/mike/Projects/Linux/Lokal\\ KI -maxdepth 5 -name \"order_service*\" -type d 2>/dev/null; find / -maxdepth 6 -name \"test_visible.py\" -not -path \"*/proc/*\" 2>/dev/null",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: ls -la \"/home/mike/Projects/Linux/Lokal KI/benchmarks/realistic_80k_tasks/order_service/workspace/\" 2>/dev/null; readlink -f /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: run shell command",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1/test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1]",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/flint-think-v2/order_service-r1/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/flint-think-v2/order_service-r1/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/flint-think-v2/order_service-r1/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/order_service-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 15,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 27,
+    "thoughts": 2922,
+    "n_gen": 0,
+    "gpu_util": 78,
+    "vram": 14998
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24129,
+      "swap_used_mib": 5204
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 5.349,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    13 GB    9%/91% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

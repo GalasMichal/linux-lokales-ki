@@ -1,0 +1,10 @@
+{
+  "task_ok": {
+    "config_merge": false
+  },
+  "must_pattern": {
+    "config_merge": false
+  },
+  "cutover": false,
+  "reason": "stay 64K: missing repeated core success or must-loss pattern"
+}

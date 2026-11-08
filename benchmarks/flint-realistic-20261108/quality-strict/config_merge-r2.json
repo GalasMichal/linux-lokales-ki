@@ -1,0 +1,145 @@
+{
+  "ts": "2026-11-08T21:31:34+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "c76d65bc-984e-4133-82ac-89d9368e1460",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-strict/config_merge-r2",
+  "elapsed_s": 270.126,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,list_dir,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in flint-realistic-20261108/quality-strict/config_merge-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/config_merge-r2/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/config_merge-r2/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/config_merge-r2/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/config_merge-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-strict/config_merge-r2/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-strict/config_merge-r2/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/quality-strict/config_merge-r2] (Run visible pytest suite)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/config_merge-r2/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-strict/config_merge-r2/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/quality-strict/config_merge-r2] (Run visible pytest suite)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-strict/config_merge-r2/.qwen_tmp_check.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 17,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14456
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 19514,
+      "swap_used_mib": 6324
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 21.686,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL       ",
+        "local-quality:latest    bb8caefbec9e    20 GB    50%/50% CPU/GPU    65536      llamacpp    Stopping..."
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

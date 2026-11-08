@@ -1,0 +1,149 @@
+{
+  "ts": "2026-11-08T21:45:07+0100",
+  "task": "order_service",
+  "title": "Checkout totals and member prices",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "519cdf80-11b3-4c77-b930-a3a4e98aaeb6",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-strict/order_service-r2",
+  "elapsed_s": 257.237,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:glob,edit,write_file,listdir,grep_search",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in flint-realistic-20261108/quality-strict/order_service-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/order_service-r2/catalog.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/order_service-r2/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/order_service-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: flint-realistic-20261108/quality-strict/order_service-r2/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/flint-realistic-20261108/quality-strict/order_service-r2' && python3 -m pytest -q test_visible.py (Run visible tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "votes": 8,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 8,
+    "tools": 18,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 81,
+    "vram": 14387
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 23087,
+      "swap_used_mib": 5474
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 6.701,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    20 GB    49%/51% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

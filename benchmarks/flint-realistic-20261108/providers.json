@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bench-flint-64k",
+    "name": "Bench Flint 64K (no thinking)",
+    "envKey": "OLLAMA_API_KEY",
+    "baseUrl": "http://127.0.0.1:11437/v1",
+    "generationConfig": {
+      "timeout": 600000,
+      "maxRetries": 1,
+      "contextWindowSize": 65536,
+      "extra_body": {
+        "think": false,
+        "enable_thinking": false,
+        "reasoning_effort": "none"
+      }
+    }
+  },
+  {
+    "id": "bench-flint-64k-think",
+    "name": "Bench Flint 64K (thinking medium)",
+    "envKey": "OLLAMA_API_KEY",
+    "baseUrl": "http://127.0.0.1:11437/v1",
+    "generationConfig": {
+      "timeout": 600000,
+      "maxRetries": 1,
+      "contextWindowSize": 65536,
+      "extra_body": {
+        "reasoning_effort": "medium"
+      }
+    }
+  }
+]

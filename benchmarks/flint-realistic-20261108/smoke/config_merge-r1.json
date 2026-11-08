@@ -1,0 +1,109 @@
+{
+  "ts": "2026-11-08T19:37:37+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "da716c0d-d0a7-49b1-a371-0f8195cdd016",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/smoke/config_merge-r1",
+  "elapsed_s": 39.236,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/smoke/config_merge-r1 -type f | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/smoke/config_merge-r1/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/smoke/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/smoke/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/smoke/config_merge-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/smoke/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/smoke/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/smoke/config_merge-r1 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 8,
+    "thoughts": 838,
+    "n_gen": 0,
+    "gpu_util": 87,
+    "vram": 14853
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24121,
+      "swap_used_mib": 4499
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 26.772,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    12 GB    1%/99% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

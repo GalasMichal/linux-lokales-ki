@@ -1,0 +1,14 @@
+{
+  "task_ok": {
+    "config_merge": true,
+    "ledger_repair": true,
+    "order_service": true
+  },
+  "must_pattern": {
+    "config_merge": false,
+    "ledger_repair": false,
+    "order_service": false
+  },
+  "cutover": true,
+  "reason": "core tasks repeatedly resolved, no must-loss pattern"
+}

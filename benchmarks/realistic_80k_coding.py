@@ -28,9 +28,11 @@ SESSION_CWD = "/srv/ai/workspaces"
 RUN_ROOT = Path(
     os.environ.get("R80_RUN_ROOT", "/srv/ai/workspaces/realistic-80k-20261004/runs")
 )
-CTX = 81920
-MODEL = "bench-qwen38-27b-80k"
+CTX = int(os.environ.get("R80_CTX", "81920"))
+MODEL = os.environ.get("R80_MODEL", "bench-qwen38-27b-80k")
 MODEL_ID = f"{MODEL}(openai)"
+# Session reasoning_effort; empty string leaves the provider's extra_body in charge.
+REASONING = os.environ.get("R80_REASONING", "none")
 RUNS = 3
 
 os.environ.setdefault("CBD_OUT", str(OUT))
@@ -193,14 +195,15 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
             print(f"[session-fresh] {exc}", flush=True)
     print(f"\n=== {task_id} ctx={CTX} run={run_id} a{attempt} session={sid} ===", flush=True)
     e2e.http_json("POST", f"/session/{sid}/model", {"modelId": MODEL_ID})
-    try:
-        e2e.http_json(
-            "POST",
-            f"/session/{sid}/config-option",
-            {"configId": "reasoning_effort", "value": "none", "persist": False},
-        )
-    except Exception:
-        pass
+    if REASONING:
+        try:
+            e2e.http_json(
+                "POST",
+                f"/session/{sid}/config-option",
+                {"configId": "reasoning_effort", "value": REASONING, "persist": False},
+            )
+        except Exception:
+            pass
     stop = threading.Event()
     collector = e2e.EventCollector(sid)
     thread = threading.Thread(target=e2e.sse_loop, args=(sid, collector, stop), daemon=True)
@@ -230,6 +233,7 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
         "core": bool(meta.get("core")),
         "num_ctx": CTX,
         "model": MODEL,
+        "reasoning": REASONING or "provider",
         "bench_variant": os.environ.get("R80_BENCH_VARIANT", "realistic_80k_default"),
         "protocol_file": os.environ.get("R80_PROTOCOL_FILE"),
         "run_id": run_id,

@@ -1,0 +1,121 @@
+{
+  "ts": "2026-11-08T21:14:18+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "01717d11-27f4-416b-a941-c902a9f82de6",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-think-strict/ledger_repair-r1",
+  "elapsed_s": 54.528,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/flint-think-strict/ledger_repair-r1 -type f | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-strict/ledger_repair-r1/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-strict/ledger_repair-r1/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-strict/ledger_repair-r1/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-strict/ledger_repair-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-think-strict/ledger_repair-r1/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-think-strict/ledger_repair-r1/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/flint-think-strict/ledger_repair-r1/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/flint-realistic-20261108/flint-think-strict/ledger_repair-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 11,
+    "thoughts": 737,
+    "n_gen": 0,
+    "gpu_util": 46,
+    "vram": 15044
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 23552,
+      "swap_used_mib": 5513
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 37.895,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL       ",
+        "bench-flint-64k-think:latest    5835b291a357    13 GB    9%/91% CPU/GPU    65536      llamacpp    Stopping..."
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

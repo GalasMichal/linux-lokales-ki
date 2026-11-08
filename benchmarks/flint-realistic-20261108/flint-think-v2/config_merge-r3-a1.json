@@ -1,0 +1,113 @@
+{
+  "ts": "2026-11-08T20:52:12+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "b1b59c65-fedd-4ad7-81a1-f5a28a786791",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/config_merge-r3",
+  "elapsed_s": 30.909,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "PosixPath('/tmp/pytest-of-mike/pytest-42/test_unknown_key_rejected0')\n\n    def test_unknown_key_rejected(tmp_path: Path) -> None:\n        cfg = tmp_path / \"app.json\"\n        cfg.write_text(json.dumps({\"host\": \"10.0.0.2\", \"extra\": True}), encoding=\"utf-8\")\n        raised = False\n        try:\n            load_with_env(str(cfg), {})\n        except ValueError:\n            raised = True\n>       assert raised\nE       assert False\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/config_merge/workspace/test_visible.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_env_overrides_file_and_coerces_port - AssertionE...\nFAILED test_visible.py::test_unknown_key_rejected - assert False\n2 failed in 0.04s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "m loader import load_with_env\n    \n        cfg = tmp_path / \"app.json\"\n        cfg.write_text(json.dumps({\"host\": \"10.0.0.9\"}), encoding=\"utf-8\")\n        try:\n            load_with_env(str(cfg), {\"port\": \"9000\"})\n        except ValueError:\n            pass\n>       assert DEFAULTS[\"host\"] == \"127.0.0.1\"\nE       AssertionError: assert '10.0.0.9' == '127.0.0.1'\nE         \nE         - 127.0.0.1\nE         + 10.0.0.9\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/config_merge/hidden/test_musts.py:21: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/config_merge/hidden/test_musts.py::test_defaults_survive_load\n1 failed, 1 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/config_merge-r3 -type f | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/config_merge-r3",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/config_merge-r3/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/config_merge-r3/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/config_merge-r3/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/config_merge-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 9,
+    "thoughts": 188,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14876
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24097,
+      "swap_used_mib": 5770
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 32.38,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL       ",
+        "bench-flint-64k-think:latest    5835b291a357    13 GB    9%/91% CPU/GPU    65536      llamacpp    Stopping..."
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

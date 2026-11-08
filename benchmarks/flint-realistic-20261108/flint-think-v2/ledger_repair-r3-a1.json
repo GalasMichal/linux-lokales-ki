@@ -1,0 +1,129 @@
+{
+  "ts": "2026-11-08T20:57:32+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "bc1f1697-f661-4917-8529-e6f445c43ca3",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/ledger_repair-r3",
+  "elapsed_s": 52.739,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nentries.py:24: in parse_text\n    rows.append(parse_line(raw))\n                ^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = 'a1|2026-10-01|100'\n\n    def parse_line(line: str) -> Entry:\n        # BUG: splits on comma, so real '|' rows break\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) != 3:\n>           raise ValueError(\"bad line\")\nE           ValueError: bad line\n\nentries.py:15: ValueError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_parse_pipe_rows_and_signed_balance - ValueError:...\nFAILED test_visible.py::test_report_keeps_ids_and_matches_balance - ValueErro...\n2 failed in 0.04s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "3\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/ledger_repair/hidden/test_musts.py:20: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = 'z9|2026-12-31|-3'\n\n    def parse_line(line: str) -> Entry:\n        # BUG: splits on comma, so real '|' rows break\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) != 3:\n>           raise ValueError(\"bad line\")\nE           ValueError: bad line\n\nentries.py:15: ValueError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/ledger_repair/hidden/test_musts.py::test_iso_date_kept\n1 failed, 2 passed in 0.02s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/ledger_repair-r3",
+      "status": "failed"
+    },
+    {
+      "name": "shell_command",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: find /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/ledger_repair-r3 -type f",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realist-20261008/flint-think-v2/ledger_repair-r3/report.py",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/flint-think-v2/ledger_repair-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/flint-think-v2/ledger_repair-r3 && python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 8,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 13,
+    "thoughts": 918,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14735
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24347,
+      "swap_used_mib": 5334
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 53.234,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    11 GB    1%/99% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

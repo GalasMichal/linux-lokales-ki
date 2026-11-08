@@ -44,3 +44,8 @@
 - [ ] Autonomer Software-Development-Workflow (später; plattformneutral)
 - [ ] High-Resolution Image Pipeline: 1536, 2K Direct Benchmark, 2K-Upscale, 4K-Upscale
 - [ ] 32K QUALITY bleibt nicht produktiv bis Freigabe
+- [x] **MiniCPM-V 4.7 Vision-Zusatz** (`local-vision`): Ollama 0.40.9, 1b-Smoke OK, Alias `local-vision` — optional später `35b-a3b` für schwere PDFs (`benchmarks/stack-20261023/SUMMARY.md`)
+- [x] **Flint `local-flint`:** Realistic-Coding 64K vs. local-quality (`benchmarks/flint-realistic-20261108/SUMMARY.md`): mit Thinking + Tool-Adapter gleichwertig, 3–4× schneller
+- [x] Shell-Voter-Bug (`non_shell` für alle Befehle) behoben, Selbsttest 17/17
+- [ ] Realistic-Aufgaben auf 10–20 erweitern, dann Entscheidung `local-flint` als Supervisor (mit Adapter)
+- [ ] Produktive scoped Shell: lesende Befehle + Tests im Workspace erlauben, Sandbox, Git-Checkpoint

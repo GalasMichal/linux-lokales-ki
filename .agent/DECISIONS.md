@@ -205,3 +205,21 @@ Explizite Freigabe zum kontrollierten Runtime-Update. Live vorher: Ollama 0.34.4
 - Additive Context-Probe 16/24/32K ohne schwere Artefakte; **`local-quality` bleibt 16384**. Kein Cutover.
 - Backup `/mnt/ai-archive/backups/runtime-update-20261002-084919`. `trust: false`, kein YOLO.
 - Next: Serve/Agent-E2E vor optionalem QUALITY-Context-Cutover.
+
+## 2026-10-23 — Ollama 0.40.9 + Zusatz local-vision / local-flint
+
+- Ollama **0.40.9** stable (von 0.40.3). Backup `…/live-before-0.40.9-20261023-084022`. Qwen **0.24.7**-Patches `--check` OK. `local-quality`/`local-fast` unverändert.
+- **local-vision** = MiniCPM-V 1b, num_ctx 16384 (`config/modelfiles/local-vision.Modelfile`). Vision-Smoke PASS auf 0.40.9. Schwere OCR/PDF optional später `35b-a3b`.
+- **local-flint** = Flint NVFP4, num_ctx 32768 — Alias nach Abschluss des `flint`-Pulls (Hintergrund-Job). Coding-Hauptmodell bleibt **local-quality**.
+- Beleg: `benchmarks/stack-20261023/SUMMARY.md`, `scripts/upgrade-ollama-0.40.9.sh`.
+
+## 2026-10-13 — MiniCPM-V 4.7: warten auf Ollama-Support
+
+Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches unverändert verifiziert. `openbmb/minicpm-v4.7` pullbar, Vision lädt **nicht** (`unknown projector type: minicpmv4_7` auch auf 0.40.4-rc1). **Kein** erneuter Pull bis Release Notes / Changelog explizit MiniCPM-V / `minicpmv4_7`. Dann: 1b-Bild-Smoke → optional 35b-a3b → Alias `local-vision` (Zusatz, `local-quality` bleibt Coding/PDF wie bisher). Prozedur: `benchmarks/minicpm-20261013/SUMMARY.md`, Skript `scripts/upgrade-ollama-0.40.3.sh` nur bei weiterem Ollama-Sprung.
+
+## 2026-11-08 — Flint Realistic-Coding-Vergleich + Shell-Voter-Fix
+
+- Flint + Thinking (64K, über Tool-Adapter `:11437`) gesamt **17/27** gelöst, Median ~1 min; `local-quality` **11/18**, Median 2–4 min. Ohne Thinking Flint **3/9**. Beleg `benchmarks/flint-realistic-20261108/SUMMARY.md`.
+- Flint braucht den Tool-Adapter (`benchmarks/tool_adapter_proxy.py`): eigene Toolnamen/Parameter (`shell`, `path`, `workdir`).
+- **Bug behoben:** `night_scoped_shell.is_shell_item` hat jeden Shell-Befehl als `non_shell` freigegeben (auch Oktober-Läufe). Jetzt streng, Selbsttest 17/17.
+- Kein Produktiv-Cutover. `~/.qwen/settings.json` unverändert. Nächster Schritt: mehr Aufgaben, dann Entscheidung über `local-flint` als Supervisor.

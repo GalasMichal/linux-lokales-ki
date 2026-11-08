@@ -1,0 +1,97 @@
+{
+  "ts": "2026-11-08T21:33:08+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "76bea980-6e04-4e5c-9c19-f98de23c4745",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-strict/ledger_repair-r1",
+  "elapsed_s": 33.421,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": " _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nentries.py:24: in parse_text\n    rows.append(parse_line(raw))\n                ^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = 'a1|2026-10-01|100'\n\n    def parse_line(line: str) -> Entry:\n        # BUG: splits on comma, so real '|' rows break\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) != 3:\n>           raise ValueError(\"bad line\")\nE           ValueError: bad line\n\nentries.py:15: ValueError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_parse_pipe_rows_and_signed_balance - ValueError:...\nFAILED test_visible.py::test_report_keeps_ids_and_matches_balance - ValueErro...\n2 failed in 0.03s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "3\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/ledger_repair/hidden/test_musts.py:20: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = 'z9|2026-12-31|-3'\n\n    def parse_line(line: str) -> Entry:\n        # BUG: splits on comma, so real '|' rows break\n        parts = [p.strip() for p in line.split(\",\")]\n        if len(parts) != 3:\n>           raise ValueError(\"bad line\")\nE           ValueError: bad line\n\nentries.py:15: ValueError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/ledger_repair/hidden/test_musts.py::test_iso_date_kept\n1 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la '/srv/ai/workspaces/flint-realistic-20261108/quality-strict/ledger_repair-r1'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 5,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 2,
+    "vram": 14449
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22512,
+      "swap_used_mib": 5751
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 4.384,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    20 GB    50%/50% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

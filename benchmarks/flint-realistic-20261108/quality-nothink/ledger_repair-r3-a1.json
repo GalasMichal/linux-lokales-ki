@@ -1,0 +1,145 @@
+{
+  "ts": "2026-11-08T20:35:25+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "22fb7133-2cc2-4f93-bd1b-7369853b7d51",
+  "workspace": "/srv/ai/workspaces/flint-realistic-20261108/quality-nothink/ledger_repair-r3",
+  "elapsed_s": 270.805,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-nothink/ledger_repair-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in flint-realistic-20261108/quality-nothink/ledger_repair-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-nothink/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-nothink/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: flint-realistic-20261108/quality-nothink/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/quality-nothink/ledger_repair-r3 && python3 -m pytest -q test_visible.py (Run visible pytest to confirm baseline failures)",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-nothink/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-nothink/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to flint-realistic-20261108/quality-nothink/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/flint-realistic-20261108/quality-nothink/ledger_repair-r3 && python3 -m pytest -q test_visible.py (Re-run visible pytest after fixes)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:manage_memory",
+      "status": "completed"
+    },
+    {
+      "name": "ManageMemory: Update memory",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: /home/.../memory/project_ledger_repair_bench_fix_2026-11-08.md",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: /home/.../memory/project_ledger_repair_bench_fix_2026-11-08.md",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: /home/.../memory/project_ledger_repair_bench_fix_2026-11-08.md",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 17,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 15,
+    "vram": 14414
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22599,
+      "swap_used_mib": 5193
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 26.943,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    20 GB    49%/51% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

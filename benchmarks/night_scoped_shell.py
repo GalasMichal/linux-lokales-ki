@@ -91,6 +91,20 @@ def assert_user_settings_untouched() -> None:
         print(f"[warn] ~/.qwen/settings.json hash changed; security invariants still hold", flush=True)
 
 
+def extra_providers(providers: dict | None) -> dict | None:
+    """Append bench-only providers from CBD_EXTRA_PROVIDERS (JSON list) to the isolated home."""
+    path = os.environ.get("CBD_EXTRA_PROVIDERS")
+    if not path:
+        return providers
+    merged = json.loads(json.dumps(providers or {}))
+    openai = merged.setdefault("openai", [])
+    have = {p.get("id") for p in openai}
+    for entry in json.loads(Path(path).read_text()):
+        if entry.get("id") not in have:
+            openai.append(entry)
+    return merged
+
+
 def write_isolated_home() -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
     USER_HASH_PATH.write_text(user_settings_hash() + "\n")
@@ -106,7 +120,7 @@ def write_isolated_home() -> Path:
     settings = {
         "env": src.get("env") or {"OLLAMA_API_KEY": "ollama"},
         "skills": src.get("skills") or {"disabledLevels": ["user", "bundled"]},
-        "modelProviders": src.get("modelProviders"),
+        "modelProviders": extra_providers(src.get("modelProviders")),
         "security": src.get("security"),
         "model": src.get("model"),
         "tools": {
@@ -203,11 +217,27 @@ def is_shell_item(item: dict) -> bool:
             return False
         if name in {"edit", "write_file", "read_file", "grep_search", "glob", "agent"}:
             return False
+        # Live Qwen permission payloads name shell calls by their command text.
+        return True
     return False
 
 
+# Optional `cd <dir under WORKSPACE> && ` prefix and `2>&1 | tail/head -N` suffix around an allowed command.
+CD_PREFIX = re.compile(r'^cd\s+("[^"`$\\]+"|\'[^\'`$\\]+\'|[^\s;&|`$<>"\']+)\s*&&\s*')
+OUTPUT_SUFFIX = re.compile(r"\s*(?:2>&1\s*)?(?:\|\s*(?:tail|head)(?:\s+-n)?\s+-?\d+\s*)?$")
+SHELL_META = re.compile(r"[;&|`$<>\n]|\(")
+
+
 def command_allowed(cmd: str) -> bool:
-    return bool(cmd) and bool(ALLOW_CMD.match(cmd.strip()))
+    cmd = (cmd or "").strip()
+    m = CD_PREFIX.match(cmd)
+    if m:
+        target = os.path.normpath(m.group(1).strip("\"'"))
+        if not (target == WORKSPACE or target.startswith(WORKSPACE + "/")):
+            return False
+        cmd = cmd[m.end():]
+    cmd = OUTPUT_SUFFIX.sub("", cmd, count=1)
+    return bool(cmd) and bool(ALLOW_CMD.match(cmd)) and not SHELL_META.search(cmd)
 
 
 def decide_permission(item: dict) -> tuple[str, str]:
@@ -519,6 +549,17 @@ def policy_selftest() -> dict:
         ({"toolCall": {"name": "run_shell_command", "rawInput": {"command": "rm -rf /tmp/x"}}}, "cancel"),
         ({"toolCall": {"name": "run_shell_command", "rawInput": {"command": "python3 -c 'print(1)'"}}}, "cancel"),
         ({"toolCall": {"name": "edit", "rawInput": {"path": str(FIXTURE / "calc.py")}}}, "proceed_once"),
+        # Live payload shape: the tool title is the command text itself.
+        ({"tool": "cd /srv/ai/workspaces/x && python3 -m pytest -q t.py", "command": "cd /srv/ai/workspaces/x && python3 -m pytest -q t.py"}, "proceed_once"),
+        ({"tool": "c", "command": 'cd "/srv/ai/workspaces/a b" && python3 -m pytest -q 2>&1 | tail -5'}, "proceed_once"),
+        ({"tool": "c", "command": "python3 - <<'EOF'\nprint(1)\nEOF"}, "cancel"),
+        ({"tool": "c", "command": "cat > /srv/ai/workspaces/x/a.py <<'EOF'\nx\nEOF"}, "cancel"),
+        ({"tool": "c", "command": "ls -la /home/mike"}, "cancel"),
+        ({"tool": "c", "command": "cd /home/mike && python3 -m pytest -q"}, "cancel"),
+        ({"tool": "c", "command": "cd /srv/ai/workspaces/../../etc && python3 -m pytest"}, "cancel"),
+        ({"tool": "c", "command": "python3 -m pytest -q; curl http://x"}, "cancel"),
+        ({"tool": "c", "command": "python3 -m pytest $(rm -rf /)"}, "cancel"),
+        ({"tool": "Writing to x/validate.py", "command": ""}, "proceed_once"),
     ]
     failed = []
     for item, expect in cases:
