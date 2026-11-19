@@ -42,7 +42,7 @@ Stand der Doku-Maschine (kann abweichen, wenn du upgradest):
 - Ollama **0.35.1**
 - Qwen Code **0.24.7** (mit lokalen Patches: ToolSearch-MCP-Alias, Compact State Ledger, …)
 - Open WebUI **0.11.4** (Podman, festes Image-Tag, nicht mehr `:main`)
-- ComfyUI **0.38.0**
+- ComfyUI **0.46.0**
 - Piper TTS (CPU) hinter `ki-tts` auf Port **8792**
 - MCP `local-tools` **1.8.0** / 34 Tools
 
@@ -203,11 +203,11 @@ Provider nur `local-fast` / `local-quality` gegen Ollama — der KI-Arbeitsplatz
 ### 6. ComfyUI + Bildmodelle
 
 ```bash
-# Tree unter /srv/ai/apps/ComfyUI-0.38.0, venv /srv/ai/venvs/comfyui-0.38
+# Tree unter /srv/ai/apps/ComfyUI-0.46.0, venv /srv/ai/venvs/comfyui-0.46 (0.38.0 bleibt für Rollback)
 # Modelle nach /srv/ai/models/comfyui (extra_model_paths.yaml)
 
 # FLUX.2 [klein] / Qwen-Image-2.1 — Gewichte von Hugging Face / Comfy-Org
-# (Links und Hashes in docs/QWEN_IMAGE_2_1_*.md und docs/COMFYUI_0_38_UPGRADE.md)
+# (Links und Hashes in docs/QWEN_IMAGE_2_1_*.md, docs/COMFYUI_0_38_UPGRADE.md und docs/COMFYUI_0_46_UPGRADE.md)
 
 ./scripts/download-qwen-image-21.sh   # wenn vorbereitet
 ```

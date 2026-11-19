@@ -1,0 +1,23 @@
+{
+  "image_1024": {
+    "ok": true,
+    "wall_s": 112.2,
+    "runtime_s": 109.865,
+    "error": null,
+    "file": "/mnt/ai-archive/images/inbox/2026-11-19/d1e545b7e8bc/ki_arbeitsplatz_d1e545b7e8bc_00001_.png"
+  },
+  "edit_1024": {
+    "ok": true,
+    "wall_s": 135.6,
+    "runtime_s": 133.4,
+    "error": null,
+    "file": "/mnt/ai-archive/images/inbox/2026-11-19/d96b1ad4640e/ki_arbeitsplatz_d96b1ad4640e_00001_.png"
+  },
+  "video_49f": {
+    "ok": true,
+    "wall_s": 235.7,
+    "runtime_s": 233.294,
+    "error": null,
+    "file": "/mnt/ai-archive/ki-videos/inbox/2026-11-19/4813f10ec133/wan22_4813f10ec133_00001_.mp4"
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "benchmarks/voxcpm2-20261119/audio/voxcpm2-design-de-energisch-maennlich.wav": [
+  "de",
+  "Wusstest du, dass dein eigener Computer heute Bilder, Videos und sogar Stimmen erzeugen kann, ganz ohne Cloud? In diesem Video zeige ich dir, wie ein lokaler KI-Arbeitsplatz funktioniert. Schreib mir in die Kommentare, welches Thema ich als Nächstes automatisch erstellen soll!"
+ ],
+ "benchmarks/voxcpm2-20261119/audio/voxcpm2-design-de-ruhig-weiblich.wav": [
+  "de",
+  "Wusstest du, dass dein eigener Computer heute Bilder, Videos und sogar Stimmen erzeugen kann, ganz ohne Cloud? In diesem Video zeige ich dir, wie ein lokaler KI-Arbeitsplatz funktioniert. Schreib mir in die Kommentare, welches Thema ich als Nächstes automatisch erstellen soll!"
+ ],
+ "benchmarks/voxcpm2-20261119/audio/voxcpm2-design-pl-kobieta.wav": [
+  "pl",
+  "Czy wiesz, że twój własny komputer potrafi dziś tworzyć obrazy, filmy, a nawet głosy, zupełnie bez chmury? Napisz w komentarzu, jaki temat mam przygotować następnym razem!"
+ ],
+ "benchmarks/voxcpm2-20261119/audio/voxcpm2-npc-de-zwerg-haendler.wav": [
+  "de",
+  "Na, Reisender? Drei Goldstücke für das Schwert, und keinen Kupferling weniger. Die Zombies vor dem Tor warten nicht auf Schnäppchenjäger!"
+ ],
+ "benchmarks/voxcpm2-20261119/audio/voxcpm2-clone-de.wav": [
+  "de",
+  "Willkommen zurück in der Stadt. Deine Truppen sind bereit, und die Allianz wartet auf deinen Befehl."
+ ],
+ "benchmarks/voxcpm2-20261119/audio/voxcpm2-clone-pl-crosslingual.wav": [
+  "pl",
+  "Czy wiesz, że twój własny komputer potrafi dziś tworzyć obrazy, filmy, a nawet głosy, zupełnie bez chmury? Napisz w komentarzu, jaki temat mam przygotować następnym razem!"
+ ],
+ "benchmarks/media-20261108/audio/qwen3tts-energisch-maennlich.wav": [
+  "de",
+  "Wusstest du, dass dein eigener Computer heute Bilder, Videos und sogar Stimmen erzeugen kann, ganz ohne Cloud? In diesem Video zeige ich dir, wie ein lokaler KI-Arbeitsplatz funktioniert. Schreib mir in die Kommentare, welches Thema ich als Nächstes automatisch erstellen soll!"
+ ],
+ "benchmarks/media-20261108/audio/qwen3tts-ruhig-weiblich.wav": [
+  "de",
+  "Wusstest du, dass dein eigener Computer heute Bilder, Videos und sogar Stimmen erzeugen kann, ganz ohne Cloud? In diesem Video zeige ich dir, wie ein lokaler KI-Arbeitsplatz funktioniert. Schreib mir in die Kommentare, welches Thema ich als Nächstes automatisch erstellen soll!"
+ ],
+ "benchmarks/media-20261108/audio/piper-thorsten.wav": [
+  "de",
+  "Wusstest du, dass dein eigener Computer heute Bilder, Videos und sogar Stimmen erzeugen kann, ganz ohne Cloud? In diesem Video zeige ich dir, wie ein lokaler KI-Arbeitsplatz funktioniert. Schreib mir in die Kommentare, welches Thema ich als Nächstes automatisch erstellen soll!"
+ ]
+}

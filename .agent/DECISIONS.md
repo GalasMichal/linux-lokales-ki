@@ -229,3 +229,15 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
 - 11 Realistic-Aufgaben × 3: Flint + Thinking **21/33** in 36 min, `local-quality` **22/33** in 77 min. Keine `peeked`-Läufe. Vorschlag: Flint Standard, Quality Eskalation. Wartet auf Mikes Entscheidung.
 - Neu `apps/short-video/make_short.py` (Storyboard → Piper → FLUX → Wan-Clips → ASS-Untertitel → 1080×1920). Kein Dienst, nur CLI.
 - `ki-tts` (OpenAI-Route) und Hochformat im Arbeitsplatz nur im Repo, **nicht ausgerollt**. Offene Punkte: `docs/MORGEN_ENTSCHEIDUNGEN_2026-11-09.md`.
+
+## 2026-11-19 — ComfyUI 0.46.0 produktiv
+
+- Mike hat das Update freigegeben. Parallel installiert (`/srv/ai/apps/ComfyUI-0.46.0`, venv `comfyui-0.46`), 0.38.0 bleibt für Rollback (`scripts/rollback-comfyui-0.46.0.sh`).
+- Regressionstest Bild/Edit/Video über den Arbeitsplatz: alles PASS, Zeiten und Bilder gleich. `--disable-comfy-compiler` bleibt.
+- Neu nutzbar (Modelle nicht geladen): TRELLIS.2/Pixal3D, FLUX.3, PAN 2. Beleg `docs/COMFYUI_0_46_UPGRADE.md`.
+
+## 2026-11-19 — VoxCPM2 getestet (nur Test, kein Dienst)
+
+- Mike wollte die Stimmen prüfen. VoxCPM2 in eigener venv `/srv/ai/venvs/voxcpm`, Gewichte 4,7 GB im HF-Cache.
+- RTF 0,31–0,56, ~6 GB VRAM, Whisper-WER 0 % auf DE/PL (Qwen3-TTS 2,4 %, Piper 4,8 %). Stimmdesign, NPC-Stimme und Klonen (auch DE→PL) funktionieren.
+- Noch nicht eingebaut. Höreindruck durch Mike offen. Beleg `benchmarks/voxcpm2-20261119/SUMMARY.md`.

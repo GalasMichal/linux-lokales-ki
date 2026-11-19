@@ -1,0 +1,48 @@
+{
+  "load_s": 220.5,
+  "sample_rate": 48000,
+  "cases": [
+    {
+      "case": "design-de-energisch-maennlich",
+      "audio_s": 13.1,
+      "gen_s": 5.6,
+      "rtf": 0.43,
+      "peak_vram_gb": 5.9
+    },
+    {
+      "case": "design-de-ruhig-weiblich",
+      "audio_s": 15.2,
+      "gen_s": 4.7,
+      "rtf": 0.31,
+      "peak_vram_gb": 6.0
+    },
+    {
+      "case": "design-pl-kobieta",
+      "audio_s": 11.0,
+      "gen_s": 3.4,
+      "rtf": 0.31,
+      "peak_vram_gb": 5.9
+    },
+    {
+      "case": "npc-de-zwerg-haendler",
+      "audio_s": 8.3,
+      "gen_s": 2.6,
+      "rtf": 0.31,
+      "peak_vram_gb": 5.8
+    },
+    {
+      "case": "clone-de",
+      "audio_s": 6.2,
+      "gen_s": 3.5,
+      "rtf": 0.56,
+      "peak_vram_gb": 6.3
+    },
+    {
+      "case": "clone-pl-crosslingual",
+      "audio_s": 11.0,
+      "gen_s": 3.5,
+      "rtf": 0.32,
+      "peak_vram_gb": 6.5
+    }
+  ]
+}

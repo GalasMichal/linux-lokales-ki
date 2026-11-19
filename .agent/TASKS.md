@@ -50,5 +50,6 @@
 - [x] Realistic-Aufgaben auf 11 erweitert: Flint 21/33 (36 min) vs. Quality 22/33 (77 min)
 - [ ] Entscheidung `local-flint` als Standard-Coding-Agent + Quality als Eskalation (Mike, `docs/MORGEN_ENTSCHEIDUNGEN_2026-11-09.md` B1)
 - [ ] Adapter v3 (edits/file_str-Aliase) messen
+- [x] ComfyUI 0.38 → 0.46 (19.11., Regressionstest PASS)
 - [ ] Short-Video-Pipeline (`apps/short-video/`): Whisper-Untertitel, Qwen3-TTS-Backend, Formate nach Mikes Wahl
 - [ ] Produktive scoped Shell: lesende Befehle + Tests im Workspace erlauben, Sandbox, Git-Checkpoint
