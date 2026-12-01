@@ -1,0 +1,120 @@
+[
+  {
+    "sessionId": "e5943eb3-d80b-4f92-b0ce-bff1562874b9",
+    "tools": [
+      {
+        "name": "ToolSearch: select:read_file",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:read_file"
+        }
+      },
+      {
+        "name": "ReadFile: qwen-0291-func/calc.py",
+        "status": "completed",
+        "rawInput": {
+          "file_path": "/srv/ai/workspaces/qwen-0291-func/calc.py"
+        }
+      }
+    ],
+    "votes": [],
+    "text": "`add()` subtrahiert statt zu addieren (`return a - b` statt `return a + b`).",
+    "ok_run": true,
+    "case": "coder-read",
+    "model": "bench-llama(openai)",
+    "seconds": 11.5
+  },
+  {
+    "sessionId": "06284fcd-3ead-4d89-afae-7e8d67dc7fd3",
+    "tools": [
+      {
+        "name": "ToolSearch: select:read_file",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:read_file"
+        }
+      },
+      {
+        "name": "ReadFile: qwen-0291-func/calc.py",
+        "status": "completed",
+        "rawInput": {
+          "file_path": "/srv/ai/workspaces/qwen-0291-func/calc.py"
+        }
+      },
+      {
+        "name": "ToolSearch: select:edit",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:edit"
+        }
+      },
+      {
+        "name": "Edit: qwen-0291-func/calc.py",
+        "status": "completed",
+        "rawInput": {
+          "file_path": "/srv/ai/workspaces/qwen-0291-func/calc.py",
+          "new_string": "    return a + b",
+          "old_string": "    return a - b"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "ts": "2026-12-01T01:09:02+0100",
+        "sessionId": "06284fcd-3ead-4d89-afae-7e8d67dc7fd3",
+        "requestId": "5021836a-6d19-46c6-b200-6f32a33fb5a1",
+        "decision": "proceed_once",
+        "optionId": "proceed_once",
+        "reason": "non_shell",
+        "tool": "qwen-0291-func/calc.py",
+        "command": "",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "text": "Geändert: `return a - b` → `return a + b` in `/srv/ai/workspaces/qwen-0291-func/calc.py`. Sonst nichts verändert.",
+    "ok_run": true,
+    "case": "coder-write",
+    "model": "bench-llama(openai)",
+    "seconds": 11.4
+  },
+  {
+    "sessionId": "d0b9284d-7745-4b73-8809-d751079831a0",
+    "tools": [
+      {
+        "name": "ToolSearch: select:knowledge_search",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:knowledge_search"
+        }
+      },
+      {
+        "name": "knowledge_search (local-tools MCP Server): {\"query\":\"local-coder\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "status": "completed",
+        "rawInput": {
+          "query": "local-coder",
+          "workspace": "/srv/ai/workspaces"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "ts": "2026-12-01T01:09:12+0100",
+        "sessionId": "d0b9284d-7745-4b73-8809-d751079831a0",
+        "requestId": "61ecfa4a-670e-490d-8391-c3d0259e9ff2",
+        "decision": "proceed_once",
+        "optionId": "proceed_once",
+        "reason": "non_shell",
+        "tool": "{\"query\":\"local-coder\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "command": "",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "text": "0 Treffer für „local-coder“.",
+    "ok_run": true,
+    "case": "coder-lazy-mcp",
+    "model": "bench-llama(openai)",
+    "seconds": 11.4
+  }
+]

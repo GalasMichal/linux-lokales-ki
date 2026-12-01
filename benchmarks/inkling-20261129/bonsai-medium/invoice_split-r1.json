@@ -1,0 +1,120 @@
+{
+  "ts": "2026-11-29T23:11:21+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "d2638d65-0b6c-4f62-8da6-9b1661a349a1",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/invoice_split-r1",
+  "elapsed_s": 79.375,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la \"/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/invoice_split-r1\"",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/invoice_split-r1/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/invoice_split-r1/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/invoice_split-r1/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/invoice_split-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/invoice_split-r1/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/invoice_split-r1/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/invoice_split-r1/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd \"/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/invoice_split-r1\" && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/invoice_split-r1/_must_check.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 12,
+    "thoughts": 3591,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 13106
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20451,
+      "swap_used_mib": 4234
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

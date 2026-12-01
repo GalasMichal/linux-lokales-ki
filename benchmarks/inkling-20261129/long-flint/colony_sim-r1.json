@@ -1,0 +1,106 @@
+{
+  "ts": "2026-11-29T23:53:20+0100",
+  "task": "colony_sim",
+  "title": "Survivor colony simulation (long multi-file task)",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-flint-64k-think",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "c7442569-3eee-4c65-a345-59ac8043d89e",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/long-flint/colony_sim-r1",
+  "elapsed_s": 453.655,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "....                                                                     [100%]\n4 passed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.03s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "\" in c.log\nE       AssertionError: assert 'blocked:b1' in ['starving:1', 'starving:1', 'built:b1:kitchen', 'starving:1', 'idle:b1']\nE        +  where ['starving:1', 'starving:1', 'built:b1:kitchen', 'starving:1', 'idle:b1'] = <colony.Colony object at 0x7f8094969d00>.log\n\n/srv/ai/bench-hidden/long_tasks/colony_sim/hidden/test_musts.py:149: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_musts.py::test_insufficient_is_valueerror\nFAILED ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_musts.py::test_upgrade_cost_and_max_level\nFAILED ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_musts.py::test_production_levels_inputs_and_blocked\n3 failed, 15 passed in 0.06s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-flint/colony_sim-r1",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/llamacpp-night-20261129/long-flint/colony_sim-r1/**/*.py'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-flint/colony_sim-r1/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-flint/colony_sim-r1/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-flint/colony_sim-r1/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-flint/colony_sim-r1/buildings.json",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-flint/colony_sim-r1/test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 7,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 7,
+    "tools": 7,
+    "thoughts": 2133,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14870
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 25451,
+      "swap_used_mib": 5052
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 71.727,
+      "ps": [
+        "NAME                            ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL              ",
+        "bench-flint-64k-think:latest    5835b291a357    12 GB    1%/99% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

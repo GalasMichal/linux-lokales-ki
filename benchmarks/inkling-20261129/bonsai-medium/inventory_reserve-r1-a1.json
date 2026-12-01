@@ -1,0 +1,120 @@
+{
+  "ts": "2026-11-29T23:08:26+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "8127f756-8c94-43b8-b51e-031af56a9eda",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1",
+  "elapsed_s": 90.447,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1/test_must_check.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/inventory_reserve-r1 && python3 -m pytest -q test_visible.py test_must_check.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 12,
+    "thoughts": 808,
+    "n_gen": null,
+    "gpu_util": 100,
+    "vram": 13092
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15903,
+      "swap_used_mib": 4238
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

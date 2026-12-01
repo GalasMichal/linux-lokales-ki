@@ -1,0 +1,71 @@
+{
+  "ts": "2026-11-29T23:43:21+0100",
+  "task": "colony_sim",
+  "title": "Survivor colony simulation (long multi-file task)",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e12fbed2-e963-4a57-8cf0-b8004d691fa8",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/long-inkling/colony_sim-r3",
+  "elapsed_s": 92.06,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "______ test_save_roundtrip ______________________________\n\n    def test_save_roundtrip():\n        c = make(wood=30, food=5)\n        c.start_construction(\"lumber_camp\")\n        c.start_construction(\"farm\")\n        c.tick()\n>       data = c.to_dict()\n               ^^^^^^^^^\nE       AttributeError: 'Colony' object has no attribute 'to_dict'\n\ntest_visible.py:52: AttributeError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_stockpile_cap_and_atomic_remove - AssertionError...\nFAILED test_visible.py::test_construction_costs_and_finishes - AssertionError...\nFAILED test_visible.py::test_farm_needs_workers_and_feeds_colony - AttributeE...\nFAILED test_visible.py::test_save_roundtrip - AttributeError: 'Colony' object...\n4 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 2,
+      "out": " sure your test modules/packages have valid Python names.\nTraceback:\n/usr/lib64/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/srv/ai/bench-hidden/long_tasks/colony_sim/hidden/test_musts.py:9: in <module>\n    from buildings import load_catalog, upgrade_cost\nE   ImportError: cannot import name 'upgrade_cost' from 'buildings' (/srv/ai/workspaces/llamacpp-night-20261129/long-inkling/colony_sim-r3/buildings.py)\n=========================== short test summary info ============================\nERROR ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_musts.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.05s\n"
+    },
+    "resolved": false
+  },
+  "tools": [],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 0,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 0,
+    "tools": 0,
+    "thoughts": 0,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 1383
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 25529,
+      "swap_used_mib": 4503
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

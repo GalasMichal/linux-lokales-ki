@@ -1,0 +1,16 @@
+[Unit]
+Description=local-coder: llama-server mit Inkling 2 Mini (127.0.0.1:8095, Start nur bei Bedarf durch local-coder.service)
+
+[Service]
+Type=simple
+Environment=LD_LIBRARY_PATH=/srv/ai/apps/llama.cpp-b12847/llama-b12847
+# 1.12.2026: 128K mit KV q4_0 = 12,7 GB (q8_0 = 13,7 GB passte nicht mehr, wenn der Desktop 2,7 GB belegt).
+# Nadel-Test mit q4_0 bei 192K: 3/3.
+ExecStart=/srv/ai/apps/llama.cpp-b12847/llama-b12847/llama-server \
+  -m /srv/ai/models/gguf/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf --alias local-coder \
+  -ngl 99 -fa on -c 131072 -ctk q4_0 -ctv q4_0 -np 1 --jinja --host 127.0.0.1 --port 8095
+Restart=no
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+# Kein [Install]: wird nie beim Booten gestartet, belegt die GPU nur bei Nutzung.

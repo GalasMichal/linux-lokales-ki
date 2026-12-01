@@ -1,0 +1,116 @@
+{
+  "ts": "2026-11-30T00:52:15+0100",
+  "task": "colony_sim",
+  "title": "Survivor colony simulation (long multi-file task)",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "0471bb0a-4e01-4809-9a43-a2026a437bc8",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/long-inkling-v3/colony_sim-r2",
+  "elapsed_s": 75.674,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "....                                                                     [100%]\n4 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..................                                                       [100%]\n18 passed in 0.03s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:list_agents,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in llamacpp-night-20261129/long-inkling-v3/colony_sim-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/buildings.json",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-inkling-v3/colony_sim-r2/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/long-inkling-v3/colony_sim-r2 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 11,
+    "thoughts": 2642,
+    "n_gen": null,
+    "gpu_util": 92,
+    "vram": 15188
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22310,
+      "swap_used_mib": 5081
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

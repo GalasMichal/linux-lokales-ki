@@ -8,7 +8,7 @@ Stand: 2026-11-19. Offizielle Stable `v0.46.0` vom 18.11.2026 (von 0.38.0).
 - Venv: `/srv/ai/venvs/comfyui-0.46` (Python 3.13.16, Torch 2.13.0+cu130 wie bisher; comfy-aimdo 0.6.0, comfy-kitchen 0.2.41, Frontend 1.59.6, Templates 0.11.111, transformers 5.23.0). 6,3 GB.
 - Unit: `~/.config/systemd/user/comfyui.service` → WorkingDirectory 0.46.0, Port `8188`, weiter mit `--disable-comfy-compiler`.
 - Workplace: `COMFY_INPUT = /srv/ai/apps/ComfyUI-0.46.0/input` (live und Repo). Output bleibt `/srv/ai/apps/ComfyUI/output`. Modelle/Workflows unverändert.
-- Skripte: `scripts/apply-comfyui-0.46.0.sh`, `scripts/rollback-comfyui-0.46.0.sh` (zurück auf 0.38.0, Tree + venv bleiben liegen).
+- Skripte: `scripts/apply-comfyui-0.46.0.sh`, `scripts/rollback-comfyui-0.46.0.sh` (zurück auf 0.38.0; seit 29.11. unbrauchbar, Tree + venv von 0.38 gelöscht).
 - Backup: `/mnt/ai-archive/backups/comfyui-0.46-20261119-102340/` (Unit, Workplace-`server.py`, `user/`, `pip freeze` 0.38).
 
 ## Tests (Workplace-API, gleiche Seeds, `benchmarks/comfyui-0.46-20261119/`)

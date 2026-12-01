@@ -1,0 +1,113 @@
+{
+  "ts": "2026-11-29T22:15:04+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ce8ad077-0079-4e0f-b776-e6302ae30312",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/business_days-r2",
+  "elapsed_s": 27.191,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-night-20261129/inkling-medium/business_days-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/business_days-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/business_days-r2] (Run visible pytest)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 9,
+    "thoughts": 674,
+    "n_gen": null,
+    "gpu_util": 97,
+    "vram": 14471
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 19276,
+      "swap_used_mib": 4827
+    },
+    "warmup": {
+      "ok": false,
+      "error": "HTTP Error 404: Not Found",
+      "elapsed_s": 45.981,
+      "ps": [
+        "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

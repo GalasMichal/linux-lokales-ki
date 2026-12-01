@@ -337,7 +337,7 @@ def install_voter(base: str = SERVE_BASE) -> None:
         last_key = None
         abort = None
         next_periodic = 5.0
-        deadline = time.time() + 900
+        deadline = time.time() + int(os.environ.get("CBD_TURN_TIMEOUT", "900"))
         last: dict = {}
         while time.time() < deadline:
             elapsed = round(time.perf_counter() - t0, 1)

@@ -1,0 +1,6 @@
+{"ts": "2026-12-01T00:36:55", "model": "bench-llama", "rewrites": [{"from": "bash", "to": "run_shell_command", "args_from": ["command"], "args_to": ["command"]}]}
+{"ts": "2026-12-01T00:37:02", "model": "bench-llama", "rewrites": [{"from": "read_file", "to": "read_file", "args_from": ["path"], "args_to": ["file_path"]}]}
+{"ts": "2026-12-01T01:12:02", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-01T01:16:24", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-01T01:17:40", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-01T01:18:10", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}

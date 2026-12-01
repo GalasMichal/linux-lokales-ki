@@ -1,0 +1,36 @@
+Methode Pfad                                                    soll   live   neu   
+POST   /session                                                lässt  lässt  lässt   {"cwd": "/srv/ai/workspaces"}
+POST   /session                                                lässt  lässt  lässt   {"cwd": "/srv/ai/workspaces", "modelServiceId": "local-coder(openai)"}
+POST   /session                                                SPERRT SPERRT SPERRT  {"cwd": "/srv/ai/workspaces", "modelServiceId": "coder-model(qwen-oaut
+POST   /session                                                lässt  lässt  lässt   {"cwd": "/srv/ai/workspaces", "startupConfig": {"modelServiceId": "loc
+POST   /session                                                SPERRT lässt  SPERRT  {"cwd": "/srv/ai/workspaces", "startupConfig": {"modelServiceId": "cod
+POST   /session                                                SPERRT lässt  SPERRT  {"cwd": "/srv/ai/workspaces", "approvalMode": "yolo"}
+POST   /session/abc/model                                      lässt  lässt  lässt   {"modelId": "local-fast(openai)"}
+POST   /session/abc/model                                      SPERRT SPERRT SPERRT  {"modelId": "coder-model(qwen-oauth)"}
+POST   /session/abc/approval-mode                              lässt  lässt  lässt   {"mode": "default"}
+POST   /session/abc/approval-mode                              SPERRT lässt  SPERRT  {"mode": "yolo"}
+POST   /session/abc/approval-mode                              SPERRT lässt  SPERRT  {"mode": "auto-edit", "persist": true}
+POST   /session/abc/prompt                                     lässt  lässt  lässt   {"prompt": []}
+POST   /session/abc/permission/r1                              lässt  lässt  lässt   {"outcome": {}}
+POST   /workspace/auth/provider                                SPERRT SPERRT SPERRT  
+POST   /workspace/auth/device-flow                             SPERRT SPERRT SPERRT  
+POST   /auth/subscription/flows                                SPERRT lässt  SPERRT  
+POST   /auth/subscription/model                                SPERRT lässt  SPERRT  
+POST   /auth/weixin/flows                                      SPERRT lässt  SPERRT  
+POST   /workspaces/%2Fsrv%2Fai%2Fworkspaces/auth/subscription  SPERRT lässt  SPERRT  
+POST   /workspaces//srv/ai/workspaces/auth/subscription        SPERRT lässt  SPERRT  
+POST   /workspaces//srv/ai/workspaces/settings/vision-bridge   SPERRT lässt  SPERRT  
+POST   /remote-access/enable                                   SPERRT lässt  SPERRT  
+POST   /web-shell/pairing                                      SPERRT lässt  SPERRT  
+POST   /daemon/update/prepare                                  SPERRT lässt  SPERRT  
+POST   /live/setup/install                                     SPERRT lässt  SPERRT  
+POST   /workspace/settings                                     SPERRT lässt  SPERRT  
+POST   /workspaces/x/settings/vision-bridge                    SPERRT lässt  SPERRT  
+PATCH  /workspace/models                                       SPERRT lässt  SPERRT  
+POST   /workspaces/x/models/reload                             SPERRT lässt  SPERRT  
+POST   /workspace/trust/grant                                  SPERRT lässt  SPERRT  
+POST   /session/abc/shell                                      SPERRT lässt  SPERRT  {"command": "id"}
+GET    /remote-access                                          lässt  lässt  lässt   
+GET    /workspace/providers                                    lässt  lässt  lässt   
+
+Live falsch: 20 von 33; Vorschlag falsch: 0

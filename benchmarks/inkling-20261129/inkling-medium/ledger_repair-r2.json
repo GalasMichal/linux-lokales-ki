@@ -1,0 +1,137 @@
+{
+  "ts": "2026-11-29T22:40:07+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "d8856836-66de-4e18-975c-a41d38bdbd82",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/ledger_repair-r2",
+  "elapsed_s": 30.833,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: list_dir",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file,select:glob,select:edit,select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-night-20261129/inkling-medium/ledger_repair-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/ledger_repair-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/ledger_repair-r2/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/ledger_repair-r2/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/ledger_repair-r2/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/ledger_repair-r2/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/ledger_repair-r2/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/ledger_repair-r2/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/ledger_repair-r2] (Run visible pytest)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 15,
+    "thoughts": 296,
+    "n_gen": null,
+    "gpu_util": 87,
+    "vram": 14491
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 19149,
+      "swap_used_mib": 5656
+    },
+    "warmup": {
+      "ok": false,
+      "error": "HTTP Error 404: Not Found",
+      "elapsed_s": 46.005,
+      "ps": [
+        "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

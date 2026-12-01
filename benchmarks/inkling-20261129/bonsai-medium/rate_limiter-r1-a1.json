@@ -1,0 +1,100 @@
+{
+  "ts": "2026-11-29T23:30:40+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "df364aeb-af39-4cdb-a93f-56e84eb9ded5",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/rate_limiter-r1",
+  "elapsed_s": 27.762,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "]\n=================================== FAILURES ===================================\n____________________________ test_keys_are_isolated ____________________________\n\n    def test_keys_are_isolated() -> None:\n        clock = FakeClock()\n        reg = LimiterRegistry(capacity=2, refill_per_sec=0, clock=clock)\n        assert reg.allow(\"alice\", 2)\n        assert not reg.allow(\"alice\")\n>       assert reg.allow(\"bob\")\nE       AssertionError: assert False\nE        +  where False = allow('bob')\nE        +    where allow = <registry.LimiterRegistry object at 0x7f502c189be0>.allow\n\ntest_visible.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_keys_are_isolated - AssertionError: assert False\n1 failed, 1 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "t_registry_buckets_independent_over_time() -> None:\n        clock = FakeClock()\n        reg = LimiterRegistry(capacity=1, refill_per_sec=1, clock=clock)\n        assert reg.allow(\"a\")\n        clock.now += 0.5\n>       assert reg.allow(\"b\")\nE       AssertionError: assert False\nE        +  where False = allow('b')\nE        +    where allow = <registry.LimiterRegistry object at 0x7ffbe257dbe0>.allow\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py:49: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_registry_buckets_independent_over_time\n1 failed, 6 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/rate_limiter-r1 && cat /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/rate_limiter-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/rate_limiter-r1/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/rate_limiter-r1/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/rate_limiter-r1/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 7,
+    "thoughts": 356,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 13248
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15999,
+      "swap_used_mib": 4213
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

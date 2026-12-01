@@ -1,0 +1,117 @@
+{
+  "ts": "2026-11-29T22:57:00+0100",
+  "task": "room_booking",
+  "title": "Room booking overlaps and free slots",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ab60643b-585f-41a5-b912-4b46df5cdec3",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/room_booking-r3",
+  "elapsed_s": 30.805,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-night-20261129/inkling-medium/room_booking-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/room_booking-r3/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/room_booking-r3/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/room_booking-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/inkling-medium/room_booking-r3/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/inkling-medium/room_booking-r3/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/inkling-medium/room_booking-r3/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/room_booking-r3]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 10,
+    "thoughts": 309,
+    "n_gen": null,
+    "gpu_util": 100,
+    "vram": 14491
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 17894,
+      "swap_used_mib": 5556
+    },
+    "warmup": {
+      "ok": false,
+      "error": "HTTP Error 404: Not Found",
+      "elapsed_s": 45.003,
+      "ps": [
+        "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

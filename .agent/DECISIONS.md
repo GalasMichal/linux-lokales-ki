@@ -241,3 +241,40 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
 - Mike wollte die Stimmen prüfen. VoxCPM2 in eigener venv `/srv/ai/venvs/voxcpm`, Gewichte 4,7 GB im HF-Cache.
 - RTF 0,31–0,56, ~6 GB VRAM, Whisper-WER 0 % auf DE/PL (Qwen3-TTS 2,4 %, Piper 4,8 %). Stimmdesign, NPC-Stimme und Klonen (auch DE→PL) funktionieren.
 - Noch nicht eingebaut. Höreindruck durch Mike offen. Beleg `benchmarks/voxcpm2-20261119/SUMMARY.md`.
+
+## 2026-11-29 — Aufräumen `/` (Mike: Gruppe A + B)
+
+- Gelöscht: ComfyUI-0.38-Tree + venv (Rollback-Ziel, 0.46 seit 10 Tagen stabil; Backup unter `/mnt/ai-archive/backups/comfyui-0.46-20261119-102340/`), Podman-Image `open-webui:main`, pip- und npm-Cache, ungenutzte Android-Images `android-34` und `android-35 playstore`, Papierkorb.
+- `/` von 59 auf 82 GB frei. Weniger als die Summe der Ordner, vermutlich hält der Btrfs-Snapshot `/.snapshots/2026-08-18-phase0-vor-ai` alte Daten fest.
+- `scripts/rollback-comfyui-0.46.0.sh` geht nicht mehr. Ein Rückweg auf 0.38 hieße neu installieren.
+- Offen, braucht sudo: Coredumps (3,5 GB) und die Entscheidung über den August-Snapshot.
+
+## 2026-11-30 — Rolle `local-coder` (Inkling 2 Mini) als Zusatz, Testwoche
+
+- Mike: „Ja, local-coder“ nach dem Nachtlauf (Inkling 32/33 Coding, 2/3 langer Task, 128K auf der GPU).
+- `local-coder.service` = Tool-Adapter v4 auf :11438 mit Start bei Bedarf und 15 min Leerlauf-Stopp; `local-coder-server.service` = llama-server :8095 (128K, KV q8_0), ohne Autostart.
+- KI-Arbeitsplatz (live und Repo): `local-coder` erlaubt, nur mit Basis-URL :11438; `unload_ollama()` stoppt auch local-coder; der GPU-Watcher gibt ComfyUI auch für local-coder frei.
+- Andere Rollen unverändert. Provider-Eintrag in `~/.qwen/settings.json` über `scripts/add-local-coder-provider.py`. Doku `docs/LOCAL_CODER.md`.
+- Nach der Testwoche entscheiden: behalten, Standard für Coding, oder zurückbauen.
+
+## 2026-12-01 Qwen Code 0.29.1 Nachttest – Test, kein Cutover
+
+- Test, kein Cutover: 0.29.1 nur im Test-Tree `/srv/ai/apps/qwen-code-0.29.1-test/` (Serve :4172, eigenes HOME). Live bleibt 0.24.7. Bericht `benchmarks/qwen-0.29.1-20261130/SUMMARY.md`.
+- Sicherheitsbefund: KI-Arbeitsplatz-Proxy lässt neue 0.29.1-Pfade (`/remote-access/*` LAN-Listener, `/auth/subscription/*` Cloud-Abo) und schon heute `startupConfig.modelServiceId`, `approval-mode` (YOLO), `/workspace/settings` durch. Fix-Vorschlag `benchmarks/qwen-0.29.1-20261130/proxy-fix/`, nicht eingespielt.
+- Patches übertragbar (`patches/qwen-code/0.29.1/`); Auto-Memory muss für local-coder aus. Empfehlung: nicht umschalten, erst Proxy-Fix. Entwürfe `scripts/upgrade-qwen-0.29.1.sh` / `rollback-qwen-0.29.1.sh` nicht ausgeführt.
+
+## 2026-12-01 Kandinsky ImageSR 2.0 – Test fürs Märchenschloss
+
+- Getestet, nicht eingebunden: ImageSR 2.0 GGUF Q8_0 in eigener venv `/srv/ai/apps/imagesr-test/` (Torch nur lesend aus der ComfyUI-venv). Live-ComfyUI unverändert. Empfehlung x2 Creativity 2, Alpha getrennt per Lanczos; ~1–6 s je Bild, ~8 GB VRAM, Stil bleibt. Bericht `benchmarks/imagesr-20261130/SUMMARY.md`.
+
+## 2026-12-01 — Proxy-Fix live, local-coder mit 128K/q4_0 (Mike: „Ja, einspielen“)
+
+- **Proxy-Fix aus dem 0.29.1-Nachttest ist live im KI-Arbeitsplatz und in der Repo-Kopie.** Gesperrt werden jetzt auch:
+  - `/auth/*`, `/workspaces/<ws>/auth/*`, `/remote-access*`, Web-Shell-Pairing, `/daemon/update*`, `/live*`;
+  - Settings-, Modell- und Trust-Änderungen, `/session/<id>/shell`;
+  - `startupConfig.modelServiceId` außerhalb der Erlaubt-Liste;
+  - jeder Freigabemodus außer `default`/`plan`, dazu `persist`.
+
+  Provider-Abruf mit `Accept-Encoding: identity`. Belege: `check_proxy_fix.py` 0/33 falsch, `tests/test_ki_workplace.py` 39 passed, live: yolo, startupConfig, settings und remote-access → 403. Sicherung: `/srv/ai/backups/ki-workplace-server.py.bak-20261201-proxyfix`. Folge: Einstellungen (z. B. Sprache) lassen sich in der Web-Shell nicht mehr ändern.
+- **local-coder:** KV q4_0 (12,7 GB statt 13,7 GB), weil der Dienst bei 2,7 GB Desktop-VRAM nicht startete. Adapter gibt Client-Abbrüche an llama-server weiter und begrenzt `max_tokens` bei `tool_choice: required` auf 4096.
+- Qwen Code bleibt 0.24.7. Ein Umstieg auf 0.29.1 braucht noch: Auto-Memory aus und einen Compact-Lauf (siehe `benchmarks/qwen-0.29.1-20261130/SUMMARY.md`).

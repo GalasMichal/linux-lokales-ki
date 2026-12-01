@@ -1,0 +1,158 @@
+{
+  "ts": "2026-11-30T00:47:55+0100",
+  "task": "colony_sim",
+  "title": "Survivor colony simulation (long multi-file task)",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "local-quality",
+  "reasoning": "none",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "eaf2f6e3-6837-49c1-87bd-13b9b30520a1",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/long-quality/colony_sim-r3",
+  "elapsed_s": 487.518,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 2,
+      "out": "???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n/home/mike/.local/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\ntest_visible.py:5: in <module>\n    from colony import Colony\nE     File \"/srv/ai/workspaces/llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py\", line 148\nE       *[b[\"id\"] for b in d.get(\"buildings\", [])])), default=0) + 1))\nE                                                                    ^\nE   SyntaxError: unmatched ')'\n=========================== short test summary info ============================\nERROR test_visible.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.06s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 2,
+      "out": ".py:188: in exec_module\n    exec(co, module.__dict__)\n/srv/ai/bench-hidden/long_tasks/colony_sim/hidden/test_pass_to_pass.py:1: in <module>\n    from buildings import BuildingType, load_catalog\nE     File \"/srv/ai/workspaces/llamacpp-night-20261129/long-quality/colony_sim-r3/buildings.py\", line 46\nE       return {res: qty * (current_level + 1) for res, qty in btype.cost.items()}\\n\nE                                                                                  ^\nE   SyntaxError: unexpected character after line continuation character\n=========================== short test summary info ============================\nERROR ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_pass_to_pass.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 2,
+      "out": "on3.14/site-packages/_pytest/assertion/rewrite.py:188: in exec_module\n    exec(co, module.__dict__)\n/srv/ai/bench-hidden/long_tasks/colony_sim/hidden/test_musts.py:8: in <module>\n    import buildings\nE     File \"/srv/ai/workspaces/llamacpp-night-20261129/long-quality/colony_sim-r3/buildings.py\", line 46\nE       return {res: qty * (current_level + 1) for res, qty in btype.cost.items()}\\n\nE                                                                                  ^\nE   SyntaxError: unexpected character after line continuation character\n=========================== short test summary info ============================\nERROR ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_musts.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,write_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,edit,grep_search",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/llamacpp-night-20261129/long-quality/colony_sim-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-quality/colony_sim-r3/buildings.json",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-quality/colony_sim-r3/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-quality/colony_sim-r3/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-quality/colony_sim-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-quality/colony_sim-r3/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-quality/colony_sim-r3/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/long-quality/colony_sim-r3/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/llamacpp-night-20261129/long-quality/colony_sim-r3' && python3 -m pytest -q test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 7,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 7,
+    "tools": 20,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 0,
+    "vram": 14412
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 23798,
+      "swap_used_mib": 4989
+    },
+    "warmup": {
+      "ok": true,
+      "error": null,
+      "elapsed_s": 11.019,
+      "ps": [
+        "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              ",
+        "local-quality:latest    bb8caefbec9e    19 GB    45%/55% CPU/GPU    65536      llamacpp    9 minutes from now"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

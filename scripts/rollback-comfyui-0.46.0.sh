@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Rollback productive ComfyUI 0.46.0 -> 0.38.0 unit + workplace input path.
+# HINWEIS 2026-11-29: Tree und venv von 0.38.0 sind gelöscht, dieses Skript funktioniert nicht mehr.
 set -euo pipefail
 UNIT="$HOME/.config/systemd/user/comfyui.service"
 WP_LIVE="/srv/ai/apps/ki-workplace/server.py"

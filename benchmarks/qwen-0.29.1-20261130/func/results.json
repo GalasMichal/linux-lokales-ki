@@ -1,0 +1,189 @@
+[
+  {
+    "sessionId": "b71815bc-3f63-4313-9773-1559ac245cec",
+    "tools": [
+      {
+        "name": "ToolSearch: select:read_file",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:read_file"
+        }
+      },
+      {
+        "name": "ReadFile: qwen-0291-func/info.txt",
+        "status": "completed",
+        "rawInput": {
+          "file_path": "/srv/ai/workspaces/qwen-0291-func/info.txt"
+        }
+      }
+    ],
+    "votes": [],
+    "text": "73915",
+    "ok_run": true,
+    "case": "quality-read",
+    "model": "local-quality(openai)",
+    "seconds": 98.8
+  },
+  {
+    "sessionId": "ea97fe90-cd29-4f09-adb8-5dbd206c5226",
+    "tools": [
+      {
+        "name": "ToolSearch: select:write_file",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:write_file"
+        }
+      },
+      {
+        "name": "WriteFile: Writing to qwen-0291-func/quality_out.txt",
+        "status": "completed",
+        "rawInput": {
+          "content": "QUALITY-OK",
+          "file_path": "/srv/ai/workspaces/qwen-0291-func/quality_out.txt",
+          "record_as_artifact": false
+        }
+      },
+      {
+        "name": "ToolSearch: select:read_file",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:read_file"
+        }
+      },
+      {
+        "name": "ReadFile: qwen-0291-func/quality_out.txt",
+        "status": "completed",
+        "rawInput": {
+          "file_path": "/srv/ai/workspaces/qwen-0291-func/quality_out.txt"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "ts": "2026-11-30T23:42:38+0100",
+        "sessionId": "ea97fe90-cd29-4f09-adb8-5dbd206c5226",
+        "requestId": "c8e1028c-22de-4da0-a6f1-95c940e442f2",
+        "decision": "proceed_once",
+        "optionId": "proceed_once",
+        "reason": "non_shell",
+        "tool": "Writing to qwen-0291-func/quality_out.txt",
+        "command": "",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "text": "Erledigt: `/srv/ai/workspaces/qwen-0291-func/quality_out.txt` enthält genau `QUALITY-OK`.",
+    "ok_run": true,
+    "case": "quality-write",
+    "model": "local-quality(openai)",
+    "seconds": 71.9
+  },
+  {
+    "sessionId": "48c9647a-737d-42a0-b90d-071f6696d2cf",
+    "tools": [
+      {
+        "name": "ToolSearch: select:knowledge_search",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:knowledge_search"
+        }
+      },
+      {
+        "name": "knowledge_search (local-tools MCP Server): {\"query\":\"Qwen Update\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "status": "completed",
+        "rawInput": {
+          "query": "Qwen Update",
+          "workspace": "/srv/ai/workspaces"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "ts": "2026-11-30T23:43:54+0100",
+        "sessionId": "48c9647a-737d-42a0-b90d-071f6696d2cf",
+        "requestId": "62df5338-14b4-4ba0-97c6-e95d61717a46",
+        "decision": "proceed_once",
+        "optionId": "proceed_once",
+        "reason": "non_shell",
+        "tool": "{\"query\":\"Qwen Update\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "command": "",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "text": "**5 Treffer** (von 8 Kandidaten): 2 Failures und 3 Fixes, alle validiert — u.a. `KB-20260922-COMPACT-001`, `KB-20260922-LAZY-001` (do_not_repeat), `KB-20260922-LAZY-002`, `KB-20260922-TOOLSEARCH-001`, `KB-20260922-GIT-001`.",
+    "ok_run": true,
+    "case": "quality-lazy-mcp",
+    "model": "local-quality(openai)",
+    "seconds": 65.7
+  },
+  {
+    "sessionId": "b2fad248-f637-4f3c-bbda-8430dd20eb3d",
+    "tools": [
+      {
+        "name": "ToolSearch: select:mcp__local-tools__memory_load",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:mcp__local-tools__memory_load"
+        }
+      },
+      {
+        "name": "memory_load (local-tools MCP Server): {\"files\":\"STATE.md\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "status": "completed",
+        "rawInput": {
+          "files": "STATE.md",
+          "workspace": "/srv/ai/workspaces"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "ts": "2026-11-30T23:44:51+0100",
+        "sessionId": "b2fad248-f637-4f3c-bbda-8430dd20eb3d",
+        "requestId": "b947d9d0-ef7f-4217-9ea0-ed7fbc5bb780",
+        "decision": "proceed_once",
+        "optionId": "proceed_once",
+        "reason": "non_shell",
+        "tool": "{\"files\":\"STATE.md\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "command": "",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "text": "State",
+    "ok_run": true,
+    "case": "quality-lazy-memory",
+    "model": "local-quality(openai)",
+    "seconds": 105.3
+  },
+  {
+    "sessionId": "fcab4cfc-b260-4d34-99bb-9a27d48c6694",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-read",
+    "model": "local-coder(openai)",
+    "seconds": 182.4
+  },
+  {
+    "sessionId": "1977dcae-001f-4151-b9fe-9cc359cabfee",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-write",
+    "model": "local-coder(openai)",
+    "seconds": 182.8
+  },
+  {
+    "sessionId": "e962f4af-0a4e-4ce2-a14e-948e6a6a976d",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-lazy-mcp",
+    "model": "local-coder(openai)",
+    "seconds": 182.7
+  }
+]

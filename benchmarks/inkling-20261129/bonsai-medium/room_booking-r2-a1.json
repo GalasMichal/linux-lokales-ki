@@ -1,0 +1,136 @@
+{
+  "ts": "2026-11-29T23:34:24+0100",
+  "task": "room_booking",
+  "title": "Room booking overlaps and free slots",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "9c19f169-100a-4d44-970f-881a267f52ce",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/room_booking-r2",
+  "elapsed_s": 103.45,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/room_booking-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/room_booking-r2/**/*.py'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/room_booking-r2/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/room_booking-r2/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/room_booking-r2/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/room_booking-r2/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/room_booking-r2 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/room_booking-r2/_verify_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/room_booking-r2 && python3 -m pytest -q test_visible.py _verify_must.py",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/room_booking-r2/_verify_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/room_booking-r2 && python3 -m pytest -q test_visible.py _verify_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/room_booking-r2 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 5,
+  "peeked": false,
+  "votes": 8,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 8,
+    "tools": 16,
+    "thoughts": 2846,
+    "n_gen": null,
+    "gpu_util": 87,
+    "vram": 13248
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20253,
+      "swap_used_mib": 4213
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

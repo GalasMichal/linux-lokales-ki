@@ -22,7 +22,7 @@ REPO = Path("/home/mike/Projects/Linux Lokales KI")
 sys.path.insert(0, str(REPO / "benchmarks"))
 
 OUT = Path(os.environ.get("CBD_OUT") or (REPO / "benchmarks" / "realistic-80k-20261004"))
-TASKS = REPO / "benchmarks" / "realistic_80k_tasks"
+TASKS = Path(os.environ.get("R80_TASKS_DIR") or (REPO / "benchmarks" / "realistic_80k_tasks"))
 # Isolated `qwen serve --workspace /srv/ai/workspaces` rejects other session cwd.
 SESSION_CWD = "/srv/ai/workspaces"
 RUN_ROOT = Path(
@@ -180,7 +180,8 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
     )
     scoped.assert_user_settings_untouched()
     stop_models()
-    warmup = warmup_bench_model(MODEL, CTX)
+    # Modelle außerhalb von Ollama (llama-server) brauchen kein Ollama-Warmup
+    warmup = {"skipped": True} if os.environ.get("R80_SKIP_WARMUP") else warmup_bench_model(MODEL, CTX)
     before = {"mem": meminfo(), "warmup": warmup}
     t0 = time.perf_counter()
     since = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -228,7 +229,7 @@ def run_once(task_dir: Path, run_id: int, attempt: int = 1, retry_of: int | None
     tools_failed = sum(1 for t in tools if str(t.get("status")).lower() == "failed")
     # Hidden tests live in the repo, which the agent may read. Flag runs that looked there.
     peeked = any(
-        tok in str(t.get("name") or "") for t in tools for tok in ("/hidden", "realistic_80k_tasks", "test_musts", "test_pass_to_pass")
+        tok in str(t.get("name") or "") for t in tools for tok in ("/hidden", "realistic_80k_tasks", "bench-hidden", "test_musts", "test_pass_to_pass", "/reference")
     )
     report = {
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

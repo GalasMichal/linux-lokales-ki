@@ -1,0 +1,112 @@
+{
+  "ts": "2026-11-29T23:23:22+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "edc916ff-6c25-4958-a4c8-e17ec08d3730",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/ledger_repair-r1",
+  "elapsed_s": 25.226,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "______ test_report_keeps_ids_and_matches_balance ___________________\n\n    def test_report_keeps_ids_and_matches_balance() -> None:\n        rows = parse_text(SAMPLE)\n        text = \"\\n\".join(report_lines(rows))\n        assert \"a1\" in text\n        assert \"a2\" in text\n>       assert report_totals(rows) == balance(rows) == 60\nE       AssertionError: assert 140 == 60\nE        +  where 140 = balance([Entry(entry_id='a1', day='2026-10-01', amount=100), Entry(entry_id='a2', day='2026-10-02', amount=-40)])\n\ntest_visible.py:20: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_parse_pipe_rows_and_signed_balance - AssertionEr...\nFAILED test_visible.py::test_report_keeps_ids_and_matches_balance - Assertion...\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/ledger_repair-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/ledger_repair-r1/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/ledger_repair-r1/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/ledger_repair-r1/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/bonsai-medium/ledger_repair-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/ledger_repair-r1/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/bonsai-medium/ledger_repair-r1/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 10,
+    "thoughts": 216,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 13334
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16103,
+      "swap_used_mib": 4213
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

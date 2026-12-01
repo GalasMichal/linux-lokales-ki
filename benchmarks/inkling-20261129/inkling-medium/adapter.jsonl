@@ -1,0 +1,4 @@
+{"ts": "2026-11-29T22:20:04", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "edit", "to": "edit", "args_from": ["edits", "path"], "args_to": ["file_path"]}]}
+{"ts": "2026-11-29T22:41:14", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "edit", "to": "edit", "args_from": ["file_path", "newText", "oldText"], "args_to": ["file_path"]}]}
+{"ts": "2026-11-29T22:43:58", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "write_file", "to": "write_file", "args_from": ["content", "file_path", "record_as_artifact"], "args_to": ["content", "file_path"]}]}
+{"ts": "2026-11-29T22:51:45", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "run_shell_command", "to": "run_shell_command", "args_from": ["command", "description", "directory", "timeout"], "args_to": ["command", "description", "directory"]}]}

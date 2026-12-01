@@ -1,0 +1,61 @@
+[
+  {
+    "sessionId": "eecb9f02-569f-45cc-a3a5-0433d652c495",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-read",
+    "model": "bench-llama(openai)",
+    "seconds": 182.5
+  },
+  {
+    "sessionId": "d3b28b69-6d15-41c7-9bba-2407c8653373",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-write",
+    "model": "bench-llama(openai)",
+    "seconds": 181.1
+  },
+  {
+    "sessionId": "6ce00afa-f893-454b-af0a-660df83a60a6",
+    "tools": [
+      {
+        "name": "ToolSearch: select:knowledge_search",
+        "status": "completed",
+        "rawInput": {
+          "query": "select:knowledge_search"
+        }
+      },
+      {
+        "name": "knowledge_search (local-tools MCP Server): {\"query\":\"local-coder\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "status": "completed",
+        "rawInput": {
+          "query": "local-coder",
+          "workspace": "/srv/ai/workspaces"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "ts": "2026-12-01T00:36:44+0100",
+        "sessionId": "6ce00afa-f893-454b-af0a-660df83a60a6",
+        "requestId": "b21e2e5b-3a38-438a-a5ad-356738ab9f53",
+        "decision": "proceed_once",
+        "optionId": "proceed_once",
+        "reason": "non_shell",
+        "tool": "{\"query\":\"local-coder\",\"workspace\":\"/srv/ai/workspaces\"}",
+        "command": "",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "text": "0 Treffer.",
+    "ok_run": true,
+    "case": "coder-lazy-mcp",
+    "model": "bench-llama(openai)",
+    "seconds": 17.3
+  }
+]

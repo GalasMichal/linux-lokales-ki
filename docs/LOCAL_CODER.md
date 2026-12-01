@@ -1,0 +1,54 @@
+# Rolle local-coder (Inkling 2 Mini)
+
+Stand: 30.11.2026. Zusatzrolle neben `local-fast`, `local-flint` und `local-quality`. Diese Rollen bleiben unverändert. Testwoche ab 30.11. Beleg: [`benchmarks/inkling-20261129/SUMMARY.md`](../benchmarks/inkling-20261129/SUMMARY.md).
+
+**Wofür:** Python und agentisches Coding mit langem Kontext (128K). Bei GDScript lieber `local-quality`, oder Inkling zusammen mit godot-ai verwenden.
+
+## Aufbau
+
+```text
+Qwen Code ──> 127.0.0.1:11438  local-coder.service         (Tool-Adapter v4, Autostart, nur CPU)
+                   │ startet bei Bedarf
+                   └──> 127.0.0.1:8095  local-coder-server.service  (llama.cpp b12847, Inkling IQ3_S,
+                                                                     128K, KV q4_0, ~12,7 GB VRAM)
+```
+
+- **Start bei Bedarf:** Die erste Anfrage entlädt die Ollama-Modelle und wartet, bis 13 GB VRAM frei sind. Dann startet sie llama-server. Ein Kaltstart dauert etwa 25–30 s. Während des Starts liegt `/run/user/1000/local-coder.want`. Daran sieht der Arbeitsplatz, dass er ein warmes ComfyUI freigeben soll.
+- **Leerlauf:** Nach 15 min ohne Anfrage stoppt der Adapter llama-server (`ADAPTER_IDLE_S`).
+- **Bildjobs und Fenster schließen:** `unload_ollama()` im KI-Arbeitsplatz stoppt auch `local-coder-server.service`. Für Bilder und `/api/gpu/cleanup` gilt deshalb dieselbe Reihenfolge wie bei Ollama.
+- **Proxy-Freigabe:** Der Arbeitsplatz erlaubt `local-coder` nur mit der Basis-URL `http://127.0.0.1:11438/v1`.
+- Alles läuft nur auf 127.0.0.1. Es gibt keinen Cloud-Fallback. Shell und YOLO bleiben aus, wie bei den anderen Rollen.
+
+## Installation
+
+```bash
+scripts/deploy-local-coder.sh               # Units + Adapter nach /srv/ai/apps/local-coder
+python3 scripts/add-local-coder-provider.py # Provider in ~/.qwen/settings.json (mit Sicherung)
+```
+
+Rückbau: `systemctl --user disable --now local-coder.service`, Provider-Eintrag aus der Sicherung zurückholen. Der Arbeitsplatz-Patch kann bleiben, ohne Dienst ist er wirkungslos.
+
+## Prüfungen am 30.11.
+
+- `/v1/models` ohne geladenes Modell: Antwort kommt sofort, die GPU bleibt frei.
+- Erste Anfrage: llama-server startet, Antwort nach 30 s, 15,0 GB VRAM.
+- Leerlauf-Stopp: ok (mit 5 s Testwert).
+- `POST /api/gpu/cleanup` → `unloaded_models: ["local-coder"]`, danach 1,2 GB VRAM.
+
+## Bekannt offen
+
+- Im langen Task hat Inkling einmal `write_file` ohne `content` aufgerufen. Wenn das wieder auftritt, `--verbose` an llama-server hängen und den Roh-Output ansehen.
+- Provider eingetragen (Mike: „Du darfst es“, 30.11.). Der Arbeitsplatz-Proxy listet `local-coder(openai)` mit :11438.
+- Qwen-Code-Lauf mit `--model local-coder`: Datei gelesen (Werkzeugaufruf), Marker und Fehler richtig erkannt.
+
+## Änderungen 1.12.2026 (nach dem Qwen-0.29.1-Nachttest)
+
+- **KV-Cache q4_0 statt q8_0.** Wenn Claude, Cursor und Brave 2,6–2,7 GB VRAM belegen, passt 128K mit q8_0 (13,7 GB) nicht mehr, und local-coder startete gar nicht. Gemessen bei 2,7 GB Desktop-Belegung:
+  - 96K mit q8_0: 13,0 GB, passt;
+  - 112K und 128K mit q8_0: Speicherfehler;
+  - 128K mit q4_0: 12,7 GB, passt.
+
+  Der Adapter wartet jetzt auf 13 000 MiB freien Speicher. Achtung: Der lange Kolonie-Test (2/3) lief noch mit q8_0. Der Nadel-Test mit q4_0 fand bei 192K alle 3 Stellen.
+- **Abbruch wird weitergegeben.** Bricht Qwen eine Anfrage ab, trennt der Adapter auch die Verbindung zu llama-server. Der einzige Slot hängt dann nicht mehr minutenlang fest. Getestet mit einem Schein-Server: Verbindung nach 1,75 s getrennt.
+- **`max_tokens` bei `tool_choice: required` auf 4096 begrenzt** (`ADAPTER_MAX_TOKENS_REQUIRED`). Das ist Schutz für Qwen 0.29.1 mit Auto-Memory.
+- Prüfung: Qwen-Code-Lauf mit `local-coder` hat `calc.py` repariert (1 min inkl. Kaltstart). VRAM gesamt 15,4 GB.

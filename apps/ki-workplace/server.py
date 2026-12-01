@@ -143,7 +143,20 @@ ALLOWED_QWEN_MODELS = {
     "local-quality",
     "local-quality(openai)",
     "openai:local-quality",
+    "local-coder",
+    "local-coder(openai)",
+    "openai:local-coder",
 }
+# local-coder (Inkling 2 Mini) läuft über llama-server hinter dem Tool-Adapter, nicht über Ollama.
+LOCAL_CODER_URL = "http://127.0.0.1:11438"
+LOCAL_CODER_UNIT = "local-coder-server.service"
+LOCAL_CODER_WANT = Path(f"/run/user/{os.getuid()}/local-coder.want")
+
+
+def qwen_model_base_url(model_id: Any) -> str:
+    if isinstance(model_id, str) and "local-coder" in model_id:
+        return f"{LOCAL_CODER_URL}/v1"
+    return f"{OLLAMA_URL}/v1"
 
 
 class AppError(RuntimeError):
@@ -709,7 +722,7 @@ def filter_local_qwen_providers(payload: Any) -> dict[str, Any]:
         for model in provider.get("models") or []:
             model_id = model.get("modelId") if isinstance(model, dict) else None
             base_url = model.get("baseUrl") if isinstance(model, dict) else None
-            if model_id in ALLOWED_QWEN_MODELS and base_url == f"{OLLAMA_URL}/v1":
+            if model_id in ALLOWED_QWEN_MODELS and base_url == qwen_model_base_url(model_id):
                 safe_models.append(model)
         if safe_models:
             clean = deepcopy(provider)
@@ -720,20 +733,41 @@ def filter_local_qwen_providers(payload: Any) -> dict[str, Any]:
     if (
         current.get("authType") != "openai"
         or current.get("modelId") not in ALLOWED_QWEN_MODELS
-        or current.get("baseUrl") != f"{OLLAMA_URL}/v1"
+        or current.get("baseUrl") != qwen_model_base_url(current.get("modelId"))
     ):
         raise AppError("Qwen ist nicht auf ein erlaubtes lokales Modell eingestellt.")
     return result
 
 
+# Qwen 0.29.1 bringt neue Wege zu Cloud-Login, LAN-Freigabe und Einstellungen. Die sperren wir hier.
+QWEN_BLOCKED_MUTATION_PATHS = (  # request.path ist dekodiert: %2F im Workspace wird zu "/", deshalb .+
+    re.compile(r"/workspace/auth/.*"),
+    re.compile(r"/workspaces/.+/auth/.*"),
+    re.compile(r"/auth/.*"),  # 0.29.1: Qwen-Abo und WeChat-Login
+    re.compile(r"/remote-access(/.*)?"),  # 0.29.1: zweiter Listener im LAN
+    re.compile(r"/web-shell/(pairing|devices)(/.*)?"),
+    re.compile(r"/daemon/update(/.*)?"),
+    re.compile(r"/live(/.*)?"),
+    re.compile(r"/workspace/settings"),
+    re.compile(r"/workspaces/.+/settings(/.*)?"),
+    re.compile(r"/workspace/models"),
+    re.compile(r"/workspaces/.+/models/reload"),
+    re.compile(r"/workspace/trust/(grant|request)"),
+    re.compile(r"/workspaces/.+/trust/(grant|request)"),
+    re.compile(r"/session/[^/]+/shell"),
+)
+ALLOWED_QWEN_APPROVAL_MODES = {"default", "plan"}
+
+
 def validate_qwen_proxy_mutation(path: str, method: str, body: bytes) -> None:
     method = method.upper()
-    if path.startswith("/workspace/auth/") and method != "GET":
-        raise AppError("Cloud-/Provider-Anmeldung ist im lokalen Arbeitsplatz gesperrt.")
+    if method not in {"GET", "HEAD", "OPTIONS"} and any(p.fullmatch(path) for p in QWEN_BLOCKED_MUTATION_PATHS):
+        raise AppError("Cloud-/Provider-Anmeldung, LAN-Freigabe und Einstellungen sind im lokalen Arbeitsplatz gesperrt.")
 
     is_model_switch = method == "POST" and re.fullmatch(r"/session/[^/]+/model", path)
     is_session_create = method == "POST" and path in {"/session", "/sessions"}
-    if not (is_model_switch or is_session_create) or not body:
+    is_approval_change = method == "POST" and re.fullmatch(r"/session/[^/]+/approval-mode", path)
+    if not (is_model_switch or is_session_create or is_approval_change) or not body:
         return
     try:
         payload = json.loads(body)
@@ -741,9 +775,22 @@ def validate_qwen_proxy_mutation(path: str, method: str, body: bytes) -> None:
         raise AppError("Ungültige Qwen-Anfrage.") from exc
     if not isinstance(payload, dict):
         raise AppError("Ungültige Qwen-Anfrage.")
+    if is_approval_change:
+        if payload.get("mode") not in ALLOWED_QWEN_APPROVAL_MODES or payload.get("persist"):
+            raise AppError("Freigabemodus ist im lokalen Arbeitsplatz fest auf 'default'.")
+        return
+    if is_session_create:
+        approval = payload.get("approvalMode")
+        if approval is not None and approval not in ALLOWED_QWEN_APPROVAL_MODES:
+            raise AppError("Freigabemodus ist im lokalen Arbeitsplatz fest auf 'default'.")
+        startup = payload.get("startupConfig")
+        if startup is not None:
+            startup_model = startup.get("modelServiceId") if isinstance(startup, dict) else None
+            if startup_model not in ALLOWED_QWEN_MODELS:
+                raise AppError(f"Modell '{startup_model}' ist gesperrt. Erlaubt sind nur FAST, QUALITY und CODER (lokal).")
     model_id = payload.get("modelId") if is_model_switch else payload.get("modelServiceId")
     if model_id is not None and model_id not in ALLOWED_QWEN_MODELS:
-        raise AppError(f"Modell '{model_id}' ist gesperrt. Erlaubt sind nur FAST und QUALITY über Ollama.")
+        raise AppError(f"Modell '{model_id}' ist gesperrt. Erlaubt sind nur FAST, QUALITY und CODER (lokal).")
 
 
 async def run_command(*args: str, timeout: float = 20) -> tuple[int, str, str]:
@@ -850,8 +897,11 @@ async def get_json(session: ClientSession, url: str, *, timeout: float = 3) -> A
 
 
 async def unload_ollama(session: ClientSession) -> list[str]:
-    ps = await get_json(session, f"{OLLAMA_URL}/api/ps") or {}
     unloaded: list[str] = []
+    if await service_active(LOCAL_CODER_UNIT):
+        await service_action("stop", LOCAL_CODER_UNIT)
+        unloaded.append("local-coder")
+    ps = await get_json(session, f"{OLLAMA_URL}/api/ps") or {}
     for item in ps.get("models") or []:
         model = item.get("name") or item.get("model")
         if not isinstance(model, str) or not model:
@@ -1880,7 +1930,7 @@ async def qwen_proxy(request: web.Request) -> web.StreamResponse:
     except AppError as exc:
         return web.json_response({"error": str(exc), "code": "local_provider_only"}, status=403)
 
-    if request.method == "GET" and request.path == "/workspace/auth/providers":
+    if request.method == "GET" and re.fullmatch(r"/workspace/auth/providers|/workspaces/.+/auth/providers", request.path):
         return web.json_response(
             {
                 "v": 1,
@@ -1891,10 +1941,14 @@ async def qwen_proxy(request: web.Request) -> web.StreamResponse:
             }
         )
 
-    special_provider_status = request.method == "GET" and request.path == "/workspace/providers"
+    special_provider_status = request.method == "GET" and re.fullmatch(
+        r"/workspace/providers|/workspaces/.+/providers", request.path
+    )
     headers = filtered_request_headers(request)
     if special_provider_status:
-        headers.pop("Accept-Encoding", None)
+        # 0.29.1 komprimiert mit gzip; aiohttp setzt sonst selbst Accept-Encoding.
+        headers = {k: v for k, v in headers.items() if k.lower() != "accept-encoding"}
+        headers["Accept-Encoding"] = "identity"
     async with request.app["proxy_session"].request(
         request.method,
         target,

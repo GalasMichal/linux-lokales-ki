@@ -1,0 +1,76 @@
+{
+  "ts": "2026-11-29T23:09:01+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ba9969ba-dc87-42c4-b11e-7320fa7483de",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/bonsai-medium/inventory_reserve-r2",
+  "elapsed_s": 30.969,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": " s = Stock()\n        s.add(\"apple\", 5)\n>       rid = s.reserve(\"apple\", 2)\n              ^^^^^^^^^\nE       AttributeError: 'Stock' object has no attribute 'reserve'\n\ntest_visible.py:8: AttributeError\n____________________________ test_release_restores _____________________________\n\n    def test_release_restores() -> None:\n        s = Stock()\n        s.add(\"pear\", 1)\n>       rid = s.reserve(\"pear\", 1)\n              ^^^^^^^^^\nE       AttributeError: 'Stock' object has no attribute 'reserve'\n\ntest_visible.py:19: AttributeError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_reserve_then_commit - AttributeError: 'Stock' ob...\nFAILED test_visible.py::test_release_restores - AttributeError: 'Stock' objec...\n2 failed, 1 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "entory_reserve/hidden/test_musts.py:46: AttributeError\n=========================== short test summary info ============================\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_atomic_failure\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_same_sku_twice_in_order\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_remove_and_reserve_limits\nFAILED ../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_unknown_and_double_use\n4 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 1,
+    "thoughts": 15,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 13098
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 17162,
+      "swap_used_mib": 4237
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

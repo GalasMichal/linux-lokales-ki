@@ -1,0 +1,22 @@
+[
+  {
+    "sessionId": "9441df17-2a5c-455a-a8f5-42ccff807cb9",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-read",
+    "model": "bench-llama(openai)",
+    "seconds": 183.3
+  },
+  {
+    "sessionId": "aea804c6-e49e-41b7-ae7a-a183c2ff50ad",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-write",
+    "model": "bench-llama(openai)",
+    "seconds": 181.6
+  }
+]

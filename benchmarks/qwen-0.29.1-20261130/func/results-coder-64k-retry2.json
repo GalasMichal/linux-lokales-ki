@@ -1,0 +1,12 @@
+[
+  {
+    "sessionId": "2089cb44-2b99-415a-bb6d-d4335b284438",
+    "tools": [],
+    "votes": [],
+    "text": "",
+    "ok_run": true,
+    "case": "coder-read",
+    "model": "bench-llama(openai)",
+    "seconds": 184.0
+  }
+]

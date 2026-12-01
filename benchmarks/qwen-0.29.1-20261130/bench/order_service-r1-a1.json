@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-01T01:17:32+0100",
+  "task": "order_service",
+  "title": "Checkout totals and member prices",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "94ad1642-e240-4495-8d85-fbedcc895b31",
+  "workspace": "/srv/ai/workspaces/qwen-0291-bench/order_service-r1",
+  "elapsed_s": 30.799,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in qwen-0291-bench/order_service-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen-0291-bench/order_service-r1/catalog.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen-0291-bench/order_service-r1/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen-0291-bench/order_service-r1/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen-0291-bench/order_service-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen-0291-bench/order_service-r1/cart.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen-0291-bench/order_service-r1/checkout.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen-0291-bench/order_service-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 11,
+    "thoughts": 708,
+    "n_gen": null,
+    "gpu_util": 96,
+    "vram": 14972
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 12299,
+      "swap_used_mib": 14214
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

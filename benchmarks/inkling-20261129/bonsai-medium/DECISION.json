@@ -1,0 +1,30 @@
+{
+  "task_ok": {
+    "business_days": true,
+    "config_merge": true,
+    "csv_import": true,
+    "inventory_reserve": true,
+    "invoice_split": true,
+    "json_patch": false,
+    "ledger_repair": false,
+    "lru_ttl_cache": true,
+    "order_service": true,
+    "rate_limiter": true,
+    "room_booking": true
+  },
+  "must_pattern": {
+    "business_days": false,
+    "config_merge": false,
+    "csv_import": false,
+    "inventory_reserve": false,
+    "invoice_split": false,
+    "json_patch": false,
+    "ledger_repair": false,
+    "lru_ttl_cache": false,
+    "order_service": false,
+    "rate_limiter": false,
+    "room_booking": false
+  },
+  "cutover": false,
+  "reason": "stay 64K: missing repeated core success or must-loss pattern"
+}

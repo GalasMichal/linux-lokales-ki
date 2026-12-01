@@ -1,0 +1,124 @@
+{
+  "ts": "2026-11-30T00:56:56+0100",
+  "task": "colony_sim",
+  "title": "Survivor colony simulation (long multi-file task)",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "fa171156-6845-459e-873d-bf14f21c3853",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2",
+  "elapsed_s": 148.802,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "....                                                                     [100%]\n4 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "_ _ _ \n\nself = <colony.Colony object at 0x7f622dfd4b90>, bid = 'b1', n = 1\n\n    def assign_workers(self, bid, n):\n        if n < 0:\n            raise ValueError(\"workers must be non-negative\")\n        for b in self.buildings:\n            if b[\"id\"] == bid:\n                break\n        else:\n            raise KeyError(bid)\n        total = sum(b[\"workers\"] for b in self.buildings)\n        if total + n > self.survivors:\n>           raise ValueError(\"cannot assign more workers than survivors\")\nE           ValueError: cannot assign more workers than survivors\n\ncolony.py:38: ValueError\n=========================== short test summary info ============================\nFAILED ../../../../bench-hidden/long_tasks/colony_sim/hidden/test_musts.py::test_assign_workers_rules\n1 failed, 17 passed in 0.03s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/buildings.json",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/resources.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/buildings.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2/colony.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-night-20261129/long-bonsai-v3/colony_sim-r2 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 13,
+    "thoughts": 5591,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14020
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 24711,
+      "swap_used_mib": 5083
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

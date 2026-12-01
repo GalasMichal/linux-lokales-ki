@@ -1,0 +1,347 @@
+/	-	GET, HEAD
+/auth/subscription	-	GET, HEAD
+/auth/subscription/flows	-	POST
+/auth/subscription/flows/x	-	DELETE, GET, HEAD
+/auth/subscription/model	-	POST
+/auth/subscription/revoke	-	POST
+/auth/subscription/userinfo	-	POST
+/auth/weixin	-	GET, HEAD
+/auth/weixin/flows	-	POST
+/auth/weixin/flows/x	-	DELETE, GET, HEAD
+/auth/weixin/revoke	-	POST
+/autofix-pr/watches	-	GET, HEAD
+/brand	GET, HEAD	GET, HEAD
+/capabilities	GET, HEAD	GET, HEAD
+/channels/x/webhooks/x	POST	POST
+/daemon/status	GET, HEAD	GET, HEAD
+/daemon/update	GET, HEAD	GET, HEAD
+/daemon/update/prepare	POST	POST
+/daemon/update/restart	POST	POST
+/extensions	GET, HEAD	GET, HEAD
+/extensions/activation	DELETE, PUT	DELETE, PUT
+/extensions/check-updates	DELETE, POST	DELETE, POST
+/extensions/install	DELETE, POST	DELETE, POST
+/extensions/operations/x	GET, HEAD	GET, HEAD
+/extensions/x	DELETE	DELETE
+/extensions/x/activation	PUT	PUT
+/extensions/x/update	POST	POST
+/file	GET, HEAD	GET, HEAD
+/file/bytes	GET, HEAD	GET, HEAD
+/file/edit	POST	POST
+/file/upload	POST	POST
+/file/write	POST	POST
+/glob	GET, HEAD	GET, HEAD
+/goals	GET, HEAD	GET, HEAD
+/health	GET, HEAD	GET, HEAD
+/language	POST	POST
+/list	GET, HEAD	GET, HEAD
+/live/mute	-	POST
+/live/new	-	POST
+/live/setup	-	GET, HEAD, POST
+/live/setup/install	-	POST
+/live/setup/launch	-	POST
+/live/shortcut	-	POST
+/live/start	-	POST
+/live/status	-	GET, HEAD
+/live/stop	-	POST
+/mcp-app-sandbox	-	GET, HEAD
+/permission/x	POST	POST
+/remote-access	-	GET, HEAD
+/remote-workspace-path-suggestions	GET, HEAD	GET, HEAD
+/remote-workspaces	POST	POST
+/session	POST	POST
+/sessions/archive	POST	POST
+/sessions/backfill-prs	POST	POST
+/sessions/catalog	POST	POST
+/sessions/delete	POST	POST
+/sessions/live-state	-	POST
+/sessions/pr-bindings	-	GET, HEAD
+/sessions/recovery	-	POST
+/sessions/recovery/continue	-	POST
+/sessions/unarchive	POST	POST
+/sessions/x/posted-comments	-	GET, HEAD
+/session/x	DELETE	DELETE, GET, HEAD
+/session/x/a2ui-action	POST	POST
+/session/x/agents	GET, HEAD	GET, HEAD
+/session/x/agent-trace	GET, HEAD	GET, HEAD
+/session/x/approval-mode	POST	POST
+/session/x/artifacts	GET, HEAD, POST	GET, HEAD, POST
+/session/x/artifacts/x	DELETE	DELETE
+/session/x/artifacts/x/content	GET, HEAD	GET, HEAD
+/session/x/attachments	GET, HEAD, POST	GET, HEAD, POST
+/session/x/attachments/x	DELETE, GET, HEAD	DELETE, GET, HEAD
+/session/x/attachment-uploads	-	POST
+/session/x/attachment-uploads/x	-	DELETE
+/session/x/attachment-uploads/x/chunks	-	POST
+/session/x/attachment-uploads/x/complete	-	POST
+/session/x/branch	POST	POST
+/session/x/btw	POST	POST
+/session/x/btw/stream	-	POST
+/session/x/btw/stream/x	-	DELETE
+/session/x/cancel	POST	POST
+/session/x/cd	POST	POST
+/session/x/config-option	POST	POST
+/session/x/context	GET, HEAD	GET, HEAD
+/session/x/context-usage	GET, HEAD	GET, HEAD
+/session/x/continue	POST	POST
+/session/x/detach	POST	POST
+/session/x/events	GET, HEAD	GET, HEAD
+/session/x/export	GET, HEAD	GET, HEAD
+/session/x/feedback	-	POST
+/session/x/fork	POST	POST
+/session/x/generate	POST	POST
+/session/x/generated-ui/state/x	-	GET, HEAD, PUT
+/session/x/goal	GET, HEAD, POST	GET, HEAD, POST
+/session/x/goal/clear	POST	POST
+/session/x/heartbeat	POST	POST
+/session/x/hooks	GET, HEAD	GET, HEAD
+/session/x/language	POST	POST
+/session/x/load	POST	POST
+/session/x/lsp	GET, HEAD	GET, HEAD
+/session/x/mcp-app/tools/call	POST	POST
+/session/x/message-groups	-	GET, HEAD
+/session/x/messages/delete	-	POST
+/session/x/metadata	PATCH	PATCH
+/session/x/mid-turn-message	POST	POST
+/session/x/mid-turn-messages	GET, HEAD	GET, HEAD
+/session/x/mid-turn-messages/send-now	DELETE	DELETE, POST
+/session/x/mid-turn-messages/x	DELETE	DELETE
+/session/x/model	POST	POST
+/session/x/mod-row	-	POST
+/session/x/organization	PATCH	PATCH
+/session/x/pending-prompts	GET, HEAD	GET, HEAD
+/session/x/pending-prompts/x	DELETE	DELETE
+/session/x/permission/x	POST	POST
+/session/x/prompt	POST	POST
+/session/x/recap	POST	POST
+/session/x/resources	GET, HEAD	GET, HEAD
+/session/x/resume	POST	POST
+/session/x/rewind	POST	POST
+/session/x/rewind/snapshots	GET, HEAD	GET, HEAD
+/session/x/saved-workflows/x	GET, HEAD	GET, HEAD
+/session/x/shell	POST	POST
+/session/x/side-task	POST	POST
+/session/x/sources	GET, HEAD, POST	GET, HEAD, POST
+/session/x/sources/x	DELETE	DELETE
+/session/x/stats	GET, HEAD	GET, HEAD
+/session/x/status	GET, HEAD	GET, HEAD
+/session/x/subagents/x	GET, HEAD	GET, HEAD
+/session/x/subagents/x/cancel	POST	POST
+/session/x/sub-sessions	-	POST
+/session/x/supported-commands	GET, HEAD	GET, HEAD
+/session/x/tasks	GET, HEAD	GET, HEAD
+/session/x/tasks/x/cancel	POST	POST
+/session/x/tasks/x/runtime	-	GET, HEAD
+/session/x/tasks/x/workflow-action	POST	POST
+/session/x/transcript	GET, HEAD	GET, HEAD
+/session/x/turn-index	GET, HEAD	GET, HEAD
+/session/x/turns/current	GET, HEAD	GET, HEAD
+/session/x/turns/x	GET, HEAD	GET, HEAD
+/session/x/worktree-branch	-	POST
+/session/x/worktree-handoff	-	POST
+/session/x/worktree-reset	POST	POST
+/session/x/worktree-restore	-	POST
+/settings	-	GET, HEAD
+/skills/activation	-	PUT
+/standalone/session-options	GET, HEAD	GET, HEAD
+/standalone/sessions	GET, HEAD, POST	GET, HEAD, POST
+/standalone/sessions/x	GET, HEAD	GET, HEAD
+/standalone/sessions/x/export	GET, HEAD	GET, HEAD
+/standalone/sessions/x/metadata	PATCH	PATCH
+/standalone/sessions/x/repair-directory	POST	POST
+/stat	GET, HEAD	GET, HEAD
+/usage/dashboard	GET, HEAD	GET, HEAD
+/web-shell/devices	-	GET, HEAD
+/web-shell/devices/x	-	DELETE
+/web-shell/pairing	-	POST
+/web-shell/pairing/exchange	-	POST
+/workspace/acp/preheat	POST	POST
+/workspace/acp/status	GET, HEAD	GET, HEAD
+/workspace/agents	GET, HEAD, POST	GET, HEAD, POST
+/workspace/agents/generate	DELETE, GET, HEAD, POST	DELETE, GET, HEAD, POST
+/workspace/agents/x	DELETE, GET, HEAD, POST	DELETE, GET, HEAD, POST
+/workspace/auth/device-flow	POST	POST
+/workspace/auth/device-flow/x	DELETE, GET, HEAD	DELETE, GET, HEAD
+/workspace/auth/provider	POST	POST
+/workspace/auth/providers	GET, HEAD	GET, HEAD
+/workspace/auth/status	GET, HEAD	GET, HEAD
+/workspace/channel	DELETE, GET, HEAD, PUT	DELETE, GET, HEAD, PUT
+/workspace/channel/observed-contacts	GET, HEAD	GET, HEAD
+/workspace/channel/reload	POST	POST
+/workspace/config/skills	GET, HEAD	GET, HEAD
+/workspace/config/skills/install	DELETE, POST	DELETE, POST
+/workspace/config/skills/install-attempts/x	-	GET, HEAD
+/workspace/config/skills/x	DELETE	DELETE
+/workspace-directory-picker	POST	POST
+/workspace/env	GET, HEAD	GET, HEAD
+/workspace/generate	POST	POST
+/workspace/git	GET, HEAD	GET, HEAD
+/workspace/git/branch	POST	POST
+/workspace/git/branches	GET, HEAD	GET, HEAD
+/workspace/git/checkout	POST	POST
+/workspace-git-clone-jobs/x	-	DELETE, GET, HEAD
+/workspace/git/commit	POST	POST
+/workspace/git/diff	GET, HEAD	GET, HEAD
+/workspace/git/diff/file	GET, HEAD	GET, HEAD
+/workspace/git/log	GET, HEAD	GET, HEAD
+/workspace/git/log/commit	GET, HEAD	GET, HEAD
+/workspace/git/pull	POST	POST
+/workspace/git/push	POST	POST
+/workspace/hooks	GET, HEAD	GET, HEAD
+/workspace/hooks/approve	-	POST
+/workspace/init	POST	POST
+/workspace/input-history	-	GET, HEAD, POST
+/workspace/local-control	GET, HEAD	GET, HEAD
+/workspace/local-control/disable	POST	POST
+/workspace/local-control/enable	POST	POST
+/workspace/mcp	GET, HEAD	GET, HEAD
+/workspace/mcp/initialize	POST	POST
+/workspace/mcp/reload	POST	POST
+/workspace/mcp/servers	POST	POST
+/workspace/mcp/servers/x	DELETE	DELETE
+/workspace/mcp/x/resources	GET, HEAD	GET, HEAD
+/workspace/mcp/x/restart	POST	POST
+/workspace/mcp/x/tools	GET, HEAD	GET, HEAD
+/workspace/memory	GET, HEAD, POST	GET, HEAD, POST
+/workspace/models	DELETE, GET, HEAD, PATCH	DELETE, GET, HEAD, PATCH
+/workspace/notify	POST	POST
+/workspace-order	-	GET, HEAD, POST
+/workspace-path-suggestions	GET, HEAD	GET, HEAD
+/workspace/permissions	GET, HEAD, POST	GET, HEAD, POST
+/workspace/preflight	GET, HEAD	GET, HEAD
+/workspace/providers	GET, HEAD	GET, HEAD
+/workspace-registrations	GET, HEAD	GET, HEAD
+/workspace-registrations/x	DELETE	DELETE
+/workspace/reload	POST	POST
+/workspace/runtime/skills	GET, HEAD	GET, HEAD
+/workspaces	POST	POST
+/workspaces/check-directory	DELETE, PATCH	DELETE, PATCH
+/workspaces/create	DELETE, PATCH	DELETE, PATCH
+/workspace/settings	GET, HEAD, POST	GET, HEAD, POST
+/workspace/setup-github	POST	POST
+/workspaces/get	DELETE, PATCH	DELETE, PATCH
+/workspace/skills	GET, HEAD	GET, HEAD
+/workspace/skills/enable	DELETE, POST	DELETE, POST
+/workspace/skills/install	DELETE, POST	DELETE, POST
+/workspace/skills/refresh	DELETE	DELETE, POST
+/workspace/skills/x	DELETE	DELETE
+/workspace/skills/x/enable	POST	POST
+/workspaces/query	DELETE, PATCH	DELETE, PATCH
+/workspaces/register	DELETE, PATCH	DELETE, PATCH
+/workspaces/runtime-stop-options	DELETE, GET, HEAD, PATCH	DELETE, GET, HEAD, PATCH
+/workspaces/x	DELETE, PATCH	DELETE, PATCH
+/workspaces/x/agents	GET, HEAD, POST	GET, HEAD, POST
+/workspaces/x/agents/x	DELETE, GET, HEAD, POST	DELETE, GET, HEAD, POST
+/workspaces/x/auth/subscription	-	POST
+/workspaces/x/autofix-pr/watches	-	GET, HEAD
+/workspaces/x/channel/observed-contacts	GET, HEAD	GET, HEAD
+/workspaces/x/config/skills	GET, HEAD	GET, HEAD
+/workspaces/x/config/skills/install	DELETE, POST	DELETE, POST
+/workspaces/x/config/skills/install-attempts/x	-	GET, HEAD
+/workspaces/x/config/skills/snapshot	DELETE	DELETE, GET, HEAD
+/workspaces/x/config/skills/x	DELETE	DELETE
+/workspaces/x/config/skills/x/enable	POST	POST
+/workspaces/x/directories	-	DELETE, GET, HEAD, POST
+/workspaces/x/directory/create	-	POST
+/workspaces/x/directory/delete	-	POST
+/workspaces/x/extensions	GET, HEAD	GET, HEAD
+/workspaces/x/extensions/activation	PUT	PUT
+/workspaces/x/extensions/refresh	POST	POST
+/workspaces/x/extensions/x/activation	DELETE, PUT	DELETE, PUT
+/workspaces/x/extensions/x/state	GET, HEAD, PUT	GET, HEAD, PUT
+/workspaces/x/file	GET, HEAD	GET, HEAD
+/workspaces/x/file/bytes	GET, HEAD	GET, HEAD
+/workspaces/x/file/delete	-	POST
+/workspaces/x/file/edit	POST	POST
+/workspaces/x/file/upload	POST	POST
+/workspaces/x/file/write	POST	POST
+/workspaces/x/git	GET, HEAD	GET, HEAD
+/workspaces/x/git/branch	POST	POST
+/workspaces/x/git/branches	GET, HEAD	GET, HEAD
+/workspaces/x/git/check-ignore	-	POST
+/workspaces/x/git/checkout	POST	POST
+/workspaces/x/git/commit	POST	POST
+/workspaces/x/git/diff	GET, HEAD	GET, HEAD
+/workspaces/x/git/diff/file	GET, HEAD	GET, HEAD
+/workspaces/x/github/default-branch	GET, HEAD	GET, HEAD
+/workspaces/x/github/prs	GET, HEAD	GET, HEAD
+/workspaces/x/github/prs/create	POST	POST
+/workspaces/x/github/prs/x/files	-	GET, HEAD
+/workspaces/x/git/log	GET, HEAD	GET, HEAD
+/workspaces/x/git/log/commit	GET, HEAD	GET, HEAD
+/workspaces/x/git/pull	POST	POST
+/workspaces/x/git/push	POST	POST
+/workspaces/x/git/remote	POST	POST
+/workspaces/x/git/remote/remove	POST	POST
+/workspaces/x/git/remotes	GET, HEAD	GET, HEAD
+/workspaces/x/git/worktrees	GET, HEAD	GET, HEAD
+/workspaces/x/git/worktrees/remove	POST	POST
+/workspaces/x/git/worktrees/status	GET, HEAD	GET, HEAD
+/workspaces/x/glob	GET, HEAD	GET, HEAD
+/workspaces/x/goals	-	GET, HEAD
+/workspaces/x/hooks/approve	-	POST
+/workspaces/x/init	POST	POST
+/workspaces/x/input-history	-	GET, HEAD, POST
+/workspaces/x/language	-	POST
+/workspaces/x/list	GET, HEAD	GET, HEAD
+/workspaces/x/mcp	GET, HEAD	GET, HEAD
+/workspaces/x/mcp/initialize	POST	POST
+/workspaces/x/mcp/reload	POST	POST
+/workspaces/x/mcp/servers	POST	POST
+/workspaces/x/mcp/servers/x	DELETE	DELETE
+/workspaces/x/mcp/x/resources	GET, HEAD	GET, HEAD
+/workspaces/x/mcp/x/restart	POST	POST
+/workspaces/x/mcp/x/tools	GET, HEAD	GET, HEAD
+/workspaces/x/memory	GET, HEAD, POST	GET, HEAD, POST
+/workspaces/x/models/reload	-	POST
+/workspaces/x/notify	POST	POST
+/workspaces/x/open	POST	POST
+/workspaces/x/permissions	GET, HEAD, POST	GET, HEAD, POST
+/workspaces/x/providers	GET, HEAD	GET, HEAD
+/workspaces/x/reload	POST	POST
+/workspaces/x/runtime/skills	GET, HEAD	GET, HEAD
+/workspaces/x/runtime/stop	POST	POST
+/workspaces/x/session-groups	GET, HEAD, POST	GET, HEAD, POST
+/workspaces/x/session-groups/x	DELETE, PATCH	DELETE, PATCH
+/workspaces/x/session-info	GET, HEAD	GET, HEAD
+/workspaces/x/sessions	GET, HEAD	GET, HEAD
+/workspaces/x/sessions/archive	POST	POST
+/workspaces/x/sessions/delete	POST	POST
+/workspaces/x/sessions/live-state	GET, HEAD	GET, HEAD
+/workspaces/x/sessions/search	GET, HEAD	GET, HEAD
+/workspaces/x/sessions/unarchive	POST	POST
+/workspaces/x/session/x/archive/export	GET, HEAD	GET, HEAD
+/workspaces/x/session/x/export	GET, HEAD	GET, HEAD
+/workspaces/x/session/x/metadata	PATCH	PATCH
+/workspaces/x/session/x/organization	PATCH	PATCH
+/workspaces/x/session/x/tool-calls	GET, HEAD	GET, HEAD
+/workspaces/x/session/x/transcript	GET, HEAD	GET, HEAD
+/workspaces/x/session/x/turn-index	GET, HEAD	GET, HEAD
+/workspaces/x/settings	GET, HEAD, POST	GET, HEAD, POST
+/workspaces/x/settings/vision-bridge	-	POST
+/workspaces/x/skills	GET, HEAD	GET, HEAD
+/workspaces/x/skills/enable	DELETE, POST	DELETE, POST
+/workspaces/x/skills/install	DELETE, POST	DELETE, POST
+/workspaces/x/skills/refresh	DELETE	DELETE, POST
+/workspaces/x/skills/x	DELETE	DELETE
+/workspaces/x/skills/x/enable	POST	POST
+/workspaces/x/stat	GET, HEAD	GET, HEAD
+/workspaces/x/tools	GET, HEAD	GET, HEAD
+/workspaces/x/tools/x/enable	POST	POST
+/workspaces/x/trust	GET, HEAD	GET, HEAD
+/workspaces/x/trust/grant	-	POST
+/workspaces/x/trust/request	POST	POST
+/workspaces/x/voice	GET, HEAD, POST	GET, HEAD, POST
+/workspaces/x/voice/transcribe	POST	POST
+/workspace/tools	GET, HEAD	GET, HEAD
+/workspace/tools/x/enable	POST	POST
+/workspace/trust	GET, HEAD	GET, HEAD
+/workspace/trust/grant	-	POST
+/workspace/trust/request	POST	POST
+/workspace/voice	GET, HEAD, POST	GET, HEAD, POST
+/workspace/voice/transcribe	POST	POST
+/workspace/x/session-groups	GET, HEAD, POST	GET, HEAD, POST
+/workspace/x/session-groups/x	DELETE, PATCH	DELETE, PATCH
+/workspace/x/session-info	GET, HEAD	GET, HEAD
+/workspace/x/sessions	GET, HEAD	GET, HEAD
+/workspace/x/sessions/search	GET, HEAD	GET, HEAD

@@ -1,0 +1,117 @@
+{
+  "ts": "2026-11-29T22:50:39+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "b46619a4-ba7a-44fa-a79d-86875073228b",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/rate_limiter-r1",
+  "elapsed_s": 27.674,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:list_agents,glob,read_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-night-20261129/inkling-medium/rate_limiter-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/rate_limiter-r1/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/rate_limiter-r1/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/rate_limiter-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/inkling-medium/rate_limiter-r1/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/inkling-medium/rate_limiter-r1/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/rate_limiter-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 10,
+    "thoughts": 329,
+    "n_gen": null,
+    "gpu_util": 91,
+    "vram": 14491
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 18382,
+      "swap_used_mib": 5561
+    },
+    "warmup": {
+      "ok": false,
+      "error": "HTTP Error 404: Not Found",
+      "elapsed_s": 46.019,
+      "ps": [
+        "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

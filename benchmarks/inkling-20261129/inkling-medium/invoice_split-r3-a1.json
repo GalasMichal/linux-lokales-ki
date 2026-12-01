@@ -1,0 +1,125 @@
+{
+  "ts": "2026-11-29T22:32:46+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "7daf1f1c-dd82-46b4-a4e8-8c952b7c27e9",
+  "workspace": "/srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/invoice_split-r3",
+  "elapsed_s": 40.211,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-night-20261129/inkling-medium/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-night-20261129/inkling-medium/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-night-20261129/inkling-medium/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-night-20261129/inkling-medium/invoice_split-r3] (Run visible tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 12,
+    "thoughts": 1280,
+    "n_gen": null,
+    "gpu_util": 92,
+    "vram": 14491
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 18256,
+      "swap_used_mib": 5721
+    },
+    "warmup": {
+      "ok": false,
+      "error": "HTTP Error 404: Not Found",
+      "elapsed_s": 45.968,
+      "ps": [
+        "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+      ]
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

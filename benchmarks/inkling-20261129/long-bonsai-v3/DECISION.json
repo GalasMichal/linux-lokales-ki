@@ -1,0 +1,10 @@
+{
+  "task_ok": {
+    "colony_sim": false
+  },
+  "must_pattern": {
+    "colony_sim": true
+  },
+  "cutover": false,
+  "reason": "stay 64K: missing repeated core success or must-loss pattern"
+}
