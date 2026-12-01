@@ -11,6 +11,12 @@ OTHER_LOCK="$RUNTIME_DIR/local-chat-app.lock"
 
 exec 9>"$APP_LOCK"
 if ! flock -n 9; then
+  # Arbeitsplatz-Brave läuft schon (evtl. ohne sichtbares Fenster): dort ein Fenster öffnen statt still zu beenden.
+  BRAVE_RUNNING="/home/mike/.local/bin/brave-browser"
+  [[ -x "$BRAVE_RUNNING" ]] || BRAVE_RUNNING="$(command -v brave-browser || command -v brave || true)"
+  if [[ -n "$BRAVE_RUNNING" ]]; then
+    "$BRAVE_RUNNING" --user-data-dir="$PROFILE" --app="$URL" --new-window --class=KI-Arbeitsplatz >/dev/null 2>&1 &
+  fi
   exit 0
 fi
 
