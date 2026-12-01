@@ -934,10 +934,11 @@ async def ensure_agent_mode(app: web.Application) -> dict[str, Any]:
         set_boot(app, "starting_qwen")
         await service_action("start", "qwen-code-web.service")
         set_boot(app, "waiting_health")
-        ready = await wait_http(app["session"], f"{QWEN_UPSTREAM}/health", 20)
+        # 0.29.1: /health ist sofort ok, die Oberfläche antwortet noch ein paar Sekunden mit 503 (daemon_runtime_starting).
+        ready = await wait_http(app["session"], f"{QWEN_UPSTREAM}/", 30)
         if not ready:
-            set_boot(app, "error", detail="Qwen Code Web ist nach 20 Sekunden nicht erreichbar.")
-            raise AppError("Qwen Code Web ist nach 20 Sekunden nicht erreichbar.")
+            set_boot(app, "error", detail="Qwen Code Web ist nach 30 Sekunden nicht erreichbar.")
+            raise AppError("Qwen Code Web ist nach 30 Sekunden nicht erreichbar.")
         boot = set_boot(app, "ready")
         return {
             "ok": True,
@@ -1179,7 +1180,7 @@ async def api_status(request: web.Request) -> web.Response:
         service_active("open-webui.service"),
     )
     qwen_http, comfy_http, chat_http, gpu = await asyncio.gather(
-        wait_http(session, f"{QWEN_UPSTREAM}/health", 1),
+        wait_http(session, f"{QWEN_UPSTREAM}/", 1),
         wait_http(session, f"{COMFY_URL}/system_stats", 1),
         wait_http(session, "http://127.0.0.1:3000/health", 1),
         gpu_status(),
