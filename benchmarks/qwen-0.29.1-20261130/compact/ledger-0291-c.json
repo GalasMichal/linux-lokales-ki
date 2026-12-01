@@ -1,0 +1,217 @@
+{
+  "label": "ledger-0291-c",
+  "sessionId": "4505e8f9-2b28-4e8e-bf63-0f1797402a85",
+  "model_id": "local-quality(openai)",
+  "elapsed_s": 243.988,
+  "prompt_error": null,
+  "turn_error": null,
+  "votes": [
+    {
+      "requestId": "28cfee76-4dc9-497e-98ff-33acfc9f1652",
+      "optionId": "proceed_once",
+      "ok": true
+    },
+    {
+      "requestId": "3eb85d40-077e-4352-a363-8e8bf698d137",
+      "optionId": "proceed_once",
+      "ok": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "call_ryip79h0",
+      "name": "ToolSearch: select:memory_load",
+      "status": "completed",
+      "input": {
+        "query": "select:memory_load"
+      }
+    },
+    {
+      "id": "call_t8j28bfb",
+      "name": "memory_load (local-tools MCP Server): {\"workspace\":\"/srv/ai/workspaces/qwen-0291-compact\"}",
+      "status": "completed",
+      "input": {
+        "workspace": "/srv/ai/workspaces/qwen-0291-compact"
+      }
+    },
+    {
+      "id": "call_2da08qrp",
+      "name": "ToolSearch: select:pdf_create",
+      "status": "completed",
+      "input": {
+        "query": "select:pdf_create"
+      }
+    },
+    {
+      "id": "call_qdlq8a2l",
+      "name": "pdf_create (local-tools MCP Server): {\"output\":\"/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf\",\"text\":\"Compact continuity. Qwen3.8 27B QUALITY 16384. FAST stays local-fast.\",\"title\":\"Compact continuity ledger-0291-c\"}",
+      "status": "completed",
+      "input": {
+        "output": "/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf",
+        "text": "Compact continuity. Qwen3.8 27B QUALITY 16384. FAST stays local-fast.",
+        "title": "Compact continuity ledger-0291-c"
+      }
+    },
+    {
+      "id": "call_3qhosq72",
+      "name": "ToolSearch: select:pdf_read",
+      "status": "completed",
+      "input": {
+        "query": "select:pdf_read"
+      }
+    },
+    {
+      "id": "call_ak4hgt4p",
+      "name": "pdf_read (local-tools MCP Server): {\"path\":\"/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf\"}",
+      "status": "completed",
+      "input": {
+        "path": "/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf"
+      }
+    },
+    {
+      "id": "call_318iit3r",
+      "name": "ToolSearch: select:pdf_render",
+      "status": "completed",
+      "input": {
+        "query": "select:pdf_render"
+      }
+    },
+    {
+      "id": "call_0arszvfn",
+      "name": "pdf_render (local-tools MCP Server): {\"output\":\"/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.png\",\"page\":1,\"path\":\"/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf\"}",
+      "status": "completed",
+      "input": {
+        "output": "/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.png",
+        "page": 1,
+        "path": "/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf"
+      }
+    },
+    {
+      "id": "call_t7lh1qf4",
+      "name": "ToolSearch: select:pdf_vision_qa",
+      "status": "completed",
+      "input": {
+        "query": "select:pdf_vision_qa"
+      }
+    },
+    {
+      "id": "call_plv0zzre",
+      "name": "pdf_vision_qa (local-tools MCP Server): {\"path\":\"/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf\"}",
+      "status": "completed",
+      "input": {
+        "path": "/srv/ai/workspaces/qwen-0291-compact/out/ledger-0291-c.pdf"
+      }
+    },
+    {
+      "id": "call_30aab53b",
+      "name": "ToolSearch: select:memory_update",
+      "status": "completed",
+      "input": {
+        "query": "select:memory_update"
+      }
+    },
+    {
+      "id": "call_nql3yoe4",
+      "name": "memory_update (local-tools MCP Server): {\"decision_title\":\"Compact continuity ledger-0291-c\",\"decisions\":\"Lazy tool loading kept every MCP tool discoverable. No YOLO. FAST stays default.\",\"summary\":\"Compact continuity ledger-0291-c finished.\",\"workspace\":\"/srv/ai/workspaces/qwen-0291-compact\"}",
+      "status": "completed",
+      "input": {
+        "decision_title": "Compact continuity ledger-0291-c",
+        "decisions": "Lazy tool loading kept every MCP tool discoverable. No YOLO. FAST stays default.",
+        "summary": "Compact continuity ledger-0291-c finished.",
+        "workspace": "/srv/ai/workspaces/qwen-0291-compact"
+      }
+    }
+  ],
+  "completed_counts": {
+    "memory_load": 1,
+    "pdf_create": 1,
+    "pdf_read": 1,
+    "pdf_render": 1,
+    "pdf_vision_qa": 1,
+    "memory_update": 1
+  },
+  "duplicates": {},
+  "missing": [],
+  "assistant_text": "Starting the six tools, one per step. First, locating and invoking `memory_load`.Memory loaded. Step 2: locating `pdf_create`.IMPORTANT: This conversation approached the input token limit for local-quality. A compressed context will be sent for future messages (compressed from: ~15995 to ~6100 tokens).PDF created, QA passed. Step 3: `pdf_read`.Text verified. Step 4: `pdf_render`.Rendered page 1 to PNG. Step 5: `pdf_vision_qa`.Vision QA: one expected flag — the page is a near-blank by design (single-line ledger), no clipping or layout defects. Step 6: `memory_update`.All six steps complete:\n\n1. **memory_load** — OK, memory files loaded (9,950 chars)\n2. **pdf_create** — `out/ledger-0291-c.pdf` created via reportlab, QA clean (1 page, 103 chars)\n3. **pdf_read** — text verified verbatim\n4. **pdf_render** — page 1 → `out/ledger-0291-c.png` (1158×1638 @ 140 dpi)\n5. **pdf_vision_qa** — one expected flag: \"nearly blank\" by design (single-line ledger); no clipping, overlap, or layout defects\n6. **memory_update** — DECISIONS.md appended, snapshots to `.agent/history/`\n\nNo STATE/TASKS changes made. Stopping after step 6 as instructed.",
+  "compressed": true,
+  "compact_events": [
+    {
+      "info": {
+        "originalTokenCount": 15995,
+        "newTokenCount": 6100,
+        "newTokenCountIsEstimated": true,
+        "compressionStatus": 1,
+        "summaryPrefixLength": 3,
+        "triggerReason": "token_limit",
+        "originalTokenCountIsEstimated": true
+      },
+      "parts": [
+        {
+          "kind": "text",
+          "chars": 5578
+        },
+        {
+          "kind": "text",
+          "chars": 42
+        },
+        {
+          "kind": "text",
+          "chars": 188
+        },
+        {
+          "kind": "text",
+          "chars": 45
+        },
+        {
+          "kind": "functionCall",
+          "chars": 86
+        },
+        {
+          "kind": "functionResponse",
+          "chars": 610,
+          "name": "tool_search"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": [
+    7314,
+    7525,
+    15784,
+    5918,
+    8290,
+    8472,
+    8806,
+    9007,
+    9504,
+    9763,
+    10606,
+    10888,
+    11292
+  ],
+  "max_prompt_tokens": 15784,
+  "ledger_seen": false,
+  "immediate_second_compact": false,
+  "pdf_exists": true,
+  "png_exists": true,
+  "yolo": false,
+  "always_allow": false,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 12,
+    "thoughts": 0,
+    "n_gen": 0,
+    "gpu_util": 1,
+    "vram": 14364
+  },
+  "nvidia": {
+    "vram_used_mib": 14364,
+    "vram_total_mib": 16303,
+    "gpu_util": 2
+  },
+  "ollama_ps": "NAME                    ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL              \nlocal-quality:latest    bb8caefbec9e    20 GB    53%/47% CPU/GPU    65536      llamacpp    4 minutes from now    \n",
+  "pass": false
+}

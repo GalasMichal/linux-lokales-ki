@@ -145,3 +145,35 @@ Reihenfolge, wenn du umsteigen willst:
 - `func/`: Funktionstest (Treiber, Logs, Ergebnisse je Lauf)
 - `bench/`: Benchmark (Orchestrator-Log, Ergebnisse, llama-server-/Adapter-Logs, Wächter-Log)
 - `run_bench.sh`, `scoped_0291.py`: Benchmark-Start (isoliertes HOME mit Auto-Memory aus)
+
+## 7. Umstieg am 1.12.2026 (Mike: „sobald du kannst macht es auch bitte“)
+
+**Live ist jetzt Qwen Code 0.29.1.** 0.24.7 liegt als `/srv/ai/apps/qwen-code/lib/qwen-code.0.24.7` bereit, Rückweg: `scripts/rollback-qwen-0.29.1.sh`.
+
+Reihenfolge wie in Abschnitt 5:
+
+1. Proxy-Fix: schon am 1.12. früh live.
+2. Auto-Memory aus in `~/.qwen/settings.json` (`memory.enableManagedAutoMemory/AutoDream: false`), Sicherung `settings.json.bak-automemory-20261201-081154`. Wichtig: auch 0.24.7 hatte Auto-Memory schon standardmäßig an.
+3. Compact-Lauf (`compact/`, QUALITY, Test-Serve :4172, Schwelle im Test-HOME für den Lauf auf 0.24 ≈ 15,7K, sonst wie am 22.09.):
+
+| Lauf | Ledger im Prompt | Tool-Aufrufe | Ergebnis |
+|---|---|---|---|
+| `ledger-0291` (a) | leer | memory_update fehlte, Modell suchte die Argumente im Transkript | schlecht |
+| `ledger-0291-b` | leer („completed: none“) | pdf_read 4×, memory_update 2× | schlecht |
+| `ledger-0291-c` (nach Fix) | `success memory_load` | alle sechs genau 1× | **gut** |
+
+   Ursache: 0.29.1 speichert große Tool-Ergebnisse als Datei und schickt dem Modell `Tool output truncated. Persisted tool-output artifact: <pfad>` + Anfang. Der Ledger erkannte dadurch `"ok":true` nicht. Fix in `patches/qwen-code/0.29.1/compact-state-ledger.js` (`compactStateOutputBody`). Neuer SHA der Registry-Datei `aa182540…`.
+   Belegt per Mitschnitt der Modell-Anfragen (OpenAI-Logging nur im Test-HOME). Das Skript meldet `FAIL` nur wegen zwei Prüfungen aus der 0.24-Zeit: Der Ledger steht in 0.29.1 nicht im Chat-Protokoll (wird nach dem Protokolleintrag eingefügt), und der Prompt, der das Compact auslöst (15 784), liegt naturgemäß knapp über der Schwelle.
+4. `scripts/upgrade-qwen-0.29.1.sh` ausgeführt (Proxy-Marker auf `QWEN_BLOCKED_MUTATION_PATHS` umgestellt, weil der Fix `/auth/.*` als Regex sperrt).
+
+Prüfung danach über den Live-Dienst und den Arbeitsplatz-Proxy (8791):
+
+- Modellauswahl: genau FAST, QUALITY, CODER.
+- 403 für Remote-Zugriff, Settings, Abo-Login, Web-Shell-Kopplung, Trust, YOLO, `persist`, Cloud-Modell. `plan` und lokale Modelle: 200.
+- FAST liest Datei (27 s), CODER findet und repariert `calc.py` (51 s inkl. Laden, dann 11 s), Lazy-MCP `knowledge_search` (11 s).
+- `tests/test_ki_workplace.py`: 39 passed.
+
+Offen:
+
+- 0.29.1 **speichert den zuletzt gewählten Modell-Typ als Standard** in `~/.qwen/settings.json` (nach dem Test stand `local-coder` drin; von Hand auf `local-fast` zurückgestellt). Wer im Arbeitsplatz CODER wählt, startet beim nächsten Mal mit CODER.
+- `scripts/apply-qwen-toolsearch-mcp-alias-patch.sh --check` kennt 0.29.1 noch nicht. Prüfen geht über `scripts/upgrade-qwen-0.29.1.sh` (zweiter Aufruf = nur Patch-Check).

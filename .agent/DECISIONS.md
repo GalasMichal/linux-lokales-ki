@@ -278,3 +278,10 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
   Provider-Abruf mit `Accept-Encoding: identity`. Belege: `check_proxy_fix.py` 0/33 falsch, `tests/test_ki_workplace.py` 39 passed, live: yolo, startupConfig, settings und remote-access → 403. Sicherung: `/srv/ai/backups/ki-workplace-server.py.bak-20261201-proxyfix`. Folge: Einstellungen (z. B. Sprache) lassen sich in der Web-Shell nicht mehr ändern.
 - **local-coder:** KV q4_0 (12,7 GB statt 13,7 GB), weil der Dienst bei 2,7 GB Desktop-VRAM nicht startete. Adapter gibt Client-Abbrüche an llama-server weiter und begrenzt `max_tokens` bei `tool_choice: required` auf 4096.
 - Qwen Code bleibt 0.24.7. Ein Umstieg auf 0.29.1 braucht noch: Auto-Memory aus und einen Compact-Lauf (siehe `benchmarks/qwen-0.29.1-20261130/SUMMARY.md`).
+
+## 2026-12-01 — Qwen Code 0.29.1 live
+
+- Mike: „sobald du kannst macht es auch bitte“. Live 0.24.7 → 0.29.1 per `scripts/upgrade-qwen-0.29.1.sh`, 0.24.7 bleibt als `lib/qwen-code.0.24.7` (Rollback-Skript vorhanden).
+- Auto-Memory in `~/.qwen/settings.json` aus (blockiert local-coder; war auch in 0.24.7 an).
+- Compact-State-Ledger für 0.29.1 korrigiert: gekürzte Tool-Ergebnisse („Tool output truncated…“) werden jetzt erkannt. Compact-Lauf danach ohne Doppelaufrufe.
+- Bekannt: 0.29.1 schreibt den zuletzt gewählten Modell-Typ als Standard in die Settings.

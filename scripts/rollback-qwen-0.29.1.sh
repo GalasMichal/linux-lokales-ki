@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# ENTWURF (30.11.2026, Nachttest): Rollback Qwen Code 0.29.1 -> behaltener 0.24.7-Tree. No sudo.
-# Noch NICHT ausgeführt.
+# Rollback Qwen Code 0.29.1 -> behaltener 0.24.7-Tree. No sudo.
+# Für den Umstieg vom 1.12.2026.
 set -euo pipefail
 
 APP="/srv/ai/apps/qwen-code"

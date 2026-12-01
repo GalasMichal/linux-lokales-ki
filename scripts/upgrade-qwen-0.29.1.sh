@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# ENTWURF (30.11.2026, Nachttest): Live Qwen Code 0.24.7 -> offizielles 0.29.1-Tarball, danach Host-Patches.
-# Noch NICHT ausgeführt. Vorher benchmarks/qwen-0.29.1-20261130/SUMMARY.md lesen:
-# der KI-Arbeitsplatz-Proxy muss zuerst die neuen 0.29.1-Endpunkte sperren (siehe PROXY_MARKERS).
+# Live 0.24.7 -> offizielles 0.29.1-Tarball, danach Host-Patches. Ausgeführt am 1.12.2026 (siehe
+# benchmarks/qwen-0.29.1-20261130/SUMMARY.md, Abschnitt 7). Zweiter Aufruf prüft nur die Patches.
+# Vorher muss der KI-Arbeitsplatz-Proxy die neuen 0.29.1-Endpunkte sperren (siehe PROXY_MARKERS).
 # No sudo. Does not change Ollama, models, or ~/.qwen/settings.json trust/approval.
 set -euo pipefail
 
@@ -23,12 +23,12 @@ REGISTRY_STOCK_SHA="078669ed7efa78f27ac129067301a40300316765098eb2da2de0d07e9287
 GIT_STOCK_SHA="ada154122bb46fd7e88e92a638a55cefbcb2625d7e525c257538b47f87464a2d"
 # SHA nach allen vier Patches (im Test-Tree /srv/ai/apps/qwen-code-0.29.1-test gemessen)
 TOOLSEARCH_PATCHED_SHA="cec927d959a4c69db49980e48ef62deea0bf85f01a3faeb1bb494eb660d9e960"
-REGISTRY_PATCHED_SHA="cd1982e1a258ee910434c78f3ea795b05751509180ea1dc47bfc7f9eb0525c58"
+REGISTRY_PATCHED_SHA="aa182540c768392813ef8ca5d30cf088aaf458fa60e29c9a4df691a88fdf0a71"
 GIT_PATCHED_SHA="45a7649ead95fa629241bb219a2dce23fe1647fd1e1cfef7fa50e826b15cedd3"
 LEDGER_MARKER="linux-lokales-ki-compact-state-ledger"
 KIW_SERVER="/srv/ai/apps/ki-workplace/server.py"
 # Proxy muss diese 0.29.1-Pfade kennen, sonst Abbruch (Sicherheitsbefund aus dem Nachttest).
-PROXY_MARKERS=("/auth/subscription" "/remote-access" "startupConfig" "approval-mode" "identity")
+PROXY_MARKERS=("QWEN_BLOCKED_MUTATION_PATHS" "/remote-access" "startupConfig" "approval-mode" "identity")
 
 file_sha() {
   sha256sum -- "$1" | awk '{print $1}'

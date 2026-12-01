@@ -78,8 +78,14 @@ function compactStateFirstJsonObject(text) {
   }
   return null;
 }
+// 0.29.1 persists large tool results and sends "Tool output truncated. Persisted tool-output artifact: <path>\n\n<head>".
+function compactStateOutputBody(output) {
+  if (typeof output !== "string" || !output.startsWith("Tool output truncated.")) return output;
+  const cut = output.indexOf("\n\n");
+  return cut < 0 ? "" : output.slice(cut + 2);
+}
 function compactStateParsedOutput(response) {
-  const output = response && response.output;
+  const output = compactStateOutputBody(response && response.output);
   if (typeof output === "string" && output.trim().startsWith("{")) {
     try {
       const parsed = JSON.parse(output);
@@ -100,7 +106,7 @@ function compactStateStatus(response) {
     if (parsed.ok === true) return "success";
     return "unknown";
   }
-  const output = response.output;
+  const output = compactStateOutputBody(response.output);
   if (typeof output === "string") {
     const head = output.slice(0, 240);
     if (/"ok"\s*:\s*false/.test(head) || /"error"\s*:\s*"/.test(head)) return "failed";
@@ -195,7 +201,7 @@ function shrinkCompactStateResponse(response) {
   if (status === "success" && size > COMPACT_STATE_LEDGER_MAX_OUTPUT) {
     const parsed = compactStateParsedOutput(response);
     const artifact = compactStateArtifact(null, parsed);
-    const excerpt = typeof output === "string" ? output.slice(0, 400) : "";
+    const excerpt = typeof output === "string" ? String(compactStateOutputBody(output)).slice(0, 400) : "";
     return {
       ...response,
       output: JSON.stringify({
