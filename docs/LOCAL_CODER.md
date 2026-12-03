@@ -9,7 +9,7 @@ Stand: 30.11.2026. Zusatzrolle neben `local-fast`, `local-flint` und `local-qual
 ```text
 Qwen Code ──> 127.0.0.1:11438  local-coder.service         (Tool-Adapter v4, Autostart, nur CPU)
                    │ startet bei Bedarf
-                   └──> 127.0.0.1:8095  local-coder-server.service  (llama.cpp b12847, Inkling IQ3_S,
+                   └──> 127.0.0.1:8095  local-coder-server.service  (llama.cpp b12957, Inkling IQ3_S,
                                                                      128K, KV q4_0, ~12,7 GB VRAM)
 ```
 
@@ -60,3 +60,14 @@ Im Arbeitsplatz hing CODER 10 Minuten und gab dann auf: Desktop-Programme (Claud
 - `local-coder-server.service`: `-ngl 99` ersetzt durch `--fit on -fitt 768`. Inkling ist ein MoE-Modell (128 Experten, 8 aktiv); passt nicht alles auf die GPU, legt llama.cpp einen Teil der Experten in den RAM.
 - `local-coder.service`: `ADAPTER_NEED_MIB` 13000 → 8000.
 - Gemessen bei 11,7 GB frei (128K, KV q4_0): Start 34 s, 28K-Prompt in 20 s (1 489 Tokens/s), Ausgabe 42 Tokens/s, GPU danach 15,3 GB.
+
+## Änderung 3.12.2026: llama.cpp b12847 → b12957
+
+- **Neue Version:** b12957 ist das erste Release mit den Inkling-Fixes aus PR #33504 (Decode-Regression) und PR #33507 (depth_mix).
+- **Installation:** Paket `ubuntu-cuda-13.5-x64` mit cudart, sha256 geprüft, liegt in `/srv/ai/apps/llama.cpp-b12957/llama-b12957`. Es läuft mit Treiber 615.78.08 (CUDA 13.4).
+- **Tempo** (gleiche Flags, beide Versionen abwechselnd gemessen):
+  - Ausgabe +13 % bei kurzem Prompt (101 → 115 Tokens/s);
+  - Ausgabe +11 % bei 28K (90 → 100 Tokens/s);
+  - Prompt-Verarbeitung gleich.
+  - Details in `benchmarks/llamacpp-b12953-20261203/SUMMARY.md`.
+- **Zurück auf b12847:** In `local-coder-server.service` und `scripts/deploy-local-coder.sh` den Pfad zurücksetzen. b12847 bleibt in `/srv/ai/apps/llama.cpp-b12847/`.

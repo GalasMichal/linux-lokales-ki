@@ -6,7 +6,7 @@ REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="/srv/ai/apps/local-coder"
 USER_UNITS="$HOME/.config/systemd/user"
 MODEL="/srv/ai/models/gguf/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf"
-LLAMA="/srv/ai/apps/llama.cpp-b12847/llama-b12847/llama-server"
+LLAMA="/srv/ai/apps/llama.cpp-b12957/llama-b12957/llama-server"
 
 for f in "$MODEL" "$LLAMA"; do
   [[ -e "$f" ]] || { echo "ABBRUCH: $f fehlt"; exit 1; }

@@ -1,0 +1,16 @@
+{
+  "short": {
+    "prompt_tokens": 525,
+    "prompt_tps": 1928.5,
+    "gen_tokens": 256,
+    "gen_tps": 114.4,
+    "wall_s": 2.5
+  },
+  "long_28k": {
+    "prompt_tokens": 28013,
+    "prompt_tps": 2291.0,
+    "gen_tokens": 256,
+    "gen_tps": 102.2,
+    "wall_s": 14.8
+  }
+}
