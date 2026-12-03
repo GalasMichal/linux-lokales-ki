@@ -52,3 +52,11 @@ Rückbau: `systemctl --user disable --now local-coder.service`, Provider-Eintrag
 - **Abbruch wird weitergegeben.** Bricht Qwen eine Anfrage ab, trennt der Adapter auch die Verbindung zu llama-server. Der einzige Slot hängt dann nicht mehr minutenlang fest. Getestet mit einem Schein-Server: Verbindung nach 1,75 s getrennt.
 - **`max_tokens` bei `tool_choice: required` auf 4096 begrenzt** (`ADAPTER_MAX_TOKENS_REQUIRED`). Das ist Schutz für Qwen 0.29.1 mit Auto-Memory.
 - Prüfung: Qwen-Code-Lauf mit `local-coder` hat `calc.py` repariert (1 min inkl. Kaltstart). VRAM gesamt 15,4 GB.
+
+## Änderung 1.12.2026 (mittags): `--fit` statt fester GPU-Belegung
+
+Im Arbeitsplatz hing CODER 10 Minuten und gab dann auf: Desktop-Programme (Claude, Cursor, WhatsApp-Brave, Arbeitsplatz-Fenster …) belegten 4,2 GB, frei waren 11,7 GB, der Adapter wartete aber auf 13 000 MiB.
+
+- `local-coder-server.service`: `-ngl 99` ersetzt durch `--fit on -fitt 768`. Inkling ist ein MoE-Modell (128 Experten, 8 aktiv); passt nicht alles auf die GPU, legt llama.cpp einen Teil der Experten in den RAM.
+- `local-coder.service`: `ADAPTER_NEED_MIB` 13000 → 8000.
+- Gemessen bei 11,7 GB frei (128K, KV q4_0): Start 34 s, 28K-Prompt in 20 s (1 489 Tokens/s), Ausgabe 42 Tokens/s, GPU danach 15,3 GB.

@@ -1,0 +1,12 @@
+{
+  "task_ok": {
+    "kanban_app": false,
+    "slide_deck": false
+  },
+  "must_pattern": {
+    "kanban_app": false,
+    "slide_deck": false
+  },
+  "cutover": false,
+  "reason": "stay 64K: missing repeated core success or must-loss pattern"
+}

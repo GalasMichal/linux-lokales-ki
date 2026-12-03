@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-03T03:36:31+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "41ade9a0-dc51-45a5-9ac2-1348beadb533",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2",
+  "elapsed_s": 67.694,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.13s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.09s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "gth;\n              const fonts = [...s.querySelectorAll('li, td')].map(e => parseFloat(getComputedStyle(e).fontSize));\n              return {w: b.width, h: b.height, over, minFont: fonts.length ? Math.min(...fonts) : 99};\n            })()\"\"\")\n            assert r[\"w\"] >= 1280 * 0.8 and r[\"h\"] >= 720 * 0.8, (i, r)\n            assert r[\"over\"] == 0, (i, r)\n>           assert r[\"minFont\"] >= 20, (i, r)\nE           AssertionError: (6, {'w': 1280, 'h': 720, 'over': 0, 'minFont': 19.2})\nE           assert 19.2 >= 20\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:169: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n1 failed, 8 passed in 14.91s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:list_agents,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'images/*' in inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/app-lenient/slide_deck-r2] (Run visible tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 11,
+    "thoughts": 312,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14836
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14875,
+      "swap_used_mib": 8489
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -1,0 +1,124 @@
+{
+  "ts": "2026-12-03T02:44:57+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "c76751f0-574f-4df1-8520-c0dbdb0f27c4",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1",
+  "elapsed_s": 27.46,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: list_dir",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: run shell command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,select:read_file,select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: read file",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/coding/config_merge-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 13,
+    "thoughts": 127,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14564
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 19521,
+      "swap_used_mib": 7952
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

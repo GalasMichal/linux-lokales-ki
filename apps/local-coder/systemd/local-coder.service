@@ -9,7 +9,7 @@ Environment=ADAPTER_LAZY_UNIT=local-coder-server.service
 Environment=ADAPTER_MODEL_ID=local-coder
 # GPU nach 15 min ohne Anfrage wieder freigeben
 Environment=ADAPTER_IDLE_S=900
-Environment=ADAPTER_NEED_MIB=13000
+Environment=ADAPTER_NEED_MIB=8000
 # Qwen 0.29.1 Auto-Memory fragt mit tool_choice=required und max_tokens 32000 (Nachttest 1.12.)
 Environment=ADAPTER_MAX_TOKENS_REQUIRED=4096
 ExecStart=/usr/bin/python3 -I /srv/ai/apps/local-coder/tool_adapter_proxy.py /srv/ai/logs/local-coder/adapter-rewrites.jsonl 11438 http://127.0.0.1:8095

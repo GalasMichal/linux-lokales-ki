@@ -1,0 +1,124 @@
+{
+  "ts": "2026-12-03T03:16:17+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e730cc22-18e0-4912-bf14-33ef9b37e1eb",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2",
+  "elapsed_s": 125.188,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "-20261202/gsq-rco-iq3s/app/slide_deck-r2/content.json', '/tmp/pytest-of-mike/pytest-95/test_images_embedded0/deck.html']' returned non-zero exit status 2.\n\n/usr/lib64/python3.14/subprocess.py:578: CalledProcessError\n----------------------------- Captured stderr call -----------------------------\n/usr/bin/python3: can't open file '/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/build_deck.py': [Errno 2] No such file or directory\n=========================== short test summary info ============================\nFAILED test_visible.py::test_deck_is_written - subprocess.CalledProcessError:...\nFAILED test_visible.py::test_slide_count - subprocess.CalledProcessError: Com...\nFAILED test_visible.py::test_images_embedded - subprocess.CalledProcessError:...\n3 failed in 0.24s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "usr/bin/python3', '/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/build_deck.py', '/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/content.json', '/tmp/pytest-of-mike/pytest-96/test_builds_twice0/deck.html']' returned non-zero exit status 2.\n\n/usr/lib64/python3.14/subprocess.py:578: CalledProcessError\n----------------------------- Captured stderr call -----------------------------\n/usr/bin/python3: can't open file '/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/build_deck.py': [Errno 2] No such file or directory\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_pass_to_pass.py::test_builds_twice\n1 failed in 0.07s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "=================\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_structure_alt\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_table_markup\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_notes_hidden\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_offline_single_file\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_escaping\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_navigation\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_hash_start\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n1 passed, 8 errors in 0.43s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/slide_deck-r2/images",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: write file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 5,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 13,
+    "thoughts": 1021,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14578
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14324,
+      "swap_used_mib": 7660
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

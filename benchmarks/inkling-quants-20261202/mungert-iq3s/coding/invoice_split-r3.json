@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-03T01:41:20+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "d4cd5db3-ddcf-4e13-9686-3550c7d2c8f6",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3",
+  "elapsed_s": 36.338,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:list_agents,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/invoice_split-r3] (Run visible pytest suite)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 14,
+    "thoughts": 1165,
+    "n_gen": null,
+    "gpu_util": 96,
+    "vram": 14818
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14782,
+      "swap_used_mib": 7571
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

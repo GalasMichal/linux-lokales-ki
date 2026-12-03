@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-03T02:53:18+0100",
+  "task": "json_patch",
+  "title": "JSON Patch subset with pointer escaping",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "f137b05c-5392-4d8c-9c25-75097b40743d",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1",
+  "elapsed_s": 54.538,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "_\n\n    def test_errors_are_patcherror() -> None:\n        assert issubclass(PatchError, ValueError)\n        for ops in (\n            [{\"op\": \"move\", \"path\": \"/a\"}],\n            [{\"op\": \"add\", \"path\": \"/a/9\", \"value\": 0}],\n            [{\"op\": \"replace\", \"path\": \"/zz\", \"value\": 0}],\n        ):\n>           with pytest.raises(PatchError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE PatchError\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py:28: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_errors_are_patcherror\n1 failed, 4 passed in 0.02s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/coding/json_patch-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 11,
+    "thoughts": 1055,
+    "n_gen": null,
+    "gpu_util": 96,
+    "vram": 14584
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14285,
+      "swap_used_mib": 7737
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

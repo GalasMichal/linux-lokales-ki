@@ -1,0 +1,124 @@
+{
+  "ts": "2026-12-03T03:59:35+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "46dde891-1a41-414b-bdbf-0749cdbc5968",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app-lenient/slide_deck-r3",
+  "elapsed_s": 82.374,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.24s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.19s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "ide .subtitle').textContent.trim()\") == \"Second deck\"\n        assert br.eval(\"document.querySelector('section.slide .author').textContent.trim()\") == \"Bench\"\n>       assert s[1][\"h2\"] == \"Agenda\" and s[1][\"li\"] == [\"Thirteen points\", \"Only a table\", \"Exactly six\"]\nE       AssertionError: assert ('Agenda' == 'Agenda'\nE         \nE           Agenda and [] == ['Thirteen po...'Exactly six']\nE         \nE         Right contains 3 more items, first extra item: 'Thirteen points'\nE         Use -v to get more diff)\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:67: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_structure_alt\n1 failed, 8 passed in 16.72s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/jakemannix-ff1024-q3k/app-lenient/slide_deck-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../app-lenient/slide_deck-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../app-lenient/slide_deck-r3/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/.../app-lenient/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app-lenient/slide_deck-r3]",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/.../app-lenient/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app-lenient/slide_deck-r3]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 13,
+    "thoughts": 756,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14315
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14058,
+      "swap_used_mib": 7527
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

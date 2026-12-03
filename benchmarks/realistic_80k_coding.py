@@ -92,7 +92,14 @@ def reset_workspace(task_dir: Path, task_id: str, run_id: int) -> Path:
 
 def run_pytest(paths: list[Path], cwd: Path) -> dict:
     cmd = ["python3", "-m", "pytest", "-q", *[str(p) for p in paths]]
-    proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, timeout=60)
+    try:
+        proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True,
+                              timeout=int(os.environ.get("R80_PYTEST_TIMEOUT", "60")))
+    except subprocess.TimeoutExpired as exc:
+        out = (exc.stdout or "") + (exc.stderr or "")
+        if isinstance(out, bytes):
+            out = out.decode(errors="replace")
+        return {"pass": False, "code": "timeout", "out": out[-800:]}
     return {
         "pass": proc.returncode == 0,
         "code": proc.returncode,

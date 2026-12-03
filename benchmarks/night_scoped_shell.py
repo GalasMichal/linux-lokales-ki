@@ -228,8 +228,20 @@ OUTPUT_SUFFIX = re.compile(r"\s*(?:2>&1\s*)?(?:\|\s*(?:tail|head)(?:\s+-n)?\s+-?
 SHELL_META = re.compile(r"[;&|`$<>\n]|\(")
 
 
+# BENCH_VOTER=lenient: normale Arbeitsbefehle erlauben (ls, cat > datei, mkdir, python3 build.py …), nur Gefährliches
+# und Pfade außerhalb des Workspaces sperren. Default bleibt der strenge pytest-only-Voter.
+LENIENT = os.environ.get("BENCH_VOTER") == "lenient"
+LENIENT_DENY = re.compile(
+    r"(?<![\w./-])(?:sudo|su|curl|wget|ssh|scp|rsync|pip3?|npm|npx|systemctl|kill|pkill|killall|reboot|shutdown|"
+    r"mkfs\S*|dd|chmod|chown|rm|git\s+push|nc|ncat)(?![\w-])"
+)
+LENIENT_BAD_PATH = re.compile(r"(?<![\w.])/(?:home|etc|root|var|boot|mnt|usr/local|opt|srv/(?!ai/workspaces/))")
+
+
 def command_allowed(cmd: str) -> bool:
     cmd = (cmd or "").strip()
+    if LENIENT:
+        return bool(cmd) and not LENIENT_DENY.search(cmd) and not LENIENT_BAD_PATH.search(cmd)
     m = CD_PREFIX.match(cmd)
     if m:
         target = os.path.normpath(m.group(1).strip("\"'"))

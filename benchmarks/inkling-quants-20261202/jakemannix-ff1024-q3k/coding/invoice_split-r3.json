@@ -1,0 +1,140 @@
+{
+  "ts": "2026-12-03T02:17:15+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "9ec3a15f-3af0-4f1f-925e-687914fdd5be",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3",
+  "elapsed_s": 54.557,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3 (List files in task directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/.../coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/invoice_split-r3] (Run visible pytest tests)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 17,
+    "thoughts": 2129,
+    "n_gen": null,
+    "gpu_util": 85,
+    "vram": 14336
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15565,
+      "swap_used_mib": 8543
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

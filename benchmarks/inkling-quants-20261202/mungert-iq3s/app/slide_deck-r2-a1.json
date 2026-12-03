@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-03T02:06:18+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "c73af244-2b9b-4a2c-9a10-d48e1ac59608",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/app/slide_deck-r2",
+  "elapsed_s": 111.482,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "e\"', '<section class=\"slide\"', ...])\nE        +    where ['<section class=\"slide\"', '<section class=\"slide\"', '<section class=\"slide\"', '<section class=\"slide\"', '<section class=\"slide\"', '<section class=\"slide\"', ...] = <function findall at 0x7f6a6f4ec930>('<section class=\"slide\"', '<!doctype html>\\n<html lang=\"en\">\\n<head>\\n<meta charset=\"utf-8\">\\n<meta name=\"viewport\" content=\"width=device-width,...'\\'), 10);\\n  if (!start || start < 1 || start > n) start = 1;\\n  render(start);\\n})();\\n</script>\\n</body>\\n</html>\\n')\nE        +      where <function findall at 0x7f6a6f4ec930> = re.findall\n\ntest_visible.py:24: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_slide_count - assert 8 == 9\n1 failed, 2 passed in 0.14s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "tart < 1 || start > n) start = 1;\\n  render(start);\\n})();\\n</script>\\n</body>\\n</html>\\n'.count\nE        +      where '<!doctype html>\\n<html lang=\"en\">\\n<head>\\n<meta charset=\"utf-8\">\\n<meta name=\"viewport\" content=\"width=device-width,...'\\'), 10);\\n  if (!start || start < 1 || start > n) start = 1;\\n  render(start);\\n})();\\n</script>\\n</body>\\n</html>\\n' = read_text(encoding='utf-8')\nE        +        where read_text = PosixPath('/tmp/pytest-of-mike/pytest-50/test_builds_twice0/deck.html').read_text\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_pass_to_pass.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_pass_to_pass.py::test_builds_twice\n1 failed in 0.10s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".........                                                                [100%]\n9 passed in 16.82s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:list_agents,glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,read_file,run_shell_command,edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/mungert-iq3s/app/slide_deck-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/app/slide_deck-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/app/slide_deck-r2/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/app/slide_deck-r2/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/app/slide_deck-r2]",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 14,
+    "thoughts": 1190,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14820
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16155,
+      "swap_used_mib": 8288
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

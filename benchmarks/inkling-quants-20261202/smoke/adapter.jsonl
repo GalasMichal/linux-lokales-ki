@@ -1,0 +1,2 @@
+{"ts": "2026-12-02T23:40:11", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-02T23:42:13", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["name=write_file"], "from": "write_file", "to": "write_file", "args_from": ["content", "file_path", "record_as_artifact"], "args_to": ["content", "file_path"]}]}

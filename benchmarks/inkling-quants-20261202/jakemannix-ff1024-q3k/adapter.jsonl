@@ -1,0 +1,50 @@
+{"ts": "2026-12-03T02:07:22", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}, {"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:07:59", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:08:31", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:09:06", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:09:41", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:10:15", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:11:23", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:11:57", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:12:29", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:13:18", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:14:02", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:14:48", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:16:23", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:16:26", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:16:51", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments", "name"], "args_to": []}]}
+{"ts": "2026-12-03T02:18:29", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:18:33", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments"], "from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments", "name"], "args_to": []}]}
+{"ts": "2026-12-03T02:19:33", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:20:27", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:21:28", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:22:51", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:22:58", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "read_file", "to": "read_file", "args_from": ["file_path", "start_line"], "args_to": ["file_path"]}]}
+{"ts": "2026-12-03T02:23:33", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:23:58", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:25:00", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:25:32", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:25:56", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:26:20", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:26:51", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:27:21", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:27:24", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:30:43", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments"], "from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments", "name"], "args_to": []}]}
+{"ts": "2026-12-03T02:32:15", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T02:37:01", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["name=write_file"]}]}
+{"ts": "2026-12-03T02:39:23", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "glob", "to": "glob", "args_from": ["path", "query"], "args_to": ["path", "pattern"]}]}
+{"ts": "2026-12-03T02:40:28", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "write_file", "to": "write_file", "args_from": ["content", "record_as_artifact"], "args_to": ["content"]}]}
+{"ts": "2026-12-03T02:41:29", "model": "bench-llama", "rewrites": [{"from": "run_shell_command", "to": "run_shell_command", "args_from": ["arguments"], "args_to": []}]}
+{"ts": "2026-12-03T02:41:32", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T03:40:39", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["name=write_file"]}]}
+{"ts": "2026-12-03T03:43:18", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "run_shell_command", "to": "run_shell_command", "args_from": ["command", "description", "timeout"], "args_to": ["command", "description"]}]}
+{"ts": "2026-12-03T03:43:51", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["name=run_shell_command"], "from": "run_shell_command", "to": "run_shell_command", "args_from": ["command", "name"], "args_to": ["command"]}]}
+{"ts": "2026-12-03T03:44:38", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["name=write_file"]}]}
+{"ts": "2026-12-03T03:47:18", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T03:51:30", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T03:52:42", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["flat->arguments"], "from": "write_file", "to": "write_file", "args_from": ["content", "directory"], "args_to": ["content"]}]}
+{"ts": "2026-12-03T03:55:53", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T03:55:54", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "read_file", "to": "read_file", "args_from": ["method", "path"], "args_to": ["file_path"]}]}
+{"ts": "2026-12-03T03:57:09", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "write_file", "to": "write_file", "args_from": ["content", "record_as_artifact"], "args_to": ["content"]}]}
+{"ts": "2026-12-03T03:58:19", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-03T03:59:01", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["name=write_file"]}]}

@@ -1,0 +1,96 @@
+{
+  "ts": "2026-12-03T01:47:10+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ecbffe4a-2430-450e-b6d3-e2de89850af8",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/lru_ttl_cache-r3",
+  "elapsed_s": 21.858,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "da90>)\n\ntest_visible.py:18: AssertionError\n_______________________________ test_ttl_expiry ________________________________\n\n    def test_ttl_expiry() -> None:\n        clk = Clock()\n        c = Cache(maxsize=5, ttl=10, clock=clk)\n        c.set(\"k\", \"v\")\n        clk.t = 9.9\n        assert c.get(\"k\") == \"v\"\n        clk.t = 10.0\n>       assert c.get(\"k\") is None\nE       AssertionError: assert 'v' is None\nE        +  where 'v' = get('k')\nE        +    where get = <cache.Cache object at 0x7fe5c8864910>.get\n\ntest_visible.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_lru_by_access - AssertionError: assert ('a' in <...\nFAILED test_visible.py::test_ttl_expiry - AssertionError: assert 'v' is None\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "/lru_ttl_cache/hidden/test_musts.py:53: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_update_does_not_evict_and_refreshes\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_set_resets_ttl_and_len_excludes_expired\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_stats_exact\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_bad_maxsize\n4 failed, 3 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la && cat test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/lru_ttl_cache-r3]",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat cache.py stats.py",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cat cache.py stats.py [in /srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/lru_ttl_cache-r3]",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 6,
+    "thoughts": 34,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14826
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15666,
+      "swap_used_mib": 8238
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

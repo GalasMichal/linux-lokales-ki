@@ -1,0 +1,108 @@
+{
+  "ts": "2026-12-03T02:08:23+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "3de4bb96-0213-4de7-8bcd-d3302d452f04",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/business_days-r2",
+  "elapsed_s": 27.429,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/jakemannix-ff1024-q3k/coding/business_days-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/jakemannix-ff1024-q3k/coding/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/business_days-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/.../coding/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/jakemannix-ff1024-q3k/coding/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/business_days-r2]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 9,
+    "thoughts": 438,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14334
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 21730,
+      "swap_used_mib": 7639
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

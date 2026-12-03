@@ -1,0 +1,80 @@
+{
+  "ts": "2026-12-03T01:43:18+0100",
+  "task": "json_patch",
+  "title": "JSON Patch subset with pointer escaping",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "2a6e41f0-1caa-4212-85c2-464e0c30f31b",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/json_patch-r3",
+  "elapsed_s": 12.971,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "^^^^^^^^^^^^^^^\n\ntest_visible.py:12: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndoc = {'xs': [1]}, ops = [{'op': 'add', 'path': '/xs/-', 'value': 2}]\n\n    def apply_patch(doc, ops):\n        for op in ops:\n            tokens = parse_pointer(op[\"path\"])\n            parent, key = _parent(doc, tokens)\n            if isinstance(parent, list):\n>               key = int(key)\n                      ^^^^^^^^\nE               ValueError: invalid literal for int() with base 10: '-'\n\npatch.py:20: ValueError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_escaped_key_and_no_mutation - AssertionError: as...\nFAILED test_visible.py::test_append_dash - ValueError: invalid literal for in...\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "realistic_80k_tasks/json_patch/hidden/test_musts.py:36: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_unescape_order\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_atomic_failure\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_errors_are_patcherror\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_insert_index_and_nested_no_mutation\n4 failed, 1 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 2,
+    "thoughts": 6,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14818
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15009,
+      "swap_used_mib": 7718
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

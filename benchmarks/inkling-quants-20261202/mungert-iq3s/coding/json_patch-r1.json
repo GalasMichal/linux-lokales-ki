@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-03T01:42:09+0100",
+  "task": "json_patch",
+  "title": "JSON Patch subset with pointer escaping",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "726e8c20-3395-4a63-9a48-a0b5d214e18f",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1",
+  "elapsed_s": 45.487,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".....                                                                    [100%]\n5 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/mungert-iq3s/coding/json_patch-r1] (Run visible pytest)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 11,
+    "thoughts": 1549,
+    "n_gen": null,
+    "gpu_util": 97,
+    "vram": 14826
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14757,
+      "swap_used_mib": 7607
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

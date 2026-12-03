@@ -1,0 +1,92 @@
+{
+  "ts": "2026-12-03T02:41:42+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "5a0356e4-14d0-4e7e-a7de-1e76214874f1",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2",
+  "elapsed_s": 16.281,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "ix-ff1024-q3k/app/slide_deck-r2/content.json', '/tmp/pytest-of-mike/pytest-72/test_images_embedded0/deck.html']' returned non-zero exit status 2.\n\n/usr/lib64/python3.14/subprocess.py:578: CalledProcessError\n----------------------------- Captured stderr call -----------------------------\n/usr/bin/python3: can't open file '/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/build_deck.py': [Errno 2] No such file or directory\n=========================== short test summary info ============================\nFAILED test_visible.py::test_deck_is_written - subprocess.CalledProcessError:...\nFAILED test_visible.py::test_slide_count - subprocess.CalledProcessError: Com...\nFAILED test_visible.py::test_images_embedded - subprocess.CalledProcessError:...\n3 failed in 0.26s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/build_deck.py', '/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/content.json', '/tmp/pytest-of-mike/pytest-73/test_builds_twice0/deck.html']' returned non-zero exit status 2.\n\n/usr/lib64/python3.14/subprocess.py:578: CalledProcessError\n----------------------------- Captured stderr call -----------------------------\n/usr/bin/python3: can't open file '/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/build_deck.py': [Errno 2] No such file or directory\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_pass_to_pass.py::test_builds_twice\n1 failed in 0.05s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "=================\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_structure_alt\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_table_markup\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_notes_hidden\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_offline_single_file\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_escaping\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_navigation\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_hash_start\nERROR ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n1 passed, 8 errors in 0.45s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2 && cat /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/test_visible.py (List directory and show test file)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/content.json; ls /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r2/images (Show content.json and images)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 5,
+    "thoughts": 386,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14336
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14500,
+      "swap_used_mib": 7916
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

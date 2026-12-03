@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-03T02:13:53+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "09cc6a12-9d65-4569-a1bd-d23d413cd76a",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/inventory_reserve-r2",
+  "elapsed_s": 39.541,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,read_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/jakemannix-ff1024-q3k/coding/inventory_reserve-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/inventory_reserve-r2/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/.../coding/inventory_reserve-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/.../coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/.../coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: inkling-quants-20261202/.../coding/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/coding/inventory_reserve-r2]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 11,
+    "thoughts": 741,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14336
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16000,
+      "swap_used_mib": 8254
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

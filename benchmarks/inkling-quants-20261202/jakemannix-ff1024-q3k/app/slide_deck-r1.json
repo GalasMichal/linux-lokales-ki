@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-03T02:41:22+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e94c0622-ca45-4eb7-ab78-16a392d3be5e",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r1",
+  "elapsed_s": 123.364,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.13s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.11s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".........                                                                [100%]\n9 passed in 16.71s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:glob,read_file,run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r1/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/inkling-quants-20261202/jakemannix-ff1024-q3k/app/slide_deck-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 11,
+    "thoughts": 597,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14336
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14656,
+      "swap_used_mib": 7921
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

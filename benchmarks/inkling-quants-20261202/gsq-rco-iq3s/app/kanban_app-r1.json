@@ -1,0 +1,80 @@
+{
+  "ts": "2026-12-03T03:10:28+0100",
+  "task": "kanban_app",
+  "title": "Kanban board web app from scratch (backend + frontend)",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "3aad1ca9-f804-4491-9d37-b8d5c9d5203f",
+  "workspace": "/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/kanban_app-r1",
+  "elapsed_s": 89.947,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "  except OSError as err: # timeout error\n>               raise URLError(err)\nE               urllib.error.URLError: <urlopen error [Errno 111] Connection refused>\n\n/usr/lib64/python3.14/urllib/request.py:1336: URLError\n---------------------------- Captured stderr setup -----------------------------\n/usr/bin/python3: can't open file '/srv/ai/workspaces/inkling-quants-20261202/gsq-rco-iq3s/app/kanban_app-r1/server.py': [Errno 2] No such file or directory\n=========================== short test summary info ============================\nFAILED test_visible.py::test_create_and_list - urllib.error.URLError: <urlope...\nFAILED test_visible.py::test_move_card - urllib.error.URLError: <urlopen erro...\nFAILED test_visible.py::test_index_served - urllib.error.URLError: <urlopen e...\n3 failed in 15.91s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": " stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n        self.base = f\"http://127.0.0.1:{port}\"\n        for _ in range(100):\n            try:\n                urllib.request.urlopen(self.base + \"/api/cards\", timeout=1)\n                return self\n            except OSError:\n                time.sleep(0.05)\n>       raise AssertionError(\"server did not start\")\nE       AssertionError: server did not start\n\n/srv/ai/bench-hidden/app_tasks/kanban_app/hidden/test_musts.py:41: AssertionError\n=========================== short test summary info ============================\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_pass_to_pass.py::test_index_and_static\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_pass_to_pass.py::test_empty_list\n2 errors in 10.26s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "/kanban_app/hidden/test_musts.py::test_wip_limit\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_ids_never_reused\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_persistence_and_missing_file\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_ui_add_and_counts\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_ui_move_buttons_and_reload\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_ui_drag_and_drop\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_ui_filter\nERROR ../../../../../bench-hidden/app_tasks/kanban_app/hidden/test_musts.py::test_ui_wip_error_shown\n1 failed, 1 passed, 10 errors in 51.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 2,
+    "thoughts": 13,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14566
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14520,
+      "swap_used_mib": 7668
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}
