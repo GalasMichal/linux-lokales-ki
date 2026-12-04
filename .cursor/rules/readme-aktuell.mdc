@@ -1,0 +1,24 @@
+---
+description: README bei großen Änderungen sofort mitpflegen
+alwaysApply: true
+---
+
+# README aktuell halten
+
+Die README ist die öffentliche Startseite des Repos. Wenn sich etwas Wichtiges ändert, wird sie **im selben Commit** angepasst, nicht erst später.
+
+**Was als wichtig gilt:**
+- neues oder ersetztes Modell, neue Rolle oder neuer Standard im Agent;
+- Update einer Komponente (Qwen Code, llama.cpp, Ollama, Open WebUI, ComfyUI, MCP, TTS);
+- neuer Dienst, neuer Port oder geänderte Architektur;
+- neuer Benchmark mit neuem Ergebnis;
+- neue Funktion im KI-Arbeitsplatz.
+
+**Was angepasst wird:**
+- `> **Stand: …**` oben: Datum und ein Satz zum wichtigsten neuen Punkt;
+- Tabelle **Neu**: neue Zeile oben. Höchstens etwa 6 Zeilen; ältere Einträge nach `docs/CHANGELOG.md` verschieben;
+- je nach Änderung die Tabellen **Modelle**, **Versionen** und **Benchmarks** sowie die **Architektur**.
+
+**Regeln:**
+- Nur gemessene Werte eintragen, mit Link auf die `SUMMARY.md` im Benchmark-Ordner.
+- Keine LinkedIn-Dateien und keine privaten Daten verlinken. Das Repo ist öffentlich.

@@ -1,74 +1,118 @@
 # Linux Lokales KI
 
-Lokaler KI-Stack für Coding-Agent, Chat und Bildgenerierung — **ohne Cloud-Pflicht**, nur auf `127.0.0.1`.
+**Ein kompletter KI-Arbeitsplatz auf dem eigenen PC:** Coding-Agent, Chat, Bilder, Video und Sprache. Ohne Cloud, alles nur auf `127.0.0.1`.
 
-Referenzmaschine: Nobara Linux (Fedora), Desktop-PC „Vollstrecker“. Dieses Repo versioniert Apps, Skripte, Workflows, Patches und Doku. Modellgewichte liegen absichtlich **nicht** in Git.
-
-Cursor auf diesem Rechner spricht mit demselben Stack über localhost (Bilder, Video, TTS) — ohne Cloud-Bilddienst und ohne Online-Stimme. Projektbeispiel: kinder-spiele / mg-games, Handoff [`docs/cursor-agent-handoff/README.md`](docs/cursor-agent-handoff/README.md).
+> **Stand: 04.12.2026.** Der Coding-Agent läuft jetzt mit **Inkling 2 Mini** über llama.cpp. Er löst 32 von 33 Coding-Aufgaben, das Qwen3.8 27B von vorher schaffte 22, und ist dabei gut viermal so schnell. Details stehen unter [Benchmarks](#benchmarks).
 
 ![KI-Arbeitsplatz — Systemstatus](docs/assets/readme/ki-arbeitsplatz-system.png)
+
+Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. Modellgewichte liegen absichtlich **nicht** in Git. Cursor auf demselben Rechner nutzt den Stack ebenfalls über localhost, also Bilder, Video und TTS (Beispiel: [`docs/cursor-agent-handoff/README.md`](docs/cursor-agent-handoff/README.md)).
+
+## Neu
+
+| Datum | Änderung |
+|---|---|
+| 03.12.2026 | **llama.cpp b12957** mit den Inkling-Fixes (#33504, #33507): Ausgabe **+11–13 %** ([Messung](benchmarks/llamacpp-b12953-20261203/SUMMARY.md)) |
+| 02.12.2026 | Nachttest mit **drei Inkling-Quants** und neuen App-Aufgaben (Kanban-App, Präsentation). GSQ-RCO IQ3_S bleibt ([Auswertung](benchmarks/inkling-quants-20261202/SUMMARY.md)) |
+| 01.12.2026 | `local-coder` mit `--fit on`: läuft auch, wenn der Desktop Grafikspeicher belegt |
+| 30.11.2026 | Neue Rolle **`local-coder`** (Inkling 2 Mini, 128K Kontext) über llama.cpp und Tool-Adapter ([Doku](docs/LOCAL_CODER.md)) |
+| 30.11.2026 | Qwen Code **0.29.1** mit eigenen Patches; KI-Arbeitsplatz wartet beim Start auf die Qwen-Oberfläche |
+| 29.11.2026 | **ComfyUI 0.46.0** im Einsatz |
+
+Ältere Einträge: [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
 
 ## Was drin ist
 
 | Baustein | Rolle | Port (localhost) |
 |---|---|---:|
-| **Ollama** | LLM-Runtime (`local-fast` / `local-quality`) | `11434` |
 | **Qwen Code** | Coding-Agent (Dateien, Git, Builds, MCP-Tools) | `4170` |
+| **local-coder** | Inkling 2 Mini über llama.cpp, mit Tool-Adapter davor, startet bei Bedarf | `11438` → `8095` |
+| **Ollama** | weitere LLMs (`local-fast`, `local-quality`, `local-flint`, `local-vision`) | `11434` |
 | **Open WebUI** | allgemeiner Chat (eigene Desktop-App) | `3000` |
 | **ComfyUI** | Bild- und Video-Workflows (FLUX.2, Qwen-Image-2.1, Wan) | `8188` |
-| **KI-Arbeitsplatz** | gemeinsame UI plus HTTP-API für Bilder, Bearbeitung, Video | `8790` |
+| **KI-Arbeitsplatz** | gemeinsame Oberfläche plus HTTP-API für Bilder, Bearbeitung, Video | `8790` |
 | **KI-TTS (Piper)** | Offline-Sprache auf der CPU (DE/EN/PL/ES/FR/TR) | `8792` |
 | **local-tools MCP** | Agent-Werkzeuge: Memory, Wissen, PDF, Browser, Desktop, Bilder, Video, MoE | `8765` |
 
-Alles bindet nur an `127.0.0.1`. Kein LAN, kein automatischer Cloud-Fallback. GPU wechselt sequenziell: Textmodelle (Ollama) und Bildmodelle (ComfyUI) teilen sich die RTX — nie parallel geladen.
+Alles bindet nur an `127.0.0.1`. Es gibt kein LAN und keinen automatischen Cloud-Fallback. Text- und Bildmodelle teilen sich die GPU **nacheinander**, nie gleichzeitig: Vor einem Bildjob werden Ollama und `local-coder` entladen, ein untätiges ComfyUI wird beendet, wenn der Coder startet.
+
+## Modelle
+
+| Rolle | Modell | Quant / Größe | Kontext | Wofür |
+|---|---|---|---:|---|
+| **`local-coder`** (Standard im Agent) | Inkling 2 Mini (MoE) | GSQ-RCO IQ3_S, 11,4 GB | **131 072** | Python, agentisches Coding, lange Aufgaben |
+| `local-fast` | Qwen3.5 9B | Q4_K_M, 6,6 GB | 32 768 | schnelle kleine Aufgaben, Compact |
+| `local-quality` | Qwen3.8 27B | Q4_K_M, 17 GB | 65 536 | Review, Architektur, Godot/GDScript |
+| `local-flint` | Flint 39,8B MoE (2,5B aktiv) | NVFP4, 22 GB | 32 768 | Vergleichsmodell, Zweitmeinung |
+| `local-vision` | MiniCPM-V 4.7 1B | 1,8 GB | – | Bilder und PDFs prüfen |
+
+**Bilder und Video** (ComfyUI, `/srv/ai/models/comfyui`):
+- **FLUX.2 [klein] 4B** fp8: Text zu Bild
+- **Qwen-Image-2.1**: Bildbearbeitung
+- **Wan 2.2 TI2V 5B**: kurze Videos
+
+## Benchmarks
+
+Alle Tests laufen nachts im echten Workflow: Qwen Code als Agent, ein strenger Prüfer für Shell-Befehle und **versteckte Tests** außerhalb von `/home`, die der Agent nicht sehen kann. Skripte und Rohdaten liegen unter [`benchmarks/`](benchmarks/).
+
+| | Qwen3.8 27B (`local-quality`) | Flint | **Inkling 2 Mini (`local-coder`)** |
+|---|---:|---:|---:|
+| Coding, 11 Aufgaben × 3 | 22/33 | 21/33 | **32/33** |
+| Zeit für alle 33 Läufe | 77 min | 36 min | **18 min** |
+| Langer Task (3 Dateien, 18 versteckte Tests) | 1/3 | 0/3 | **3/3** |
+| Kanban-App + Präsentation von Grund auf | – | – | **5/6** |
+| GDScript (Godot 4 nimmt das Skript an) | **5/6** | 4/6 | 3/6 |
+| Ausgabe / Prompt einlesen (Tokens/s) | – / ~500 | – / ~900 | **~100–115 / ~2 300** |
+
+- **Coding-Aufgaben:** zum Beispiel JSON-Patch, LRU-Cache mit TTL, Rate-Limiter, Lagerreservierung, Rechnungen aufteilen, Raumbuchung.
+- **Langer Task:** eine Kolonie-Simulation über drei Dateien mit Lager, Bauen, Hunger, Moral sowie Speichern und Laden.
+- **App-Aufgaben:** Die Kanban-App (Server und Frontend) und der Präsentations-Generator werden in einem echten Headless-Chromium angeklickt und geprüft.
+- **Qwen und Flint** wurden am 8.11. gemessen, Inkling zwischen 29.11. und 3.12. Aufgaben und Prüfer waren gleich.
+- Auswertungen:
+  - [Inkling gegen Qwen und Flint](benchmarks/inkling-20261129/SUMMARY.md)
+  - [drei Inkling-Quants](benchmarks/inkling-quants-20261202/SUMMARY.md)
+  - [llama.cpp-Update](benchmarks/llamacpp-b12953-20261203/SUMMARY.md)
+
+| Kanban-App (Inkling, von Grund auf gebaut) | Präsentation (Inkling-Generator) |
+|---|---|
+| ![Kanban](benchmarks/inkling-quants-20261202/screenshots/kanban-gsq-r1.png) | ![Folie](benchmarks/inkling-quants-20261202/screenshots/deck-gsq-r1-folie5.png) |
 
 ## Referenz-Hardware
 
 | | |
 |---|---|
 | CPU | Intel Core i9-14900KF (24 Kerne / 32 Threads) |
-| RAM | 32 GiB |
-| GPU | NVIDIA GeForce **RTX 5080**, 16 GiB VRAM |
-| OS | Nobara Linux 44 (KDE), Kernel 6.x |
-| Schneller Workspace | `/srv/ai` auf SATA-SSD (~1 TB, gemeinsam mit `/home`) |
-| Archiv | `/mnt/ai-archive` (~1,4 TB) für Bilder, Backups, große Downloads |
+| RAM | 32 GiB |
+| GPU | NVIDIA GeForce **RTX 5080**, 16 GiB VRAM |
+| OS | Nobara Linux 44 (KDE), Treiber 615.78 / CUDA 13.4 |
+| Schneller Workspace | `/srv/ai` auf SATA-SSD (~1 TB, gemeinsam mit `/home`) |
+| Archiv | `/mnt/ai-archive` (~1,4 TB) für Bilder, Backups, große Downloads |
 
-**Empfohlen zum Nachbauen:** Linux mit aktueller NVIDIA-Treiber-Stack, ≥16 GiB VRAM für FLUX.2 [klein] + 27B-Qualität, ≥32 GiB RAM, genug SSD für Modelle (Ollama ~25 GB + ComfyUI-Modelle ~25 GB, plus Headroom).
+**Zum Nachbauen empfohlen:**
+- Linux mit aktuellem NVIDIA-Treiber;
+- mindestens 16 GiB VRAM und 32 GiB RAM;
+- genug SSD für die Modelle, etwa 100 GB plus Reserve.
 
-## Aktuelle Runtime (Referenz-PC)
+## Versionen
 
-Stand der Doku-Maschine (kann abweichen, wenn du upgradest):
-
-- Ollama **0.35.1**
-- Qwen Code **0.24.7** (mit lokalen Patches: ToolSearch-MCP-Alias, Compact State Ledger, …)
-- Open WebUI **0.11.4** (Podman, festes Image-Tag, nicht mehr `:main`)
-- ComfyUI **0.46.0**
-- Piper TTS (CPU) hinter `ki-tts` auf Port **8792**
-- MCP `local-tools` **1.8.0** / 34 Tools
-
-### Modelle (Ollama)
-
-| Alias | Basis | Kontext | Einsatz |
-|---|---|---:|---|
-| `local-fast` | Qwen3.5 9B (~6,6 GB), **Q4_K_M** | **32 768** | Default-Agent, Coding, Compact |
-| `local-quality` | Qwen3.8 27B (~17 GB), **Q4_K_M** | **65 536** | Review, Architektur, Vision-QA |
-
-### Bildmodelle (ComfyUI unter `/srv/ai/models/comfyui`)
-
-- **FLUX.2 [klein] 4B** fp8 — Text→Bild (fester Workflow im KI-Arbeitsplatz)
-- **Qwen-Image-2.1** — Bildbearbeitung (fester Edit-Workflow)
-- **Wan 2.2 TI2V 5B** — kurzes Video über denselben Arbeitsplatz (`generate_video`)
+| Komponente | Version |
+|---|---|
+| Qwen Code | **0.29.1** mit eigenen Patches (ToolSearch-MCP-Alias, Compact State Ledger, …) |
+| llama.cpp | **b12957** (offizielles CUDA-Release, nur für `local-coder`) |
+| Ollama | **0.40.9** |
+| Open WebUI | **0.11.4** (Podman, festes Image-Tag) |
+| ComfyUI | **0.46.0** |
+| MCP `local-tools` | **1.8.0**, 34 Tools |
+| TTS | Piper (CPU) hinter `ki-tts` |
 
 ## Screenshots & Beispiele
 
 | Oberfläche / Ergebnis | |
 |---|---|
-| KI-Arbeitsplatz (System) | ![System](docs/assets/readme/ki-arbeitsplatz-system.png) |
 | KI-Arbeitsplatz (Bilder) | ![Bilder](docs/assets/readme/ki-arbeitsplatz-bilder.png) |
-| ComfyUI 0.38 (Workflow-Ansicht) | ![ComfyUI](docs/assets/readme/comfyui.png) |
-| FLUX.2 Smoke (Seed 42) | ![FLUX smoke](docs/assets/readme/flux2-klein-smoke.png) |
-| FLUX aus dem Arbeitsplatz | ![FLUX sample](docs/assets/readme/flux2-sample-result.png) |
-| Qwen-Image-2.1 Edit-Smoke | ![Edit](docs/assets/readme/qwen-image-21-edit-sample.png) |
+| ComfyUI (Workflow-Ansicht) | ![ComfyUI](docs/assets/readme/comfyui.png) |
+| FLUX.2 aus dem Arbeitsplatz | ![FLUX sample](docs/assets/readme/flux2-sample-result.png) |
+| Qwen-Image-2.1 Bearbeitung | ![Edit](docs/assets/readme/qwen-image-21-edit-sample.png) |
 
 ## Architektur (kurz)
 
@@ -76,8 +120,10 @@ Stand der Doku-Maschine (kann abweichen, wenn du upgradest):
 Desktop / Cursor / Qwen
   ├─ Lokaler Chat ──► Open WebUI :3000 ──► Ollama :11434
   ├─ KI-Arbeitsplatz :8790
-  │     ├─ Agent ──► Qwen Code :4170 ──► Ollama + MCP :8765
-  │     ├─ Bilder / Video ──► ComfyUI :8188 (nach Ollama-Unload)
+  │     ├─ Agent ──► Qwen Code :4170 ──┬─► local-coder :11438 (Tool-Adapter) ──► llama-server :8095 (Inkling)
+  │     │                              ├─► Ollama :11434 (fast / quality)
+  │     │                              └─► MCP local-tools :8765
+  │     ├─ Bilder / Video ──► ComfyUI :8188 (erst nach dem Entladen der Textmodelle)
   │     └─ System ──► Status / VRAM / Ports
   └─ KI-TTS :8792 ──► Piper (CPU, kein GPU-Konflikt)
 ```
@@ -190,7 +236,16 @@ Offizielle Standalone-Installation nach `/srv/ai/apps/qwen-code` (siehe [Qwen Co
 # Docs: docs/QWEN_SKILLS.md
 ```
 
-Provider nur `local-fast` / `local-quality` gegen Ollama — der KI-Arbeitsplatz blockiert Cloud-Provider-Wechsel.
+Erlaubte Provider sind nur `local-coder` (Standard), `local-fast` und `local-quality`, alle über localhost. Der KI-Arbeitsplatz blockiert einen Wechsel zu Cloud-Providern.
+
+### 4b. local-coder (Inkling 2 Mini über llama.cpp)
+
+```bash
+# offizielles CUDA-Release nach /srv/ai/apps/llama.cpp-b12957/llama-b12957 entpacken (inkl. cudart)
+# GGUF nach /srv/ai/models/gguf/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
+./scripts/deploy-local-coder.sh   # Tool-Adapter :11438 + llama-server :8095 (Start bei Bedarf)
+# Doku: docs/LOCAL_CODER.md
+```
 
 ### 5. Open WebUI
 
@@ -263,6 +318,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v \
 | Thema | Datei |
 |---|---|
 | Arbeitsplatz / Ports / Start | [`docs/KI_ARBEITSPLATZ.md`](docs/KI_ARBEITSPLATZ.md) |
+| local-coder (Inkling, llama.cpp) | [`docs/LOCAL_CODER.md`](docs/LOCAL_CODER.md) |
+| Benchmarks | [`benchmarks/`](benchmarks/) |
 | Lazy Tools & Tokenmessung | [`docs/QWEN_LAZY_TOOL_LOADING.md`](docs/QWEN_LAZY_TOOL_LOADING.md) |
 | Compact nach Tool-Ketten | [`docs/QWEN_COMPACT_STATE_LEDGER.md`](docs/QWEN_COMPACT_STATE_LEDGER.md) |
 | Bild-Edit Qwen-Image-2.1 | [`docs/QWEN_IMAGE_2_1_EDIT.md`](docs/QWEN_IMAGE_2_1_EDIT.md) |
