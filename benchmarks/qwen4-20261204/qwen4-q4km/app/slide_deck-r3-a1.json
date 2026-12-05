@@ -1,0 +1,136 @@
+{
+  "ts": "2026-12-05T01:57:23+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "6da1f639-c310-4dbb-8e74-e5ee4a46f9c3",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r3",
+  "elapsed_s": 260.436,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.21s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.24s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".........                                                                [100%]\n9 passed in 17.12s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,write_file,edit,read_file",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la && echo ---- && cat test_visible.py && echo ---- && ls *.json *.png 2>/dev/null; cat content.json 2>/dev/null | head -50",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r3' && ls -la && cat test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r3' && cat content.json && ls -la images/ && file images/* && ls .agent 2>/dev/null",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r3' && python3 -m pytest -q test_visible.py && python3 build_deck.py content.json deck.html && grep -c '<section class=\"slide\"' deck.html && grep -o '<h2>[^<]*</h2>' deck.html | head -20",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd '/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r3' && python3 -m pytest -q test_visible.py && python3 build_deck.py content.json deck.html && echo BUILD-OK && grep -c '<section class=\"slide\"' deck.html && grep -o '(cont\\.)' deck.html && grep -c 'data:image/png;base64,' deck.html && grep -o '&lt;script&gt;[^<]*' deck.html | head -2 && grep -o '<aside class=\"notes\">[^<]*' deck.html",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:mcp__local-tools__memory_load",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:record_artifact",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: record artifact workspace path title",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 10,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 10,
+    "tools": 16,
+    "thoughts": 1362,
+    "n_gen": null,
+    "gpu_util": 1,
+    "vram": 15332
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16267,
+      "swap_used_mib": 15975
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -1,0 +1,100 @@
+{
+  "ts": "2026-12-05T09:43:55+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "b02264c8-1ff1-439f-8f8e-2741159b3e35",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1",
+  "elapsed_s": 74.211,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "ache.Cache object at 0x7fb95c29c910>, key = 'k', value = 'v'\n\n    def set(self, key, value) -> None:\n        now = self.clock()\n        if self._is_expired(key, now):\n            self._drop(key)\n        self._purge_expired()\n        if key not in self._data and len(self._data) >= self.maxsize:\n            self._drop(next(iter(self._data)))\n        self._data[key] = value\n>       self._data.move_to_end(key)\n        ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'dict' object has no attribute 'move_to_end'\n\ncache.py:50: AttributeError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_lru_by_access - AttributeError: 'dict' object ha...\nFAILED test_visible.py::test_ttl_expiry - AttributeError: 'dict' object has n...\n2 failed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "= <cache.Cache object at 0x7f17cd881a90>, key = 'a', value = 1\n\n    def set(self, key, value) -> None:\n        now = self.clock()\n        if self._is_expired(key, now):\n            self._drop(key)\n        self._purge_expired()\n        if key not in self._data and len(self._data) >= self.maxsize:\n            self._drop(next(iter(self._data)))\n        self._data[key] = value\n>       self._data.move_to_end(key)\n        ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'dict' object has no attribute 'move_to_end'\n\ncache.py:50: AttributeError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_pass_to_pass.py::test_delete\n1 failed, 1 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "es KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_update_does_not_evict_and_refreshes\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_set_resets_ttl_and_len_excludes_expired\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_no_ttl_never_expires\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_stats_exact\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/lru_ttl_cache/hidden/test_musts.py::test_expired_slot_reused_before_evicting_live\n5 failed, 2 passed in 0.02s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1 (List project directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/lru_ttl_cache-r1 && python3 -m pytest -q test_visible.py (Run visible tests)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 7,
+    "thoughts": 378,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15255
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14517,
+      "swap_used_mib": 12676
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -1,0 +1,84 @@
+{
+  "ts": "2026-12-05T11:50:51+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "917d6808-e363-4cee-a1cd-d3592274f75d",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/inventory_reserve-r2",
+  "elapsed_s": 24.519,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": " s = Stock()\n        s.add(\"apple\", 5)\n>       rid = s.reserve(\"apple\", 2)\n              ^^^^^^^^^\nE       AttributeError: 'Stock' object has no attribute 'reserve'\n\ntest_visible.py:8: AttributeError\n____________________________ test_release_restores _____________________________\n\n    def test_release_restores() -> None:\n        s = Stock()\n        s.add(\"pear\", 1)\n>       rid = s.reserve(\"pear\", 1)\n              ^^^^^^^^^\nE       AttributeError: 'Stock' object has no attribute 'reserve'\n\ntest_visible.py:19: AttributeError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_reserve_then_commit - AttributeError: 'Stock' ob...\nFAILED test_visible.py::test_release_restores - AttributeError: 'Stock' objec...\n2 failed, 1 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "ve/hidden/test_musts.py:46: AttributeError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_atomic_failure\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_same_sku_twice_in_order\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_remove_and_reserve_limits\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_unknown_and_double_use\n4 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/inventory_reserve-r2 (List workspace files)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat errors.py orders.py stock.py test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/inventory_reserve-r2] (Show files)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 3,
+    "thoughts": 112,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15211
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22270,
+      "swap_used_mib": 10422
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

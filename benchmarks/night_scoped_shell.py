@@ -65,6 +65,12 @@ DENY_RULES = [
     "Bash(sh *)",
 ]
 
+# Kernwerkzeuge gleich zu Beginn schicken: sonst ruft das Modell z. B. run_shell_command ohne
+# vorheriges tool_search auf und Qwen Code lehnt ab (Nachttest 4.12.: 88x bei Qwen4, 37x bei Inkling).
+# BENCH_EAGER überschreibt die Liste (Komma-getrennt). Inkling schreibt mit eager Shell Dateien per Heredoc,
+# der strenge Prüfer lehnt ab und Inkling gibt auf (Lauf 2, 5.12.: Coding 5/33).
+EAGER_TOOLS = [t for t in os.environ.get("BENCH_EAGER", "run_shell_command,read_file,write_file,edit,glob,grep_search,list_directory").split(",") if t]
+
 ALLOW_RULES = [
     "Bash(python3 -m pytest *)",
     "Bash(python3 -m unittest *)",
@@ -125,7 +131,7 @@ def write_isolated_home() -> Path:
         "model": src.get("model"),
         "tools": {
             "approvalMode": "default",
-            "eager": [],
+            "eager": EAGER_TOOLS,
             "disabled": disabled,
         },
         "mcpServers": src.get("mcpServers"),

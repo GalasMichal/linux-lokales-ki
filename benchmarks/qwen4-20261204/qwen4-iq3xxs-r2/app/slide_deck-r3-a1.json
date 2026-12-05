@@ -1,0 +1,108 @@
+{
+  "ts": "2026-12-05T11:33:10+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "750ee9ab-2f33-4c7c-8544-f7bd9f8c819d",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3",
+  "elapsed_s": 1865.834,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.21s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.07s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "      assert s[2][\"notes\"] == [\"only on first\"] and s[3][\"notes\"] == [] and s[4][\"notes\"] == []\n>       assert len(s[2][\"imgs\"]) == 1 and s[3][\"imgs\"] == [] and s[2][\"imgs\"][0][\"alt\"] == \"Chart & more\"\nE       AssertionError: assert (1 == 1 and [{'src': 'dat...hart & more'}] == []\nE        +  where 1 = len([{'src': 'data:image/png;base64,', 'alt': 'Chart & more'}])\nE         \nE         Left contains one more item: {'src': 'data:image/png;base64,', 'alt': 'Chart & more'}\nE         Use -v to get more diff)\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:74: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_structure_alt\n1 failed, 8 passed in 17.76s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3 && cat /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3/test_visible.py (List directory and view visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3/images && file /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3/images/* (List images and detect format)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3 && python3 -m pytest -q test_visible.py (Run visible pytest suite)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3 && python3 build_deck.py content.json /tmp/deck_check.html && python3 - <<'EOF'\nimport re\nh = open('/tmp/deck_check.html', encoding='utf-8').read()\nprint(\"slides:\", len(re.findall(r'<section class=\"slide\"', h)))\nprint(\"cont slides:\", h.count(\"(cont.)\"))\nprint(\"h2 cont:\", re.findall(r'<h2>[^<]*\\(cont\\.\\)</h2>', h))\nprint(\"notes asides:\", h.count('<aside class=\"notes\">'))\nprint(\"notes hidden css:\", 'aside.notes { display: none; }' in h)\nprint(\"escaped script heading:\", 'Pitfalls &lt;script&gt;alert(1)&lt;/script&gt;' in h)\nprint(\"escaped literal b tag:\", 'Use &lt;b&gt;tags&lt;/b&gt; literally' in h)\nprint(\"thead/tbody:\", '<thead>' in h and '<tbody>' in h)\nprint(\"data uris:\", h.count('data:image/png;base64,'))\nprint(\"no path refs:\", 'images/' not in h)\nprint(\"counter:\", 'id=\"counter\"' in h)\nprint(\"keys:\", all(k in h for k in ('ArrowRight','ArrowLeft','Home','End','Space')))\nprint(\"hash js:\", 'location.hash' in h and 'hashchange' in h)\nprint(\"no external urls:\", not re.search(r'(src|href)=\"(https?:)?//', h))\nprint(\"ul count:\", h.count('<ul>'), \"li count:\", h.count('<li>'))\n# bullets per slide check\nfor m in re.finditer(r'<section class=\"slide\">(.*?)</section>', h, re.S):\n    s = m.group(1)\n    lis = s.count('<li>')\n    if lis > 6: print(\"VIOLATION >6 bullets:\", lis)\nprint(\"max bullets per slide ok\")\nEOF (Generate deck and verify MUST-item structures)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r3 && python3 -m pytest -q test_visible.py (Re-run visible pytest suite)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 9,
+    "thoughts": 13933,
+    "n_gen": null,
+    "gpu_util": 15,
+    "vram": 15242
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 12679,
+      "swap_used_mib": 14610
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

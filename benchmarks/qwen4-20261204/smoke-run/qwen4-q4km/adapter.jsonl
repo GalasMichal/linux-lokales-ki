@@ -1,0 +1,1 @@
+{"ts": "2026-12-04T23:33:46", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "run_shell_command", "to": "run_shell_command", "args_from": ["command", "description", "directory", "timeout"], "args_to": ["command", "description", "directory"]}]}

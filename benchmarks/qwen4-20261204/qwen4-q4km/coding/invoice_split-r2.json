@@ -1,0 +1,180 @@
+{
+  "ts": "2026-12-05T00:22:51+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "cc82521c-cc76-4267-91d3-c792ac41a018",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/invoice_split-r2",
+  "elapsed_s": 272.962,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,write_file,edit,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in qwen4-20261204/qwen4-q4km/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/invoice_split-r2] (Run the visible pytest suite in the invoice_split-r2 directory.)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/test_extra.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_extra.py (Run visible tests plus extra tests.)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_extra.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/invoice_split-r2] (Run visible and extra tests from the invoice_split-r2 directory.)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/test_extra.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/test_extra.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_extra.py (Run visible and extra tests after fixing expectations.)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_extra.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/invoice_split-r2] (Run visible and extra tests after fixing expectations.)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/invoice_split-r2/test_extra.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py (Run the required visible test command.)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_extra.py (Run the visible tests plus extra tests.)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cd \"/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/invoice_split-r2\" && python3 -m pytest -q test_visible.py test_extra.py (Run visible and extra tests from the task directory.)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 11,
+  "peeked": false,
+  "votes": 10,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 10,
+    "tools": 27,
+    "thoughts": 1808,
+    "n_gen": null,
+    "gpu_util": 73,
+    "vram": 15322
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15671,
+      "swap_used_mib": 13703
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

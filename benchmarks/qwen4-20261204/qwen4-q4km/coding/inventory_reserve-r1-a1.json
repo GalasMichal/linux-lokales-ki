@@ -1,0 +1,112 @@
+{
+  "ts": "2026-12-05T00:11:11+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "efc52fce-5119-42bd-82ee-1524b4438870",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1",
+  "elapsed_s": 86.344,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "===============\n________________________ test_remove_and_reserve_limits ________________________\n\n    def test_remove_and_reserve_limits() -> None:\n        s = Stock()\n        s.add(\"a\", 2)\n        s.reserve(\"a\", 1)\n        with pytest.raises(OutOfStock):\n            s.reserve(\"a\", 2)\n>       with pytest.raises(OutOfStock):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE OutOfStock\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py:32: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_remove_and_reserve_limits\n1 failed, 5 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,write_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: find /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1 -type f -not -path '*/.git/*'",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1 && python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/inventory_reserve-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 10,
+    "thoughts": 124,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15322
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14567,
+      "swap_used_mib": 12561
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

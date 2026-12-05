@@ -1,0 +1,14 @@
+[
+  {
+    "id": "bench-llama",
+    "name": "Qwen4-Nachttest",
+    "envKey": "OLLAMA_API_KEY",
+    "baseUrl": "http://127.0.0.1:11439/v1",
+    "generationConfig": {
+      "timeout": 900000,
+      "maxRetries": 1,
+      "contextWindowSize": 65536,
+      "extra_body": {"reasoning_effort": "high", "chat_template_kwargs": {"reasoning_effort": "high"}}
+    }
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "ts": "2026-12-05T09:14:43+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "0b0c68d3-32cb-4255-a684-069bd9b8bdbb",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3",
+  "elapsed_s": 213.55,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: find /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3 -type f | head -50 (List files in task directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3 && python3 -m pytest -q test_visible.py 2>&1 | tail -15 (Run visible tests to confirm current failures)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-iq3xxs-r2/coding/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 10,
+    "thoughts": 1768,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15255
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16325,
+      "swap_used_mib": 10943
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

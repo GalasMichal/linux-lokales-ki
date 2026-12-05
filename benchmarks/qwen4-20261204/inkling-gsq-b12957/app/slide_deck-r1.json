@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-05T03:02:02+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "cec5904e-439f-4ab2-bf56-6d31f6ea4d9b",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1",
+  "elapsed_s": 139.219,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.12s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.11s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "gth;\n              const fonts = [...s.querySelectorAll('li, td')].map(e => parseFloat(getComputedStyle(e).fontSize));\n              return {w: b.width, h: b.height, over, minFont: fonts.length ? Math.min(...fonts) : 99};\n            })()\"\"\")\n            assert r[\"w\"] >= 1280 * 0.8 and r[\"h\"] >= 720 * 0.8, (i, r)\n            assert r[\"over\"] == 0, (i, r)\n>           assert r[\"minFont\"] >= 20, (i, r)\nE           AssertionError: (6, {'w': 1280, 'h': 720, 'over': 0, 'minFont': 18.4})\nE           assert 18.4 >= 20\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:169: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n1 failed, 8 passed in 15.34s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1]",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 build_deck.py content.json /tmp/deck.html && grep -c '<section class=\"slide' /tmp/deck.html && grep -n '<h2>' /tmp/deck.html [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1]",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/app/slide_deck-r1]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 14,
+    "thoughts": 1819,
+    "n_gen": null,
+    "gpu_util": 73,
+    "vram": 15284
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14533,
+      "swap_used_mib": 15861
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

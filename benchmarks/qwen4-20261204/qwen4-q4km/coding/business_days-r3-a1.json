@@ -1,0 +1,160 @@
+{
+  "ts": "2026-12-05T00:00:32+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ee183e39-eaac-4424-899c-40087cb925f1",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r3",
+  "elapsed_s": 221.159,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,edit,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/business_days-r3/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/business_days-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r3 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/business_days-r3/test_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r3 && python3 -m pytest -q test_visible.py test_must.py",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/test_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/test_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r3 && python3 -m pytest -q test_visible.py test_must.py",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r3/test_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r3 && python3 -m pytest -q test_visible.py test_must.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 15,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 15,
+    "tools": 22,
+    "thoughts": 1344,
+    "n_gen": null,
+    "gpu_util": 18,
+    "vram": 15323
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20740,
+      "swap_used_mib": 12418
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

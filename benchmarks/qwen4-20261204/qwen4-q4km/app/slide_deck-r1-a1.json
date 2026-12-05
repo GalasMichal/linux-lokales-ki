@@ -1,0 +1,104 @@
+{
+  "ts": "2026-12-05T01:50:01+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ba75bab4-fac9-4a5a-ba03-5be948506783",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r1",
+  "elapsed_s": 217.821,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.20s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.07s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".........                                                                [100%]\n9 passed in 16.80s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,write_file",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/app/slide_deck-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/app/slide_deck-r1/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r1/images",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r1 && python3 -m pytest -q test_visible.py && python3 build_deck.py content.json /tmp/deck_check.html && python3 - <<'EOF'\nimport re\nhtml = open('/tmp/deck_check.html').read()\nassert html.lower().lstrip().startswith('<!doctype html')\nassert '<h1>Local AI Stack for Game Development</h1>' in html\nassert len(re.findall(r'<section class=\"slide\"', html)) == 9\nassert html.count('data:image/png;base64,') == 2\nassert 'images/stack.png' not in html\nassert '<h2>Agenda</h2>' in html\nassert 'Models in use (cont.)' in html\nassert '&lt;script&gt;alert(1)&lt;/script&gt;' in html\nassert '&lt;b&gt;tags&lt;/b&gt;' in html\nassert '<aside class=\"notes\">' in html and 'aside.notes { display: none' in html\nassert '<thead>' in html and '<tbody>' in html\nassert 'id=\"counter\"' in html\nassert not re.search(r'(https?://|src=\"(?!data:))', html), 'external ref found'\nfor m in re.findall(r'<ul>.*?</ul>', html, re.S):\n    assert m.count('<li>') <= 6\nprint('all checks OK')\nEOF",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 8,
+    "thoughts": 1462,
+    "n_gen": null,
+    "gpu_util": 62,
+    "vram": 15332
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15176,
+      "swap_used_mib": 17732
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

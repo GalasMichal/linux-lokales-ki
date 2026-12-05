@@ -11,6 +11,7 @@ Godot-3-Muster gezählt.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -19,6 +20,9 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+
+# Reasoning für llama-Backend, z. B. high für Qwen4 (off/low/high/xhigh)
+EFFORT = os.environ.get("GDS_REASONING", "medium")
 
 GODOT = str(Path.home() / ".local/share/godot-4.7.1/Godot_v4.7.1-stable_linux.x86_64")
 
@@ -77,8 +81,8 @@ def ask(backend: str, model: str, base: str, prompt: str) -> str:
                                                      "keep_alive": "5m", "options": {"num_ctx": 16384}})
         return r["message"]["content"]
     r = post(f"{base}/v1/chat/completions", {"model": model, "messages": msgs, "max_tokens": 12000,
-                                             "reasoning_effort": "medium",
-                                             "chat_template_kwargs": {"reasoning_effort": "medium"}})
+                                             "reasoning_effort": EFFORT,
+                                             "chat_template_kwargs": {"reasoning_effort": EFFORT}})
     return r["choices"][0]["message"].get("content") or ""
 
 

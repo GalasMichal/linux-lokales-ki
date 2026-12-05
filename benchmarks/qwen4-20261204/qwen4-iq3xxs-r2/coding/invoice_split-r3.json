@@ -1,0 +1,120 @@
+{
+  "ts": "2026-12-05T09:30:19+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "eaedfb8a-a965-43c1-bfd6-f205558e45bc",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3",
+  "elapsed_s": 320.669,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "tal_cents = int(to_money(total) * 100)\n        weight_sum = sum(decimal_weights)\n        if weight_sum == 0:\n            raise ValueError(\"weights must not be all zero\")\n    \n        # Largest-remainder method with exact rational arithmetic: floor each\n        # share in cents, then hand the leftover cents to the largest remainders.\n>       ideal = [Fraction(total_cents) * (Fraction(w) / weight_sum) for w in decimal_weights]\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for /: 'Fraction' and 'decimal.Decimal'\n\nallocate.py:23: TypeError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_three_way_split_sums - TypeError: unsupported op...\n1 failed, 1 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "ct rational arithmetic: floor each\n        # share in cents, then hand the leftover cents to the largest remainders.\n>       ideal = [Fraction(total_cents) * (Fraction(w) / weight_sum) for w in decimal_weights]\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for /: 'Fraction' and 'decimal.Decimal'\n\nallocate.py:23: TypeError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_pass_to_pass.py::test_single_part\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_pass_to_pass.py::test_even_split\n2 failed in 0.01s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "otal_cents) * (Fraction(w) / weight_sum) for w in decimal_weights]\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: unsupported operand type(s) for /: 'Fraction' and 'decimal.Decimal'\n\nallocate.py:23: TypeError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_largest_remainder\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_types\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_zero_total\n3 failed, 5 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3 (List working directory)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3 && python3 -m pytest -q test_visible.py 2>&1 | tail -20 (Run visible tests to confirm baseline failures)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/invoice_split-r3 && python3 -m pytest -q test_visible.py 2>&1 | tail -3 (Re-run visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 12,
+    "thoughts": 5050,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15255
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16271,
+      "swap_used_mib": 11653
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

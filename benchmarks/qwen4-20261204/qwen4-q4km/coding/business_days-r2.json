@@ -1,0 +1,132 @@
+{
+  "ts": "2026-12-04T23:56:46+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "02d6bf90-3071-4f6e-95fb-2e54677e5edd",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r2",
+  "elapsed_s": 174.415,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:read_file,run_shell_command,write_file,edit,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/qwen4-q4km/coding/business_days-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/coding/business_days-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | tail -20 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r2]",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/business_days-r2/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/business_days-r2/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/coding/business_days-r2/test_business_days.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q 2>&1 | tail -25 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r2]",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r2/test_business_days.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q 2>&1 | tail -30 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r2]",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km/coding/business_days-r2/test_business_days.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q 2>&1 | tail -10; echo '--- visible only ---'; python3 -m pytest -q test_visible.py 2>&1 | tail -5 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/business_days-r2]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 15,
+    "thoughts": 1080,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15318
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 21936,
+      "swap_used_mib": 11983
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -1,0 +1,100 @@
+{
+  "ts": "2026-12-05T11:52:32+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "5bb258af-c209-42f3-a5b4-2aed657906c5",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2",
+  "elapsed_s": 39.84,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "== [Decimal('33....imal('33.33')]\nE         \nE         At index 0 diff: 33.33 != Decimal('33.34')\nE         Use -v to get more diff\n\ntest_visible.py:9: AssertionError\n_______________________________ test_half_up_tax _______________________________\n\n    def test_half_up_tax() -> None:\n>       assert line_total(\"0.25\", \"0.5\") == Decimal(\"0.38\")\nE       AssertionError: assert 0.38 == Decimal('0.38')\nE        +  where 0.38 = line_total('0.25', '0.5')\nE        +  and   Decimal('0.38') = Decimal('0.38')\n\ntest_visible.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_three_way_split_sums - AssertionError: assert [3...\nFAILED test_visible.py::test_half_up_tax - AssertionError: assert 0.38 == Dec...\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_half_up_everywhere\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_types\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights0]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights1]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights2]\n6 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2 (List task directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/invoice_split-r2 && python3 -m pytest -q test_visible.py (Run visible tests (baseline))",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 7,
+    "thoughts": 1290,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15212
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22306,
+      "swap_used_mib": 10549
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -1,0 +1,136 @@
+{
+  "ts": "2026-12-05T02:18:50+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "b63d4bc8-c907-4161-8538-71255c9a7c62",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3",
+  "elapsed_s": 56.833,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/coding/invoice_split-r3] (Run visible pytest tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 16,
+    "thoughts": 394,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15268
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15786,
+      "swap_used_mib": 12451
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

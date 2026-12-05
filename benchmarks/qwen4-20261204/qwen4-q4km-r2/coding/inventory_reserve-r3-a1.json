@@ -1,0 +1,132 @@
+{
+  "ts": "2026-12-05T12:57:45+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "306190fb-fa56-4f73-8105-443038ff67c0",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3",
+  "elapsed_s": 172.955,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3 (List task directory)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd \"/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3\" && python3 -m pytest -q test_visible.py (Run visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3/test_scratch_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd \"/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/inventory_reserve-r3\" && python3 -m pytest -q test_scratch_must.py test_visible.py (Run MUST checks plus visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: delete file remove",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 15,
+    "thoughts": 1251,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15624
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 11117,
+      "swap_used_mib": 11811
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

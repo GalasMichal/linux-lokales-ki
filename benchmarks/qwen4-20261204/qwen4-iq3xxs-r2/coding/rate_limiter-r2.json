@@ -1,0 +1,104 @@
+{
+  "ts": "2026-12-05T09:54:36+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "8fe7d924-700f-4529-be18-af4fb70b9c7f",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2",
+  "elapsed_s": 90.19,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/rate_limiter-r2] (Run visible pytest suite)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 8,
+    "thoughts": 375,
+    "n_gen": null,
+    "gpu_util": 14,
+    "vram": 15255
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15403,
+      "swap_used_mib": 13119
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-05T02:14:17+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "56d5d280-2d3e-46e9-9aba-e83522f5d400",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2",
+  "elapsed_s": 55.235,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/coding/inventory_reserve-r2]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 11,
+    "thoughts": 891,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15268
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14334,
+      "swap_used_mib": 11890
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

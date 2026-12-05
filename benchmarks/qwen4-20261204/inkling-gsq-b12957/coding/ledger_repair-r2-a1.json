@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-05T02:24:31+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "dec02ed1-5328-48e5-aef8-f5594a7848ab",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2",
+  "elapsed_s": 43.521,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-b12957/coding/ledger_repair-r2] (Run visible tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 14,
+    "thoughts": 126,
+    "n_gen": null,
+    "gpu_util": 68,
+    "vram": 15270
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15986,
+      "swap_used_mib": 13837
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

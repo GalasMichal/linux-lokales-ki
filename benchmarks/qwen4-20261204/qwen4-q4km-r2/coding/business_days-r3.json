@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-05T12:35:53+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "d089ccc4-1132-43fa-a362-64744ae5a1fc",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3",
+  "elapsed_s": 147.982,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "_____________________ test_due_date_skips_holiday __________________________\n\n    def test_due_date_skips_holiday() -> None:\n        holidays = [date(2026, 12, 25)]\n>       assert due_date(date(2026, 12, 24), 1, holidays) == date(2026, 12, 28)\nE       assert datetime.date(2026, 12, 25) == datetime.date(2026, 12, 28)\nE        +  where datetime.date(2026, 12, 25) = due_date(datetime.date(2026, 12, 24), 1, [datetime.date(2026, 12, 25)])\nE        +    where datetime.date(2026, 12, 24) = date(2026, 12, 24)\nE        +  and   datetime.date(2026, 12, 28) = date(2026, 12, 28)\n\ntest_visible.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_due_date_skips_holiday - assert datetime.date(20...\n1 failed, 1 passed in 0.03s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3 (List task directory contents)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3] (Run visible pytest suite)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/calendar_utils.py' in qwen4-20261204/qwen4-q4km-r2/coding",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/__pycache__/*' in qwen4-20261204/qwen4-q4km-r2/coding/business_days-r3",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 11,
+    "thoughts": 2559,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15307
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 11179,
+      "swap_used_mib": 10325
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

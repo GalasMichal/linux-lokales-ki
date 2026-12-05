@@ -1,0 +1,12 @@
+{
+  "task_ok": {
+    "kanban_app": true,
+    "slide_deck": true
+  },
+  "must_pattern": {
+    "kanban_app": false,
+    "slide_deck": false
+  },
+  "cutover": true,
+  "reason": "core tasks repeatedly resolved, no must-loss pattern"
+}

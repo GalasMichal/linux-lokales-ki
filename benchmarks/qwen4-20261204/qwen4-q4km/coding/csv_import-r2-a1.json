@@ -1,0 +1,88 @@
+{
+  "ts": "2026-12-05T00:07:54+0100",
+  "task": "csv_import",
+  "title": "Contact CSV import with quoting and dedupe",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "8913093b-09fd-4ca6-ba3c-df1096a94ae9",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/csv_import-r2",
+  "elapsed_s": 40.707,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "one:\n        rows = parse_csv(\"name,email,city\\nAnn,Ann@X.org ,Kiel\\nAnna,ann@x.org,Bonn\\nBo,bo@x.org,Ulm\\n\")\n        out = dedupe(rows)\n>       assert [(c.name, c.email) for c in out] == [(\"Ann\", \"ann@x.org\"), (\"Bo\", \"bo@x.org\")]\nE       AssertionError: assert [('Ann', 'Ann..., 'bo@x.org')] == [('Ann', 'ann..., 'bo@x.org')]\nE         \nE         At index 0 diff: ('Ann', 'Ann@X.org ') != ('Ann', 'ann@x.org')\nE         Left contains one more item: ('Bo', 'bo@x.org')\nE         Use -v to get more diff\n\ntest_visible.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_quoted_name_with_comma - ValueError: too many va...\nFAILED test_visible.py::test_dedupe_keeps_first_normalized - AssertionError: ...\n2 failed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "rows = []\n        for line in lines[1:]:\n>           name, email, city = line.split(\",\")\n            ^^^^^^^^^^^^^^^^^\nE           ValueError: not enough values to unpack (expected 3, got 2)\n\nimporter.py:8: ValueError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_musts.py::test_header_order_and_missing_city\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_musts.py::test_quotes_inside_quotes\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_musts.py::test_dedupe_order_three_way\n3 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,write_file,edit,glob",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/csv_import-r2 && cat /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/coding/csv_import-r2/*.py (List directory and show Python files)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 4,
+    "thoughts": 60,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15322
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15912,
+      "swap_used_mib": 12512
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

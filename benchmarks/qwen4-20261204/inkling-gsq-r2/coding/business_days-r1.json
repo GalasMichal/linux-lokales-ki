@@ -1,0 +1,96 @@
+{
+  "ts": "2026-12-05T11:46:49+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "a8acf3a3-4995-41f9-8ec5-cd45cc1236df",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/business_days-r1",
+  "elapsed_s": 22.583,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "__________________________\n\n    def test_due_date_skips_holiday() -> None:\n        holidays = [date(2026, 12, 25)]\n>       assert due_date(date(2026, 12, 24), 1, holidays) == date(2026, 12, 28)\nE       assert datetime.date(2026, 12, 25) == datetime.date(2026, 12, 28)\nE        +  where datetime.date(2026, 12, 25) = due_date(datetime.date(2026, 12, 24), 1, [datetime.date(2026, 12, 25)])\nE        +    where datetime.date(2026, 12, 24) = date(2026, 12, 24)\nE        +  and   datetime.date(2026, 12, 28) = date(2026, 12, 28)\n\ntest_visible.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_half_open_week - assert 6 == 5\nFAILED test_visible.py::test_due_date_skips_holiday - assert datetime.date(20...\n2 failed in 0.04s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py::test_same_day_is_zero\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py::test_end_before_start\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py::test_negative_steps\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py::test_zero_on_weekend_and_weekday\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/business_days/hidden/test_musts.py::test_holidays_generator_accepted\n6 failed, 1 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/business_days-r1 (List directory contents)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/business_days-r1/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/business_days-r1/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/business_days-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat calendar_utils.py sla.py test_visible.py [in /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/business_days-r1] (Show files (cwd was set to dir? no, root))",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 6,
+    "thoughts": 212,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15179
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22937,
+      "swap_used_mib": 10228
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

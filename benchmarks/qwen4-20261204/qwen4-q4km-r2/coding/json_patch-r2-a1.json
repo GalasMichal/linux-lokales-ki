@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-05T13:24:02+0100",
+  "task": "json_patch",
+  "title": "JSON Patch subset with pointer escaping",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "89ad1979-fff9-4bc9-9a94-90ca63f4553f",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2",
+  "elapsed_s": 634.328,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "_\n\n    def test_errors_are_patcherror() -> None:\n        assert issubclass(PatchError, ValueError)\n        for ops in (\n            [{\"op\": \"move\", \"path\": \"/a\"}],\n            [{\"op\": \"add\", \"path\": \"/a/9\", \"value\": 0}],\n            [{\"op\": \"replace\", \"path\": \"/zz\", \"value\": 0}],\n        ):\n>           with pytest.raises(PatchError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE PatchError\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py:28: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_errors_are_patcherror\n1 failed, 4 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*' in qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | tail -30 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2] (Run visible tests to confirm current failures)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | tail -20 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2] (Re-run visible tests after the fix)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/test_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_must.py 2>&1 | tail -20 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2] (Run visible tests plus MUST verification tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2/test_must.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py test_must.py 2>&1 | tail -15 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2] (Re-run all tests after fixing the test expectation)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py 2>&1 | tail -5 [in /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/json_patch-r2] (Final run of the visible test command)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 14,
+    "thoughts": 10028,
+    "n_gen": null,
+    "gpu_util": 20,
+    "vram": 14855
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 7927,
+      "swap_used_mib": 13671
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

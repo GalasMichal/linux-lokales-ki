@@ -1,0 +1,92 @@
+{
+  "ts": "2026-12-05T12:01:20+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ed2a4c60-317e-4c85-962f-8ecfc08f4ddb",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/rate_limiter-r1",
+  "elapsed_s": 21.662,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "17: AssertionError\n____________________________ test_keys_are_isolated ____________________________\n\n    def test_keys_are_isolated() -> None:\n        clock = FakeClock()\n        reg = LimiterRegistry(capacity=2, refill_per_sec=0, clock=clock)\n        assert reg.allow(\"alice\", 2)\n        assert not reg.allow(\"alice\")\n>       assert reg.allow(\"bob\")\nE       AssertionError: assert False\nE        +  where False = allow('bob')\nE        +    where allow = <registry.LimiterRegistry object at 0x7f4578a42120>.allow\n\ntest_visible.py:28: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_refill_uses_injected_clock - assert not True\nFAILED test_visible.py::test_keys_are_isolated - AssertionError: assert False\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "./../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_capped_after_long_idle\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_cost_validation[0]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_cost_validation[-1]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_cost_validation[5]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/rate_limiter/hidden/test_musts.py::test_registry_buckets_independent_over_time\n6 failed, 1 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/coding/rate_limiter-r1 (List task directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/rate_limiter-r1/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/rate_limiter-r1/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/inkling-gsq-r2/coding/rate_limiter-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 5,
+    "thoughts": 32,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15213
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22785,
+      "swap_used_mib": 11626
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

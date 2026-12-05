@@ -1,0 +1,112 @@
+{
+  "ts": "2026-12-05T12:16:16+0100",
+  "task": "kanban_app",
+  "title": "Kanban board web app from scratch (backend + frontend)",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "a671e1a2-1109-401b-9e1f-e0a91f4f77da",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2",
+  "elapsed_s": 160.355,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.61s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.43s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "............                                                             [100%]\n12 passed in 9.13s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2 && cat /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2/test_visible.py 2>/dev/null (List directory and show test file)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: mkdir -p /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2/static (Create static directory)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2/server.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2/static/index.html",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2/static/style.css",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2/static/app.js",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2 && python3 -m pytest -q test_visible.py (Run visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/inkling-gsq-r2/app/kanban_app-r2 && python3 - <<'EOF'\nimport json, subprocess, sys, time, socket, urllib.request, urllib.error, tempfile, os\ndef free_port():\n    with socket.socket() as s:\n        s.bind((\"127.0.0.1\",0)); return s.getsockname()[1]\nport=free_port(); data=tempfile.mktemp(suffix=\".json\")\nproc=subprocess.Popen([sys.executable,\"server.py\",\"--port\",str(port),\"--data\",data])\nbase=f\"http://127.0.0.1:{port}\"\nfor _ in range(100):\n    try: urllib.request.urlopen(base+\"/api/cards\",timeout=1); break\n    except OSError: time.sleep(0.05)\ndef call(m,p,b=None):\n    req=urllib.request.Request(base+p,data=json.dumps(b).encode() if b is not None else None,method=m,headers={\"Content-Type\":\"application/json\"})\n    try:\n        with urllib.request.urlopen(req,timeout=5) as r: return r.status,json.loads(r.read() or b\"null\")\n    except urllib.error.HTTPError as e:\n        raw=e.read(); return e.code, json.loads(raw) if raw else None\nfor i in range(4): call(\"POST\",\"/api/cards\",{\"title\":f\"t{i}\"})\nfor i in range(1,5): print(call(\"PATCH\",f\"/api/cards/{i}\",{\"column\":\"doing\"}))\nprint(call(\"GET\",\"/api/cards\"))\nprint(call(\"PATCH\",\"/api/cards/1\",{\"position\":99}))\nprint(call(\"POST\",\"/api/cards\",{\"title\":\"\"}))\nprint(call(\"PATCH\",\"/api/cards/999\",{\"title\":\"x\"}))\nprint(call(\"PATCH\",\"/api/cards/1\",{\"column\":\"bogus\"}))\nproc.terminate()\nEOF (Smoke test WIP limit, position clamp, errors)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 8,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 8,
+    "tools": 10,
+    "thoughts": 566,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15214
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 19811,
+      "swap_used_mib": 11275
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

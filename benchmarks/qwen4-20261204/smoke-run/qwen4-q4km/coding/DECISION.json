@@ -1,0 +1,10 @@
+{
+  "task_ok": {
+    "business_days": false
+  },
+  "must_pattern": {
+    "business_days": false
+  },
+  "cutover": false,
+  "reason": "stay 64K: missing repeated core success or must-loss pattern"
+}

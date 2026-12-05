@@ -45,6 +45,23 @@ load_version_paths() {
   REGISTRY_PATCHER="$PATCH_DIR/patch_registry.py"
   GIT_PATCHER="$PATCH_DIR/patch_git_snapshot.py"
   case "$version" in
+    0.29.4)
+      TARGET="/srv/ai/apps/qwen-code/lib/qwen-code/lib/chunks/chunk-ACLN7PHQ.js"
+      REGISTRY_TARGET="/srv/ai/apps/qwen-code/lib/qwen-code/lib/chunks/chunk-E7GV6DAC.js"
+      GIT_TARGET="/srv/ai/apps/qwen-code/lib/qwen-code/lib/chunks/chunk-LL6R3Y4S.js"
+      ORIGINAL_SHA="c678fcfe058886cf699ac8817958a8ae1ee7c277c2672f054dce4b108b06cdf2"
+      PATCHED_TOOLSEARCH_SHA="7e2a139f27b18f1aa9bc17cf8788201589264515cb50906502542be003482e67"
+      REGISTRY_STOCK_SHA="f7212fa8076e224d31723fb7279347436e7159b9ef94e028eeaa0097f3fc204b"
+      # Registry-SHA nach diesem Skript, noch ohne Compact-State-Ledger.
+      # Der Ledger liegt auf derselben Datei und wird nur von upgrade-qwen-0.29.4.sh gesetzt.
+      REGISTRY_PATCHED_SHA="ddbe64e084a2fcd5439d8250a5021202739e280c0ab536db4cb1e3113b963382"
+      GIT_STOCK_SHA="c3f65675e4d314107dcae0db862501bab31c256cadcfa98173537f60a86289df"
+      GIT_PATCHED_SHA="2209f290f6fc8b1221cf54d7c5c8eb38b1e355d3c2d15bc6314a034942b5c624"
+      TOOLSEARCH_BAK_NAME="chunk-ACLN7PHQ.js.bak"
+      REGISTRY_BAK_NAME="chunk-E7GV6DAC.js.bak"
+      GIT_BAK_NAME="chunk-LL6R3Y4S.js.bak"
+      KEYWORD_MARKER="mcpShortNameForSelect"
+      ;;
     0.24.7)
       TARGET="/srv/ai/apps/qwen-code/lib/qwen-code/lib/chunks/tool-search-AO4V2HFN.js"
       REGISTRY_TARGET="/srv/ai/apps/qwen-code/lib/qwen-code/lib/chunks/chunk-AN36BHDM.js"

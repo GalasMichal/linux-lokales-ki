@@ -1,0 +1,104 @@
+{
+  "ts": "2026-12-05T09:05:27+0100",
+  "task": "csv_import",
+  "title": "Contact CSV import with quoting and dedupe",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e304858e-83df-4987-9d81-8854578220d6",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2",
+  "elapsed_s": 58.916,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": false,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.02s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "nux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_pass_to_pass.py:6: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntext = 'name,email,city\\n'\n\n    def parse_csv(text: str) -> list[Contact]:\n        rows = list(csv.DictReader(io.StringIO(text)))\n        if not rows or not any(h and h.strip().lower() == \"email\" for h in rows[0].keys()):\n>           raise ValueError(\"missing required column: email\")\nE           ValueError: missing required column: email\n\nimporter.py:10: ValueError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/csv_import/hidden/test_pass_to_pass.py::test_header_only\n1 failed, 1 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".....                                                                    [100%]\n5 passed in 0.00s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2 && python3 -m pytest -q /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/test_visible.py 2>&1 | tail -40 (List dir and run visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/model.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/coding/csv_import-r2/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 8,
+    "thoughts": 179,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15255
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16030,
+      "swap_used_mib": 10378
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "regression",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

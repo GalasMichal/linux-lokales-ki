@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-05T15:45:33+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "c6fd0f07-ed4e-45d6-980b-9664687f2df6",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3",
+  "elapsed_s": 331.417,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.18s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.26s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "b.right + 2 || r.bottom > innerHeight + 2; }).length;\n              const fonts = [...s.querySelectorAll('li, td')].map(e => parseFloat(getComputedStyle(e).fontSize));\n              return {w: b.width, h: b.height, over, minFont: fonts.length ? Math.min(...fonts) : 99};\n            })()\"\"\")\n            assert r[\"w\"] >= 1280 * 0.8 and r[\"h\"] >= 720 * 0.8, (i, r)\n>           assert r[\"over\"] == 0, (i, r)\nE           AssertionError: (6, {'w': 1280, 'h': 720, 'over': 4, 'minFont': 28.16})\nE           assert 4 == 0\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:168: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n1 failed, 8 passed in 15.95s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3 (List working directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3/images (Check images)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3 && python3 -m pytest -q test_visible.py (Run visible tests)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3 && python3 -m pytest -q test_visible.py (Re-run visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/app/slide_deck-r3 && python3 build_deck.py content.json deck.html && python3 - <<'EOF'\nfrom pathlib import Path\nh = Path(\"deck.html\").read_text()\nchecks = {\n  \"doctype\": h.lower().lstrip().startswith(\"<!doctype html\"),\n  \"h1 title\": \"<h1>Local AI Stack for Game Development</h1>\" in h,\n  \"subtitle\": 'class=\"subtitle\"' in h,\n  \"author\": 'class=\"author\"' in h,\n  \"agenda h2\": \"<h2>Agenda</h2>\" in h,\n  \"9 slides\": h.count('<section class=\"slide\"') == 9,\n  \"cont heading\": \"Models in use (cont.)\" in h,\n  \"escaped script\": \"&lt;script&gt;alert(1)&lt;/script&gt;\" in h and \"<script>alert\" not in h,\n  \"escaped b tag\": \"&lt;b&gt;tags&lt;/b&gt;\" in h,\n  \"data uris x2\": h.count(\"data:image/png;base64,\") == 2,\n  \"no external img src\": 'src=\"images/' not in h and \"http\" not in h.replace('http://www.w3.org',''),\n  \"thead\": \"<thead>\" in h and \"<tbody>\" in h,\n  \"notes aside\": '<aside class=\"notes\">' in h,\n  \"notes hidden\": \"aside.notes {\\n  display: none;\" in h,\n  \"counter\": '<div id=\"counter\">' in h,\n  \"hash logic\": \"location.hash\" in h and \"replaceState\" in h,\n}\nfor k, v in checks.items():\n    print((\"OK  \" if v else \"FAIL\"), k)\nEOF (Build deck and verify MUST requirements)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: record artifact",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 11,
+    "thoughts": 1454,
+    "n_gen": null,
+    "gpu_util": 17,
+    "vram": 15084
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 4364,
+      "swap_used_mib": 14981
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

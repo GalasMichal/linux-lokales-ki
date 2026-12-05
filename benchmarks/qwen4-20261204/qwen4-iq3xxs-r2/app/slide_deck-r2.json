@@ -1,0 +1,112 @@
+{
+  "ts": "2026-12-05T11:02:00+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "49aecc1a-04db-4824-976f-711b0d8a6441",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2",
+  "elapsed_s": 229.216,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.25s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.24s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "\"\"\")\n>           assert r[\"w\"] >= 1280 * 0.8 and r[\"h\"] >= 720 * 0.8, (i, r)\nE           AssertionError: (0, {'w': 1249, 'h': 110.4375, 'over': 0, 'minFont': 99})\nE           assert (1249 >= (1280 * 0.8) and 110.4375 >= (720 * 0.8))\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:167: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_notes_hidden\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_navigation\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_hash_start\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n4 failed, 5 passed in 9.48s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2 (List working directory)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2/test_visible.py 2>/dev/null | head -200 (Show visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat content.json && ls images [in /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2] (Show content.json and images)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2] (Run visible tests)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 build_deck.py content.json /tmp/deck_check.html && python3 - <<'EOF'\nimport re\nh = open('/tmp/deck_check.html').read()\nprint(\"slides:\", len(re.findall(r'<section class=\"slide\"', h)))\nprint(\"cont heading:\", \"Hardware (cont.)\" in h or \"(cont.)\" in h)\nprint(\"script escaped:\", \"&lt;script&gt;alert(1)&lt;/script&gt;\" in h, \"| raw <script>alert:\", \"<script>alert(1)\" in h)\nprint(\"b escaped:\", \"Use &lt;b&gt;tags&lt;/b&gt; literally\" in h)\nprint(\"no external urls:\", not re.search(r'(src|href)=\"(?!data:|#)[a-z]+://', h), \"| no images/stack.png:\", \"images/stack.png\" not in h)\nprint(\"notes asides:\", h.count('<aside class=\"notes\">'))\nprint(\"counter div:\", '<div id=\"counter\">' in h)\nEOF [in /srv/ai/workspaces/qwen4-20261204/qwen4-iq3xxs-r2/app/slide_deck-r2] (Generate deck and check MUST requirements)",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:record_artifact",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: artifact recording",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: record artifact file",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 10,
+    "thoughts": 565,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15235
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 13321,
+      "swap_used_mib": 14660
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

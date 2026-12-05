@@ -1,0 +1,10 @@
+{
+  "task_ok": {
+    "colony_sim": true
+  },
+  "must_pattern": {
+    "colony_sim": false
+  },
+  "cutover": true,
+  "reason": "core tasks repeatedly resolved, no must-loss pattern"
+}

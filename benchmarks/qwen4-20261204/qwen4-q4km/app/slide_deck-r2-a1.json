@@ -1,0 +1,108 @@
+{
+  "ts": "2026-12-05T01:52:58+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "27a9d6a1-8371-4afd-b4fe-a6539a6cac9a",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r2",
+  "elapsed_s": 172.691,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.27s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.09s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".........                                                                [100%]\n9 passed in 17.12s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    },
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,write_file,edit",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/app/slide_deck-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km/app/slide_deck-r2/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km/app/slide_deck-r2/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r2 && python3 -m pytest -q test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/qwen4-20261204/qwen4-q4km/app/slide_deck-r2 && python3 build_deck.py content.json /tmp/deck_check.html && grep -o '<h2>[^<]*</h2>' /tmp/deck_check.html && grep -c '<aside class=\"notes\">' /tmp/deck_check.html && grep -o '&lt;script&gt;[^<]*' /tmp/deck_check.html | head -2 && grep -c 'data:image/png;base64,' /tmp/deck_check.html && grep -o 'id=\"counter\"' /tmp/deck_check.html",
+      "status": "completed"
+    },
+    {
+      "name": "ToolCall",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 9,
+    "thoughts": 513,
+    "n_gen": null,
+    "gpu_util": 39,
+    "vram": 15332
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14957,
+      "swap_used_mib": 17817
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

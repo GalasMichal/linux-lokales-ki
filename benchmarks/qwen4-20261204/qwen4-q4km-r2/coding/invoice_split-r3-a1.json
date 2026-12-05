@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-05T13:06:20+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "high",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "7ee1444d-0b1d-4aa5-80b9-05fbca239fe9",
+  "workspace": "/srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3",
+  "elapsed_s": 169.858,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "m = sum(parts)\n        if weight_sum == 0:\n            raise ValueError(\"weights must not sum to zero\")\n    \n        exact = [Decimal(total_cents * w / weight_sum) for w in parts]\n        cents = [e.to_integral_value(rounding=ROUND_FLOOR) for e in exact]\n        remainder = [e - c for e, c in zip(exact, cents)]\n    \n        order = sorted(range(len(parts)), key=lambda i: (-remainder[i], i))\n>       for i in order[: total_cents - sum(cents)]:\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: slice indices must be integers or None or have an __index__ method\n\nallocate.py:23: TypeError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_three_way_split_sums - TypeError: slice indices ...\n1 failed, 1 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "ounding=ROUND_FLOOR) for e in exact]\n        remainder = [e - c for e, c in zip(exact, cents)]\n    \n        order = sorted(range(len(parts)), key=lambda i: (-remainder[i], i))\n>       for i in order[: total_cents - sum(cents)]:\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: slice indices must be integers or None or have an __index__ method\n\nallocate.py:23: TypeError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_pass_to_pass.py::test_single_part\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_pass_to_pass.py::test_even_split\n2 failed in 0.01s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "y=lambda i: (-remainder[i], i))\n>       for i in order[: total_cents - sum(cents)]:\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: slice indices must be integers or None or have an __index__ method\n\nallocate.py:23: TypeError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_largest_remainder\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_types\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_zero_total\n3 failed, 5 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3 (List task directory)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/test_invariants.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to qwen4-20261204/qwen4-q4km-r2/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 11,
+    "thoughts": 1656,
+    "n_gen": null,
+    "gpu_util": 2,
+    "vram": 14915
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 8179,
+      "swap_used_mib": 13373
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}
