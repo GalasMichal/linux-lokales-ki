@@ -71,3 +71,13 @@ Im Arbeitsplatz hing CODER 10 Minuten und gab dann auf: Desktop-Programme (Claud
   - Prompt-Verarbeitung gleich.
   - Details in `benchmarks/llamacpp-b12953-20261203/SUMMARY.md`.
 - **Zurück auf b12847:** In `local-coder-server.service` und `scripts/deploy-local-coder.sh` den Pfad zurücksetzen. b12847 bleibt in `/srv/ai/apps/llama.cpp-b12847/`.
+
+## Änderung 10.12.2026: llama.cpp b12957 → b13146
+
+Offizielles CUDA-13.5-Release b13146 (sha256 geprüft, cudart im selben Ordner) unter `/srv/ai/apps/llama.cpp-b13146/llama-b13146`. Es enthält #33256 (Compute-Buffer-Fix, Issue #32910). Messung: [benchmarks/llamacpp-b13146-20261210/SUMMARY.md](../benchmarks/llamacpp-b13146-20261210/SUMMARY.md).
+
+- Ausgabe: ~122 → ~135 t/s bei kurzem Prompt, ~112 → ~118 t/s bei 28K.
+- Prompt-Tempo: gleich.
+- VRAM: gleich, 14,5 GB.
+
+Zurück: in `apps/local-coder/systemd/local-coder-server.service` und `scripts/deploy-local-coder.sh` wieder `b12957` eintragen, die Unit nach `~/.config/systemd/user/` kopieren, dann `systemctl --user daemon-reload` und `systemctl --user restart local-coder-server.service`.

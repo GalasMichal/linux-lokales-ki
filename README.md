@@ -2,7 +2,7 @@
 
 **Ein kompletter KI-Arbeitsplatz auf dem eigenen PC:** Coding-Agent, Chat, Bilder, Video und Sprache. Ohne Cloud, alles nur auf `127.0.0.1`.
 
-> **Stand: 05.12.2026.** Der Coding-Agent läuft jetzt mit **Inkling 2 Mini** über llama.cpp. Er löst 32 von 33 Coding-Aufgaben, das Qwen3.8 27B von vorher schaffte 22, und ist dabei gut viermal so schnell. Details stehen unter [Benchmarks](#benchmarks).
+> **Stand: 10.12.2026.** Der Coding-Agent läuft jetzt mit **Inkling 2 Mini** über llama.cpp. Er löst 32 von 33 Coding-Aufgaben, das Qwen3.8 27B von vorher schaffte 22, und ist dabei gut viermal so schnell. Details stehen unter [Benchmarks](#benchmarks).
 
 ![KI-Arbeitsplatz — Systemstatus](docs/assets/readme/ki-arbeitsplatz-system.png)
 
@@ -12,6 +12,7 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 
 | Datum | Änderung |
 |---|---|
+| 10.12.2026 | **llama.cpp b13146** für `local-coder`: Ausgabe **+5–10 %**, VRAM gleich ([Messung](benchmarks/llamacpp-b13146-20261210/SUMMARY.md)) |
 | 05.12.2026 | **Qwen Code 0.29.4** (alle Patches portiert) und **Ollama 0.40.21** ([Update](docs/UPDATE_2026-12-05.md)) |
 | 05.12.2026 | Nachttest **Qwen4-35B-A3B gegen Inkling**: Qwen4 ist robuster, aber auf 16 GB rund dreimal langsamer. Inkling bleibt `local-coder` ([Auswertung](benchmarks/qwen4-20261204/SUMMARY.md)) |
 | 03.12.2026 | **llama.cpp b12957** mit den Inkling-Fixes (#33504, #33507): Ausgabe **+11–13 %** ([Messung](benchmarks/llamacpp-b12953-20261203/SUMMARY.md)) |
@@ -75,6 +76,7 @@ Alle Tests laufen nachts im echten Workflow: Qwen Code als Agent, ein strenger P
   - [drei Inkling-Quants](benchmarks/inkling-quants-20261202/SUMMARY.md)
   - [llama.cpp-Update](benchmarks/llamacpp-b12953-20261203/SUMMARY.md)
   - [Qwen4-35B-A3B gegen Inkling](benchmarks/qwen4-20261204/SUMMARY.md)
+  - [llama.cpp b13146](benchmarks/llamacpp-b13146-20261210/SUMMARY.md)
 
 | Kanban-App (Inkling, von Grund auf gebaut) | Präsentation (Inkling-Generator) |
 |---|---|
@@ -101,7 +103,7 @@ Alle Tests laufen nachts im echten Workflow: Qwen Code als Agent, ein strenger P
 | Komponente | Version |
 |---|---|
 | Qwen Code | **0.29.4** mit eigenen Patches (ToolSearch-MCP-Alias, Compact State Ledger, …) |
-| llama.cpp | **b12957** (offizielles CUDA-Release, nur für `local-coder`) |
+| llama.cpp | **b13146** (offizielles CUDA-Release, nur für `local-coder`) |
 | Ollama | **0.40.21** |
 | Open WebUI | **0.11.4** (Podman, festes Image-Tag) |
 | ComfyUI | **0.46.0** |
@@ -244,7 +246,7 @@ Erlaubte Provider sind nur `local-coder` (Standard), `local-fast` und `local-qua
 ### 4b. local-coder (Inkling 2 Mini über llama.cpp)
 
 ```bash
-# offizielles CUDA-Release nach /srv/ai/apps/llama.cpp-b12957/llama-b12957 entpacken (inkl. cudart)
+# offizielles CUDA-Release nach /srv/ai/apps/llama.cpp-b13146/llama-b13146 entpacken (inkl. cudart)
 # GGUF nach /srv/ai/models/gguf/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
 ./scripts/deploy-local-coder.sh   # Tool-Adapter :11438 + llama-server :8095 (Start bei Bedarf)
 # Doku: docs/LOCAL_CODER.md
