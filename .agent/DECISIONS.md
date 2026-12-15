@@ -308,3 +308,11 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
 
   Bilder: gleiche Komposition, Details leicht anders. Beleg `docs/COMFYUI_0_49_UPGRADE.md`.
 - Neu nutzbar: Seamless Tiling (Texturen für Godot), ACE Music V1 Flash (Modell nicht geladen), Sparse Attention, Chat-Nodes, Direct3D-V3, BiRefNet-v2.
+
+## 2026-12-15 — ACE Music V1 Flash geladen
+
+- Mike: „und was mit dem ace ??“, danach „Gut, committen“ (Probestücke angehört).
+- Checkpoint `ace_music_v1_flash_int8_convrot.safetensors` (6,9 GB, SHA geprüft) in `/srv/ai/models/comfyui/checkpoints/`.
+- Lizenz: Community License, kommerziell bis 500 000 USD Jahresumsatz erlaubt.
+- Test mit Instrumental-Loop und deutschem Kinderlied, je 44 s. Warm 39 s Rechenzeit. Beleg `benchmarks/ace-music-20261215/`.
+- Noch nicht im KI-Arbeitsplatz als eigener Endpunkt, nur über ComfyUI (Vorlage „ACE Music Flash“).

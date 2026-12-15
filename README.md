@@ -12,6 +12,7 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 
 | Datum | Änderung |
 |---|---|
+| 15.12.2026 | **ACE Music V1 Flash** in ComfyUI: Spielmusik und Lieder (auch Deutsch), 44 s Musik in 39 s ([Test](benchmarks/ace-music-20261215/SUMMARY.md)) |
 | 15.12.2026 | **ComfyUI 0.49.0** im Einsatz: Qwen-Image-Edit 66 s statt 98 s, neu nahtlose Texturen (Seamless Tiling) und ACE Music ([Upgrade](docs/COMFYUI_0_49_UPGRADE.md)) |
 | 15.12.2026 | Getestet, nicht übernommen: **ZAYA1.5-8B** (Coding 23/33, langer Task 0/3) und **Bienenelfe-Mini** (Coding 22/33, GDScript 0/6, aber 250 t/s). `local-coder` bleibt Inkling ([ZAYA](benchmarks/zaya15-20261215/SUMMARY.md), [Bienenelfe](benchmarks/bienenelfe-20261215/SUMMARY.md)) |
 | 15.12.2026 | Test-App **Spracherkennung für Android** (Sherpa-ONNX, offline): Qwen3-ASR 0.6B erkennt deutsche Sätze fehlerfrei, Einzelwörter scheitern bei allen Modellen ([App](apps/spracherkennung-android/README.md), [Emulator-Test](apps/spracherkennung-android/emulator-ergebnisse/ERGEBNIS.md)) |

@@ -1,0 +1,26 @@
+{
+  "spiel-loop": {
+    "ok": true,
+    "wall_s": 72.2,
+    "files": [
+      {
+        "filename": "ace_test_spiel-loop_00001.mp3",
+        "subfolder": "audio",
+        "type": "output"
+      }
+    ],
+    "error": null
+  },
+  "kinderlied-de": {
+    "ok": true,
+    "wall_s": 40.0,
+    "files": [
+      {
+        "filename": "ace_test_kinderlied-de_00001.mp3",
+        "subfolder": "audio",
+        "type": "output"
+      }
+    ],
+    "error": null
+  }
+}
