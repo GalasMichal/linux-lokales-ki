@@ -1,0 +1,17 @@
+STATUS ok
+modell whisper-base
+sprache pl
+ladezeit_ms 835
+ort /data/user/0/de.galas.spracherkennung/files/models/whisper-base
+dateien 8
+mittel_wer 0.5563
+csv /storage/emulated/0/Android/data/de.galas.spracherkennung/files/messungen.csv
+---
+pl-satz-01.wav wer=0.250 erkannt=od siedzi na macie.
+pl-satz-02.wav wer=0.000 erkannt=Dzisiaj świeci słońce.
+pl-satz-03.wav wer=0.200 erkannt=Gdziecko bawi się w ogrodzie.
+pl-wort-01.wav wer=1.000 erkannt=Czerwone
+pl-wort-02.wav wer=0.000 erkannt=Niebieski
+pl-wort-03.wav wer=1.000 erkannt=Rzod!
+pl-wort-04.wav wer=1.000 erkannt=Dzięki.
+pl-wort-05.wav wer=1.000 erkannt=podpok.

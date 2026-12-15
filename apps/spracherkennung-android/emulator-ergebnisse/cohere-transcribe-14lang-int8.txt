@@ -1,0 +1,27 @@
+STATUS ok
+modell cohere-transcribe-14lang-int8
+sprache auto
+ladezeit_ms 3548
+ort /data/user/0/de.galas.spracherkennung/files/models/cohere-transcribe-14lang-int8
+hinweis Cohere ohne Automatik, Sprache kommt aus der WAV-Datei
+dateien 16
+mittel_wer 0.3906
+csv /storage/emulated/0/Android/data/de.galas.spracherkennung/files/messungen.csv
+---
+de-satz-01.wav wer=0.000 erkannt=Die Katze sitzt auf der Matte.
+de-satz-02.wav wer=0.000 erkannt=Heute scheint die Sonne.
+de-satz-03.wav wer=0.000 erkannt=Das Kind spielt im Garten.
+de-wort-01.wav wer=0.000 erkannt=Rot
+de-wort-02.wav wer=1.000 erkannt=Laut.
+de-wort-03.wav wer=1.000 erkannt=Köln.
+de-wort-04.wav wer=1.000 erkannt=Hun?
+de-wort-05.wav wer=0.000 erkannt=Katze
+pl-satz-01.wav wer=0.250 erkannt=Hot Siedzi na Macie.
+pl-satz-02.wav wer=0.000 erkannt=Dzisiaj świeci Słońce.
+pl-satz-03.wav wer=0.000 erkannt=Dziecko bawi się w ogrodzie.
+pl-wort-01.wav wer=0.000 erkannt=Czerwony.
+pl-wort-02.wav wer=0.000 erkannt=Niebieski
+pl-wort-03.wav wer=1.000 erkannt=Rote
+pl-wort-04.wav wer=1.000 erkannt=Tschüss.
+pl-wort-05.wav wer=1.000 erkannt=Talk.
+           TOTAL PSS:   125191            TOTAL RSS:   113400       TOTAL SWAP PSS:    33866

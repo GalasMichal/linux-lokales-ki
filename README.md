@@ -14,6 +14,7 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 |---|---|
 | 15.12.2026 | **ComfyUI 0.49.0** im Einsatz: Qwen-Image-Edit 66 s statt 98 s, neu nahtlose Texturen (Seamless Tiling) und ACE Music ([Upgrade](docs/COMFYUI_0_49_UPGRADE.md)) |
 | 15.12.2026 | Getestet, nicht übernommen: **ZAYA1.5-8B** (Coding 23/33, langer Task 0/3) und **Bienenelfe-Mini** (Coding 22/33, GDScript 0/6, aber 250 t/s). `local-coder` bleibt Inkling ([ZAYA](benchmarks/zaya15-20261215/SUMMARY.md), [Bienenelfe](benchmarks/bienenelfe-20261215/SUMMARY.md)) |
+| 15.12.2026 | Test-App **Spracherkennung für Android** (Sherpa-ONNX, offline): Qwen3-ASR 0.6B erkennt deutsche Sätze fehlerfrei, Einzelwörter scheitern bei allen Modellen ([App](apps/spracherkennung-android/README.md), [Emulator-Test](apps/spracherkennung-android/emulator-ergebnisse/ERGEBNIS.md)) |
 | 10.12.2026 | **llama.cpp b13146** für `local-coder`: Ausgabe **+5–10 %**, VRAM gleich ([Messung](benchmarks/llamacpp-b13146-20261210/SUMMARY.md)) |
 | 05.12.2026 | **Qwen Code 0.29.4** (alle Patches portiert) und **Ollama 0.40.21** ([Update](docs/UPDATE_2026-12-05.md)) |
 | 05.12.2026 | Nachttest **Qwen4-35B-A3B gegen Inkling**: Qwen4 ist robuster, aber auf 16 GB rund dreimal langsamer. Inkling bleibt `local-coder` ([Auswertung](benchmarks/qwen4-20261204/SUMMARY.md)) |
@@ -37,6 +38,7 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 | **ComfyUI** | Bild- und Video-Workflows (FLUX.2, Qwen-Image-2.1, Wan) | `8188` |
 | **KI-Arbeitsplatz** | gemeinsame Oberfläche plus HTTP-API für Bilder, Bearbeitung, Video | `8790` |
 | **KI-TTS (Piper)** | Offline-Sprache auf der CPU (DE/EN/PL/ES/FR/TR) | `8792` |
+| **Spracherkennung (Android)** | Test-App, Erkennung auf dem Gerät mit Sherpa-ONNX (Qwen3-ASR, Cohere, Whisper) | – |
 | **local-tools MCP** | Agent-Werkzeuge: Memory, Wissen, PDF, Browser, Desktop, Bilder, Video, MoE | `8765` |
 
 Alles bindet nur an `127.0.0.1`. Es gibt kein LAN und keinen automatischen Cloud-Fallback. Text- und Bildmodelle teilen sich die GPU **nacheinander**, nie gleichzeitig: Vor einem Bildjob werden Ollama und `local-coder` entladen, ein untätiges ComfyUI wird beendet, wenn der Coder startet.
