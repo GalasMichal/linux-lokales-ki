@@ -1,0 +1,196 @@
+{
+  "ts": "2026-12-15T08:37:05+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "0992b2b8-1df7-4268-afc4-3db7c9b74666",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+  "elapsed_s": 729.067,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "===============\n________________________ test_remove_and_reserve_limits ________________________\n\n    def test_remove_and_reserve_limits() -> None:\n        s = Stock()\n        s.add(\"a\", 2)\n        s.reserve(\"a\", 1)\n        with pytest.raises(OutOfStock):\n            s.reserve(\"a\", 2)\n>       with pytest.raises(OutOfStock):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE OutOfStock\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py:32: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/inventory_reserve/hidden/test_musts.py::test_remove_and_reserve_limits\n1 failed, 5 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'test_visible.py' in zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1 && python3 -m pytest -q test_visible.py (Run existing tests to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "Grep: 'reserve|release|commit|available|OutOfStock|OutOfStock' in zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1 && python -m pytest test_visible.py -v 2>&1 (Run existing tests to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/orders.py' in zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py (Read orders.py content)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1 && python -m pytest test_visible.py -v (Run pytest on test_visible.py to verify all tests pass)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1 && python -m pytest test_visible.py -v (Run pytest again to verify tests pass after adding missing methods)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/coding/inventory_reserve-r1",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 31,
+    "thoughts": 47288,
+    "n_gen": 0,
+    "gpu_util": 92,
+    "vram": 15353
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20356,
+      "swap_used_mib": 7957
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

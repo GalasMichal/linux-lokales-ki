@@ -1,0 +1,180 @@
+{
+  "ts": "2026-12-15T09:08:07+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "ebab0324-ba43-42e1-95ae-a992e0c02263",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/invoice_split-r2",
+  "elapsed_s": 304.262,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'test_visible.py' in zaya15-20261215/zaya15-q8/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/invoice_split-r2 && python3 -m pytest -q test_visible.py 2>&1 (Run existing tests to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "Grep: 'allocate|to_money|line_total|invoice_total' in zaya15-20261215/zaya15-q8/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in zaya15-20261215/zaya15-q8/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/test*.py' in zaya15-20261215/zaya15-q8/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/invoice_split-r2 && python -m pytest test_visible.py -v (Run the visible test to check our changes.)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/invoice_split-r2 && python -m pytest test_visible.py -v (Run tests again after fixing allocate.)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*test*.py' in zaya15-20261215/zaya15-q8/coding",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Grep: 'pytest' in zaya15-20261215/zaya15-q8/coding",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 7,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 7,
+    "tools": 27,
+    "thoughts": 25180,
+    "n_gen": 0,
+    "gpu_util": 93,
+    "vram": 15310
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 18571,
+      "swap_used_mib": 11620
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

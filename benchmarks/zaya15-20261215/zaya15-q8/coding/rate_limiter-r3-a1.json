@@ -1,0 +1,152 @@
+{
+  "ts": "2026-12-15T09:47:17+0100",
+  "task": "rate_limiter",
+  "title": "Token bucket refill and per-key limits",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e88b3154-3335-4fc2-9807-3c88d8f7abbb",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3",
+  "elapsed_s": 130.921,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*rate*limiter*' in zaya15-20261215/zaya15-q8/coding/rate_limiter-r3",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'test_visible.py' in zaya15-20261215/zaya15-q8/coding/rate_limiter-r3",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in zaya15-20261215/zaya15-q8/coding/rate_limiter-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3 && python3 -m pytest -q test_visible.py 2>&1 (Run the test suite to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py 2>&1 (Read limiter.py content)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/registry.py 2>&1 (Read registry.py content)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/registry.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3 && python3 -m pytest -q test_visible.py 2>&1 (Run tests to verify fixes)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/limiter.py 2>&1 (Verify limiter.py changes)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3/registry.py 2>&1 (Verify registry.py changes)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/rate_limiter-r3 && python3 -m pytest -v test_visible.py 2>&1 (Run tests with verbose output)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 7,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 7,
+    "tools": 20,
+    "thoughts": 15716,
+    "n_gen": null,
+    "gpu_util": 94,
+    "vram": 12455
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15860,
+      "swap_used_mib": 13883
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

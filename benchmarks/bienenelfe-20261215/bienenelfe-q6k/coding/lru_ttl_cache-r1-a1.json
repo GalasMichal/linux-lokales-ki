@@ -1,0 +1,140 @@
+{
+  "ts": "2026-12-15T17:34:04+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "623f615a-5f0c-4447-a9fe-e8e3f37b32b1",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1",
+  "elapsed_s": 79.553,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: /home/.../benchmarks/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: /home/.../bienenelfe-q6k/coding/lru_ttl_cache-r1/test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/cache.py (first 60 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1 (first 2000 lines)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1 && python3 -m pytest test_visible.py -v [in /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r1] [timeout: 120000ms] (Run visible tests for lru ttl cache)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 17,
+    "thoughts": 13528,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12551
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20199,
+      "swap_used_mib": 7628
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

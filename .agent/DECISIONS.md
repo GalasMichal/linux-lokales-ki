@@ -285,3 +285,15 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
 - Auto-Memory in `~/.qwen/settings.json` aus (blockiert local-coder; war auch in 0.24.7 an).
 - Compact-State-Ledger für 0.29.1 korrigiert: gekürzte Tool-Ergebnisse („Tool output truncated…“) werden jetzt erkannt. Compact-Lauf danach ohne Doppelaufrufe.
 - Bekannt: 0.29.1 schreibt den zuletzt gewählten Modell-Typ als Standard in die Settings.
+
+## 2026-12-15 — ZAYA1.5-8B und Bienenelfe-Mini getestet, local-coder bleibt Inkling
+
+- Mike: „suche starten und dann alles selber entscheiden und durchführen test etc“. Beide Modelle kamen als Kandidaten vom Scout. Getestet mit demselben Harness wie im Qwen4-Nachttest Lauf 2.
+- **ZAYA1.5-8B-Diffusion Q8_0** auf llama.cpp b13146. Dort läuft es nur autoregressiv.
+  - Ergebnis: Coding 23/33, langer Task 0/3, Apps 0/6, GDScript 3/6, 149 t/s.
+  - Kein Ersatz. Erst neu prüfen, wenn llama.cpp das Diffusions-Decoding kann.
+- **Bienenelfe-Mini Q6_K** auf llama.cpp **b13304** (neu in `/srv/ai/apps/llama.cpp-b13304`, nur für Tests). Der Build b13146 kennt `bienenelfe1` nicht.
+  - Ergebnis: Coding 22/33 in 36 min, GDScript 0/6, 250 t/s.
+  - Kein Coder. Bleibt Kandidat für `local-fast` oder deutsches RAG, das ist aber ungemessen.
+- Modelle liegen unter `/mnt/ai-archive/models/gguf/` (Bienenelfe neu, Qwen4 per Symlink dorthin verschoben, `/` wieder 87 GB frei). ZAYA liegt weiter in `/srv/ai/models/gguf/zaya1.5-8b` (9,5 GB) und kann gelöscht werden.
+- Live-Dienste unverändert.

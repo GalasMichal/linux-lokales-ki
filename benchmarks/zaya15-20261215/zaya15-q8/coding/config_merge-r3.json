@@ -1,0 +1,124 @@
+{
+  "ts": "2026-12-15T08:20:50+0100",
+  "task": "config_merge",
+  "title": "Config merge with env overrides",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "6c0e27dd-074b-47c5-8190-5a4fa0029de5",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/config_merge-r3",
+  "elapsed_s": 81.968,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/coding/config_merge-r3",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'test_visible.py' in zaya15-20261215/zaya15-q8/coding/config_merge-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/config_merge-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/config_merge-r3/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/config_merge-r3/defaults.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/config_merge-r3/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/config_merge-r3 && python3 -m pytest -q test_visible.py 2>&1 (Run existing tests to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/config_merge-r3/validate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/config_merge-r3/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/config_merge-r3 && python3 -m pytest -q test_visible.py 2>&1 (Run tests after modifications)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/config_merge-r3/loader.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/config_merge-r3/validate.py",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 13,
+    "thoughts": 9734,
+    "n_gen": null,
+    "gpu_util": 94,
+    "vram": 12455
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20824,
+      "swap_used_mib": 7453
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

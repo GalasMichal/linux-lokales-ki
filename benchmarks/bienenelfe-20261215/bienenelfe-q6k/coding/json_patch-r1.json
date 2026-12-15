@@ -1,0 +1,172 @@
+{
+  "ts": "2026-12-15T17:27:31+0100",
+  "task": "json_patch",
+  "title": "JSON Patch subset with pointer escaping",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "99d14f90-dc40-4ad2-a3c8-b94115c668a8",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1",
+  "elapsed_s": 88.846,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": false,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "===================== FAILURES ===================================\n_______________________ test_escaped_key_and_no_mutation _______________________\n\n    def test_escaped_key_and_no_mutation() -> None:\n        doc = {\"paths\": {\"a/b\": 1}}\n        out = apply_patch(doc, [{\"op\": \"replace\", \"path\": \"/paths/a~1b\", \"value\": 2}])\n>       assert out == {\"paths\": {\"a/b\": 2}}\nE       AssertionError: assert {'paths': {'a/b': 1}} == {'paths': {'a/b': 2}}\nE         \nE         Differing items:\nE         {'paths': {'a/b': 1}} != {'paths': {'a/b': 2}}\nE         Use -v to get more diff\n\ntest_visible.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_escaped_key_and_no_mutation - AssertionError: as...\n1 failed, 1 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "\": 1, \"j\": 2}, [{\"op\": \"remove\", \"path\": \"/k\"}]) == {\"j\": 2}\nE       AssertionError: assert {'k': 1, 'j': 2} == {'j': 2}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {'k': 1}\nE         Use -v to get more diff\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_pass_to_pass.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_pass_to_pass.py::test_add_key\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_pass_to_pass.py::test_remove_key\n2 failed in 0.03s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "      {'a': [{'x': 0}, {'x': 1}]} != {'a': [{'x': 0}, {'x': 5}]}\nE         Use -v to get more diff\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py:35: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_atomic_failure\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_errors_are_patcherror\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_insert_index_and_nested_no_mutation\n3 failed, 2 passed in 0.02s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1 && python3 -m pytest -q test_visible.py [timeout: 300000ms]",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py (first 30 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/test_visible.py (first 30 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -la /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1 && grep -rn \"apply_patch\" /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1 --include=\"*.py\" [in /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1] (List files and inspect task)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py (first 20 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -v test_visible.py [timeout: 120000ms]",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/json_patch-r1 && python3 -m pytest -q test_visible.py [timeout: 300000ms]",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 25,
+    "thoughts": 15037,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12553
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20874,
+      "swap_used_mib": 7619
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

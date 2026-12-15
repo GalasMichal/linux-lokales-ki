@@ -1,0 +1,148 @@
+{
+  "ts": "2026-12-15T17:12:11+0100",
+  "task": "csv_import",
+  "title": "Contact CSV import with quoting and dedupe",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "84d9dc03-c377-4672-bed4-f53327f881c9",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1",
+  "elapsed_s": 42.56,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".....                                                                    [100%]\n5 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1 (first 1000 lines)",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/model.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/importer.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/model.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/importer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/dedupe.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1/model.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/csv_import-r1 && python3 -m pytest -q test_visible.py [timeout: 120000ms]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 3,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 3,
+    "tools": 19,
+    "thoughts": 6601,
+    "n_gen": null,
+    "gpu_util": 93,
+    "vram": 12477
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 22479,
+      "swap_used_mib": 7512
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

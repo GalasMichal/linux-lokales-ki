@@ -1,0 +1,220 @@
+{
+  "ts": "2026-12-15T17:25:58+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "8e78b74b-0b3d-47eb-978f-a31dc01cd031",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3",
+  "elapsed_s": 349.06,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Shell: ls -R /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3 && echo \"---\"",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py; python3 -m pytest -q test_visible.py [timeout: 120000ms]",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py (first 20 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py (first 80 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/test_visible.py' in bienenelfe-20261215/bienenelfe-q6k/coding",
+      "status": "completed"
+    },
+    {
+      "name": "Grep: 'allocate|largest.?remainder|test_visible' in bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/test_visible.py' in bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/test_visible.py (first 40 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/money.py (first 20 lines)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/allocate.py (first 80 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/money.py' in bienenelfe-20261215/bienenelfe-q6k/coding",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3/money.py (first 20 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/finance*.py' in bienenelfe-20261215/bienenelfe-q6k/coding",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r3 && python3 -m pytest -q test_visible.py [timeout: 120000ms] (run invoice split tests in working directory)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 2,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 37,
+    "thoughts": 26645,
+    "n_gen": 0,
+    "gpu_util": 93,
+    "vram": 15327
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 21161,
+      "swap_used_mib": 7473
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

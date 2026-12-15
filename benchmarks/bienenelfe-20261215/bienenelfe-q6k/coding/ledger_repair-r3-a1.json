@@ -1,0 +1,208 @@
+{
+  "ts": "2026-12-15T17:32:40+0100",
+  "task": "ledger_repair",
+  "title": "Ledger parse, signed balance, report ids",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "eb78b1cb-6b0f-4be6-8caf-e16f1b6711ee",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3",
+  "elapsed_s": 34.443,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/ledger_repair-r3 (first 120 lines)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/.../coding/ledger_repair-r3/ledger_repair-r3/test_visible.py",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/README.md",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/test_visible.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py (first 60 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py (first 80 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-qk/coding/ledger_repair-r3/report.py (first 100 lines)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/report.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3] [timeout: 30000ms]",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/balance.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3/entries.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/ledger_repair-r3]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 5,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 5,
+    "tools": 34,
+    "thoughts": 3425,
+    "n_gen": null,
+    "gpu_util": 59,
+    "vram": 12551
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20173,
+      "swap_used_mib": 7619
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

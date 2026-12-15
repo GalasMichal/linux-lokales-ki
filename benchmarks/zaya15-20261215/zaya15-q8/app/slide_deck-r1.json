@@ -1,0 +1,160 @@
+{
+  "ts": "2026-12-15T11:30:36+0100",
+  "task": "slide_deck",
+  "title": "Self-contained HTML slide deck generator",
+  "core": true,
+  "num_ctx": 131072,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "9bfd9cfd-1860-4cfb-b927-f18182fd5955",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/app/slide_deck-r1",
+  "elapsed_s": 337.176,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.05s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": ".                                                                        [100%]\n1 passed in 0.05s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": " and r[\"h\"] >= 720 * 0.8, (i, r)\n            assert r[\"over\"] == 0, (i, r)\n>           assert r[\"minFont\"] >= 20, (i, r)\nE           AssertionError: (1, {'w': 1280, 'h': 720, 'over': 0, 'minFont': 16})\nE           assert 16 >= 20\n\n/srv/ai/bench-hidden/app_tasks/slide_deck/hidden/test_musts.py:169: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_structure_alt\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_notes_hidden\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_navigation\nFAILED ../../../../../bench-hidden/app_tasks/slide_deck/hidden/test_musts.py::test_layout\n4 failed, 5 passed in 9.27s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/app/slide_deck-r1",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.json*' in zaya15-20261215/zaya15-q8/app/slide_deck-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/app/slide_deck-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/app/slide_deck-r1/content.json",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in zaya15-20261215/zaya15-q8/app/slide_deck-r1",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/app/slide_deck-r1 && python3 -m pytest -q test_visible.py 2>&1 (Run existing tests to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Shell: echo \"hello\" (Simple test command)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '*requirements*' in zaya15-20261215",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'setup.py' in zaya15-20261215",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'pyproject.toml' in zaya15-20261215",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/app/slide_deck-r1 && python3 build_deck.py content.json /tmp/test_deck.html 2>&1 (Run build_deck.py to generate deck)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/app/slide_deck-r1/build_deck.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/app/slide_deck-r1 && python3 build_deck.py content.json /tmp/test_deck.html 2>&1 (Generate test deck)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/app/slide_deck-r1 && python3 -m pytest -q test_visible.py 2>&1 (Run tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 5,
+  "peeked": false,
+  "votes": 8,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 8,
+    "tools": 22,
+    "thoughts": 31238,
+    "n_gen": null,
+    "gpu_util": 95,
+    "vram": 12541
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15596,
+      "swap_used_mib": 12152
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

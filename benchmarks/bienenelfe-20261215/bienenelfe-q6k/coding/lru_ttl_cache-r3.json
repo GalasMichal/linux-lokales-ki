@@ -1,0 +1,124 @@
+{
+  "ts": "2026-12-15T17:36:22+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "dd404f3d-043b-4646-94ce-96b9addba3d4",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3",
+  "elapsed_s": 58.711,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/test_visible.py (first 200 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/cache.py (first 200 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3 && python3 -m pytest -q test_visible.py [timeout: 120000ms]",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/stats.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -v /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/test_visible.py -p no:cacheprovider",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/lru_ttl_cache-r3/test_visible.py [timeout: 120000ms]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 13,
+    "thoughts": 9360,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12535
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 20100,
+      "swap_used_mib": 8260
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

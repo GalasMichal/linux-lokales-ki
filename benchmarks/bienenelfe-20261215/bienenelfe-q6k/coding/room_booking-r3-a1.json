@@ -1,0 +1,132 @@
+{
+  "ts": "2026-12-15T17:45:04+0100",
+  "task": "room_booking",
+  "title": "Room booking overlaps and free slots",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "0e670e89-01e4-40a9-82a4-2ab11709b157",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3",
+  "elapsed_s": 55.217,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -R /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3 [timeout: 60000ms]",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/intervals.py (lines 2-81)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/intervals.py (first 40 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/scheduler.py; echo \"--- intervals.py ---\"; cat /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/intervals.py; echo \"--- test_visible.py ---\"; cat /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/test_visible.py [timeout: 60000ms]",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/scheduler.py (first 60 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -v test_visible.py [in /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3]",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/room_booking-r3] [timeout: 120000ms]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 1,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 15,
+    "thoughts": 8830,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12535
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 19103,
+      "swap_used_mib": 8935
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

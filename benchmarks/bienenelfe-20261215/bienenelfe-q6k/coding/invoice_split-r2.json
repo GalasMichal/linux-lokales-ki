@@ -1,0 +1,176 @@
+{
+  "ts": "2026-12-15T17:20:05+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "07a5b3fd-6908-4635-bab6-85c2c3b77c92",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2",
+  "elapsed_s": 28.186,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "== [Decimal('33....imal('33.33')]\nE         \nE         At index 0 diff: 33.33 != Decimal('33.34')\nE         Use -v to get more diff\n\ntest_visible.py:9: AssertionError\n_______________________________ test_half_up_tax _______________________________\n\n    def test_half_up_tax() -> None:\n>       assert line_total(\"0.25\", \"0.5\") == Decimal(\"0.38\")\nE       AssertionError: assert 0.38 == Decimal('0.38')\nE        +  where 0.38 = line_total('0.25', '0.5')\nE        +  and   Decimal('0.38') = Decimal('0.38')\n\ntest_visible.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_three_way_split_sums - AssertionError: assert [3...\nFAILED test_visible.py::test_half_up_tax - AssertionError: assert 0.38 == Dec...\n2 failed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_half_up_everywhere\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_types\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights0]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights1]\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/invoice_split/hidden/test_musts.py::test_bad_weights[weights2]\n6 failed, 2 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Edit",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2 (first 500 lines)",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/allocate.py (first 200 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/money.py (first 200 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/test_visible.py (first 200 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/invoice.py (first 200 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/invoice.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/money.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/allocate.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/money.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/allocate.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/invoice.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/money.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/test_visible.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/invoice.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/invoice.py (first 20 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/invoice.py (first 50 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/allocate.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2/money.py (first 100 lines)",
+      "status": "completed"
+    },
+    {
+      "name": "Grep: 'allocate|money|invoice|divide' in bienenelfe-20261215/bienenelfe-q6k/coding",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: ls -R /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2 && grep -rn \"def \\|Decimal\\|ROUND\" /srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/invoice_split-r2 --include=*.py [timeout: 30000ms]",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 26,
+    "thoughts": 3004,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12551
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 21397,
+      "swap_used_mib": 7473
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "tool_runtime",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": true
+}

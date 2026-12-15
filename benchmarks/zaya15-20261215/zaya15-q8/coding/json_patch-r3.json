@@ -1,0 +1,128 @@
+{
+  "ts": "2026-12-15T09:27:02+0100",
+  "task": "json_patch",
+  "title": "JSON Patch subset with pointer escaping",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "205d2e1f-e669-4798-8315-3dd80bd19908",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/json_patch-r3",
+  "elapsed_s": 118.339,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": false,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": false,
+      "code": 1,
+      "out": "\"path\": \"/a\"}],\n            [{\"op\": \"add\", \"path\": \"/a/9\", \"value\": 0}],\n            [{\"op\": \"replace\", \"path\": \"/zz\", \"value\": 0}],\n        ):\n>           with pytest.raises(PatchError):\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nE           Failed: DID NOT RAISE PatchError\n\n/home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py:28: Failed\n=========================== short test summary info ============================\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_unescape_order\nFAILED ../../../../../../../home/mike/Projects/Linux Lokales KI/benchmarks/realistic_80k_tasks/json_patch/hidden/test_musts.py::test_errors_are_patcherror\n2 failed, 3 passed in 0.01s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*' in zaya15-20261215/zaya15-q8/coding/json_patch-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/json_patch-r3/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/json_patch-r3/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/json_patch-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/json_patch-r3 && python3 -m pytest -q test_visible.py 2>&1 (Run the visible test to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/json_patch-r3/pointer.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/json_patch-r3/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/json_patch-r3/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cat /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/json_patch-r3/patch.py (Check current patch.py content)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: zaya15-20261215/zaya15-q8/coding/json_patch-r3/patch.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/json_patch-r3 && python3 -m pytest -q test_visible.py 2>&1 (Run tests after fixes)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/coding/json_patch-r3/test_fixes.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 3,
+  "peeked": false,
+  "votes": 6,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 6,
+    "tools": 14,
+    "thoughts": 14226,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12455
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 16416,
+      "swap_used_mib": 12610
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "must_loss",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

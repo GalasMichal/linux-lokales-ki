@@ -1,0 +1,144 @@
+{
+  "ts": "2026-12-15T09:36:10+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "e93bdc12-c6dd-418a-b216-4f5dd7e2b530",
+  "workspace": "/srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+  "elapsed_s": 306.633,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: 'test_visible.py' in zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2 && python3 -m pytest -q test_visible.py (Run existing tests to see failures)",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2 && python3 -m pytest -q test_visible.py (Run tests after cache.py changes)",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2 && python3 -m pytest -q test_visible.py -v (Run tests with verbose output)",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*test*.py' in zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*.py' in zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Grep: 'pytest|test_' in zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '*' in zaya15-20261215/zaya15-q8/coding/lru_ttl_cache-r2",
+      "status": "completed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 4,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 4,
+    "tools": 18,
+    "thoughts": 22215,
+    "n_gen": 0,
+    "gpu_util": 94,
+    "vram": 15230
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15649,
+      "swap_used_mib": 12955
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

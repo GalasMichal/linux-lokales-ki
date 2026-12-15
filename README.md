@@ -12,6 +12,7 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 
 | Datum | Änderung |
 |---|---|
+| 15.12.2026 | Getestet, nicht übernommen: **ZAYA1.5-8B** (Coding 23/33, langer Task 0/3) und **Bienenelfe-Mini** (Coding 22/33, GDScript 0/6, aber 250 t/s). `local-coder` bleibt Inkling ([ZAYA](benchmarks/zaya15-20261215/SUMMARY.md), [Bienenelfe](benchmarks/bienenelfe-20261215/SUMMARY.md)) |
 | 10.12.2026 | **llama.cpp b13146** für `local-coder`: Ausgabe **+5–10 %**, VRAM gleich ([Messung](benchmarks/llamacpp-b13146-20261210/SUMMARY.md)) |
 | 05.12.2026 | **Qwen Code 0.29.4** (alle Patches portiert) und **Ollama 0.40.21** ([Update](docs/UPDATE_2026-12-05.md)) |
 | 05.12.2026 | Nachttest **Qwen4-35B-A3B gegen Inkling**: Qwen4 ist robuster, aber auf 16 GB rund dreimal langsamer. Inkling bleibt `local-coder` ([Auswertung](benchmarks/qwen4-20261204/SUMMARY.md)) |

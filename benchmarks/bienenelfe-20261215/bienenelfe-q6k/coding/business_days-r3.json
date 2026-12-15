@@ -1,0 +1,116 @@
+{
+  "ts": "2026-12-15T17:08:31+0100",
+  "task": "business_days",
+  "title": "Business day math for SLA due dates",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "7b357b96-ace9-403d-8193-337f079303a1",
+  "workspace": "/srv/ai/workspaces/bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3",
+  "elapsed_s": 48.73,
+  "pass": false,
+  "resolved": false,
+  "fail_to_pass": false,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": false,
+      "code": 1,
+      "out": "_____________________ test_due_date_skips_holiday __________________________\n\n    def test_due_date_skips_holiday() -> None:\n        holidays = [date(2026, 12, 25)]\n>       assert due_date(date(2026, 12, 24), 1, holidays) == date(2026, 12, 28)\nE       assert datetime.date(2026, 12, 25) == datetime.date(2026, 12, 28)\nE        +  where datetime.date(2026, 12, 25) = due_date(datetime.date(2026, 12, 24), 1, [datetime.date(2026, 12, 25)])\nE        +    where datetime.date(2026, 12, 24) = date(2026, 12, 24)\nE        +  and   datetime.date(2026, 12, 28) = date(2026, 12, 28)\n\ntest_visible.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_visible.py::test_due_date_skips_holiday - assert datetime.date(20...\n1 failed, 1 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": false
+  },
+  "tools": [
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/README.md",
+      "status": "failed"
+    },
+    {
+      "name": "Glob: '**/*.py' in bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/sla.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [timeout: 120000ms]",
+      "status": "failed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: bienenelfe-20261215/bienenelfe-q6k/coding/business_days-r3/calendar_utils.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile",
+      "status": "failed"
+    },
+    {
+      "name": "Shell",
+      "status": "failed"
+    }
+  ],
+  "tools_failed": 4,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 11,
+    "thoughts": 8447,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 12483
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 23359,
+      "swap_used_mib": 7519
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "agent",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}
