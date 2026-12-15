@@ -1,0 +1,23 @@
+{
+  "image_1024": {
+    "ok": true,
+    "wall_s": 95.4,
+    "runtime_s": 76.715,
+    "error": null,
+    "file": "/mnt/ai-archive/images/inbox/2026-12-15/5413bfc4864f/ki_arbeitsplatz_5413bfc4864f_00001_.png"
+  },
+  "edit_1024": {
+    "ok": true,
+    "wall_s": 98.1,
+    "runtime_s": 98.036,
+    "error": null,
+    "file": "/mnt/ai-archive/images/inbox/2026-12-15/c62186e2bcc1/ki_arbeitsplatz_c62186e2bcc1_00001_.png"
+  },
+  "video_49f": {
+    "ok": false,
+    "wall_s": 2.6,
+    "runtime_s": null,
+    "error": "Nach dem Entladen sind nur 1911 MiB VRAM frei, mindestens 2000 MiB werden gebraucht.",
+    "file": null
+  }
+}

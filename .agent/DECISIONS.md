@@ -297,3 +297,14 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
   - Kein Coder. Bleibt Kandidat für `local-fast` oder deutsches RAG, das ist aber ungemessen.
 - Modelle liegen unter `/mnt/ai-archive/models/gguf/` (Bienenelfe neu, Qwen4 per Symlink dorthin verschoben, `/` wieder 87 GB frei). ZAYA liegt weiter in `/srv/ai/models/gguf/zaya1.5-8b` (9,5 GB) und kann gelöscht werden.
 - Live-Dienste unverändert.
+
+## 2026-12-15 — ComfyUI 0.49.0 produktiv
+
+- Mike: „mach comfy ui“. Installiert wie beim letzten Update parallel: Tree `/srv/ai/apps/ComfyUI-0.49.0`, venv `comfyui-0.49` (Kopie von 0.46 plus requirements, Torch unverändert). 0.46.0 bleibt für den Rollback (`scripts/rollback-comfyui-0.49.0.sh`).
+- Regressionstest über den Arbeitsplatz:
+  - Bild PASS (83 s statt 77 s);
+  - Edit PASS und **66 s statt 98 s**;
+  - Video PASS (188 s).
+
+  Bilder: gleiche Komposition, Details leicht anders. Beleg `docs/COMFYUI_0_49_UPGRADE.md`.
+- Neu nutzbar: Seamless Tiling (Texturen für Godot), ACE Music V1 Flash (Modell nicht geladen), Sparse Attention, Chat-Nodes, Direct3D-V3, BiRefNet-v2.

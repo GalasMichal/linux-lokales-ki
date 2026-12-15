@@ -12,6 +12,7 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 
 | Datum | Änderung |
 |---|---|
+| 15.12.2026 | **ComfyUI 0.49.0** im Einsatz: Qwen-Image-Edit 66 s statt 98 s, neu nahtlose Texturen (Seamless Tiling) und ACE Music ([Upgrade](docs/COMFYUI_0_49_UPGRADE.md)) |
 | 15.12.2026 | Getestet, nicht übernommen: **ZAYA1.5-8B** (Coding 23/33, langer Task 0/3) und **Bienenelfe-Mini** (Coding 22/33, GDScript 0/6, aber 250 t/s). `local-coder` bleibt Inkling ([ZAYA](benchmarks/zaya15-20261215/SUMMARY.md), [Bienenelfe](benchmarks/bienenelfe-20261215/SUMMARY.md)) |
 | 10.12.2026 | **llama.cpp b13146** für `local-coder`: Ausgabe **+5–10 %**, VRAM gleich ([Messung](benchmarks/llamacpp-b13146-20261210/SUMMARY.md)) |
 | 05.12.2026 | **Qwen Code 0.29.4** (alle Patches portiert) und **Ollama 0.40.21** ([Update](docs/UPDATE_2026-12-05.md)) |
@@ -107,7 +108,7 @@ Alle Tests laufen nachts im echten Workflow: Qwen Code als Agent, ein strenger P
 | llama.cpp | **b13146** (offizielles CUDA-Release, nur für `local-coder`) |
 | Ollama | **0.40.21** |
 | Open WebUI | **0.11.4** (Podman, festes Image-Tag) |
-| ComfyUI | **0.46.0** |
+| ComfyUI | **0.49.0** |
 | MCP `local-tools` | **1.8.0**, 34 Tools |
 | TTS | Piper (CPU) hinter `ki-tts` |
 
@@ -264,11 +265,11 @@ Erlaubte Provider sind nur `local-coder` (Standard), `local-fast` und `local-qua
 ### 6. ComfyUI + Bildmodelle
 
 ```bash
-# Tree unter /srv/ai/apps/ComfyUI-0.46.0, venv /srv/ai/venvs/comfyui-0.46 (0.38.0 bleibt für Rollback)
+# Tree unter /srv/ai/apps/ComfyUI-0.49.0, venv /srv/ai/venvs/comfyui-0.49 (0.46.0 bleibt für Rollback)
 # Modelle nach /srv/ai/models/comfyui (extra_model_paths.yaml)
 
 # FLUX.2 [klein] / Qwen-Image-2.1 — Gewichte von Hugging Face / Comfy-Org
-# (Links und Hashes in docs/QWEN_IMAGE_2_1_*.md, docs/COMFYUI_0_38_UPGRADE.md und docs/COMFYUI_0_46_UPGRADE.md)
+# (Links und Hashes in docs/QWEN_IMAGE_2_1_*.md, docs/COMFYUI_0_38_UPGRADE.md, docs/COMFYUI_0_46_UPGRADE.md und docs/COMFYUI_0_49_UPGRADE.md)
 
 ./scripts/download-qwen-image-21.sh   # wenn vorbereitet
 ```
