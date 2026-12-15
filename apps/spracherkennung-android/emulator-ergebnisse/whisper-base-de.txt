@@ -1,0 +1,17 @@
+STATUS ok
+modell whisper-base
+sprache de
+ladezeit_ms 819
+ort /data/user/0/de.galas.spracherkennung/files/models/whisper-base
+dateien 8
+mittel_wer 0.5625
+csv /storage/emulated/0/Android/data/de.galas.spracherkennung/files/messungen.csv
+---
+de-satz-01.wav wer=0.500 erkannt=Die Katze sitzt auf der Matte. Die Katze sitzt
+de-satz-02.wav wer=1.000 erkannt=Heute scheint die Sonne. Heute scheint die Son
+de-satz-03.wav wer=0.000 erkannt=das Kind spielt im Garten.
+de-wort-01.wav wer=1.000 erkannt=Holt
+de-wort-02.wav wer=0.000 erkannt=Blau
+de-wort-03.wav wer=1.000 erkannt=Köl
+de-wort-04.wav wer=0.000 erkannt=Hund
+de-wort-05.wav wer=1.000 erkannt=Katsun

@@ -1,0 +1,26 @@
+STATUS ok
+modell whisper-base
+sprache auto
+ladezeit_ms 580
+ort /data/user/0/de.galas.spracherkennung/files/models/whisper-base
+dateien 16
+mittel_wer 0.6844
+csv /storage/emulated/0/Android/data/de.galas.spracherkennung/files/messungen.csv
+---
+de-satz-01.wav wer=0.500 erkannt=Die Katze sitzt auf der Matte. Die Katze sitzt
+de-satz-02.wav wer=1.000 erkannt=Heute scheint die Sonne. Heute scheint die Son
+de-satz-03.wav wer=0.000 erkannt=das Kind spielt im Garten.
+de-wort-01.wav wer=1.000 erkannt=HOT
+de-wort-02.wav wer=1.000 erkannt=glow
+de-wort-03.wav wer=1.000 erkannt=كيل
+de-wort-04.wav wer=0.000 erkannt=Hund
+de-wort-05.wav wer=1.000 erkannt=カツッ
+pl-satz-01.wav wer=0.250 erkannt=od siedzi na macie.
+pl-satz-02.wav wer=0.000 erkannt=Dzisiaj świeci słońce.
+pl-satz-03.wav wer=0.200 erkannt=Gdziecko bawi się w ogrodzie.
+pl-wort-01.wav wer=1.000 erkannt=Czerwone
+pl-wort-02.wav wer=1.000 erkannt=небеский
+pl-wort-03.wav wer=1.000 erkannt=trovo
+pl-wort-04.wav wer=1.000 erkannt=is.
+pl-wort-05.wav wer=1.000 erkannt=talk.
+           TOTAL PSS:   112451            TOTAL RSS:   242456      TOTAL SWAP (KB):        0

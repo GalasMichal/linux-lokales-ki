@@ -1,0 +1,6 @@
+Erzeugt lokal mit Piper (CPU), dieselben Stimmen wie der Dienst ki-tts.
+Deutsch: de_DE-thorsten-medium
+Polnisch: pl_PL-gosia-medium
+16 kHz, mono, PCM 16 bit, 0,3 s Stille am Ende.
+Der HTTP-Dienst 127.0.0.1:8792 war beim Erzeugen nicht gestartet.
+Kein Cloud-TTS. Keine espeak-Stimme.

@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+app/libs/
+app/src/main/assets/models/
+.idea/
+*.iml
+.cxx/
+captures/

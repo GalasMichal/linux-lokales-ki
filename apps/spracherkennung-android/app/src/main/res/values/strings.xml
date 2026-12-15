@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spracherkennung</string>
+    <string name="modell">Modell</string>
+    <string name="sprache">Sprache</string>
+    <string name="aufnahme_start">Aufnahme starten</string>
+    <string name="aufnahme_stop">Aufnahme stoppen</string>
+    <string name="halten">Halten und sprechen</string>
+    <string name="wav_test">WAV-Dateien testen</string>
+    <string name="erkannt_titel">Erkannter Text</string>
+    <string name="erwartet_titel">Erwarteter Text und Wortfehlerrate</string>
+    <string name="messung_titel">Messwerte</string>
+    <string name="bereit">Modell wählen, dann Mikrofon oder WAV-Test.</string>
+</resources>
