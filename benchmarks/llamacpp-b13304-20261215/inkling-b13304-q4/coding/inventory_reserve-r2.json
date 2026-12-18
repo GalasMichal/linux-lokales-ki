@@ -1,0 +1,124 @@
+{
+  "ts": "2026-12-15T22:45:22+0100",
+  "task": "inventory_reserve",
+  "title": "Stock reservations and atomic orders",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "97a6851a-14a0-4ab4-9ab1-b1983b6811e6",
+  "workspace": "/srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2",
+  "elapsed_s": 33.484,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "...                                                                      [100%]\n3 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "......                                                                   [100%]\n6 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2/errors.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/.../coding/inventory_reserve-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2/stock.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2/orders.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q4/coding/inventory_reserve-r2]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 13,
+    "thoughts": 765,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 14209
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14463,
+      "swap_used_mib": 10779
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

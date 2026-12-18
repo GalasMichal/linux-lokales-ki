@@ -1,0 +1,108 @@
+{
+  "ts": "2026-12-15T23:17:26+0100",
+  "task": "room_booking",
+  "title": "Room booking overlaps and free slots",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 1,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "66e6cf3c-0c25-44a0-bd67-2d4360adf17c",
+  "workspace": "/srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1",
+  "elapsed_s": 25.966,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.01s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file,list_agents",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,edit",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/.../coding/room_booking-r1/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1/intervals.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1/scheduler.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q8/coding/room_booking-r1] (Run visible tests)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 2,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 2,
+    "tools": 9,
+    "thoughts": 156,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15299
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15946,
+      "swap_used_mib": 11045
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

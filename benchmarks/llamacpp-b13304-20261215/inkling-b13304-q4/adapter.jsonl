@@ -1,0 +1,12 @@
+{"ts": "2026-12-15T22:39:26", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:40:02", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:40:35", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:41:41", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:43:48", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:45:15", "model": "bench-llama", "rewrites": [{"via": "tool_call", "from": "write_file", "to": "write_file", "args_from": ["content", "file_path", "record_as_artifact"], "args_to": ["content", "file_path"]}, {"via": "tool_call", "from": "write_file", "to": "write_file", "args_from": ["content", "file_path", "record_as_artifact"], "args_to": ["content", "file_path"]}]}
+{"ts": "2026-12-15T22:47:24", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:47:56", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:48:40", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:53:02", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:56:05", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}
+{"ts": "2026-12-15T22:56:32", "model": "bench-llama", "rewrites": [{"via": "tool_call", "bridge": ["args->arguments", "unnest arguments"]}]}

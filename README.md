@@ -12,6 +12,9 @@ Dieses Repo versioniert Apps, Skripte, Workflows, Patches, Benchmarks und Doku. 
 
 | Datum | Änderung |
 |---|---|
+| 17.12.2026 | Spracherkennung (Android): **Cohere Transcribe 2 Nano** erkennt deutsche und polnische Sätze fehlerfrei bei 0,63 GB RAM (altes Cohere 2,9 GB) ([Emulator-Test](apps/spracherkennung-android/emulator-ergebnisse/2026-12-17/ERGEBNIS.md)) |
+| 15.12.2026 | Wan-Video mit **Sparse Attention** (sol-attn): 58 s statt 84 s, Qualität vergleichbar, noch nicht im Arbeitsplatz ([Test](benchmarks/wan-sparse-20261215/SUMMARY.md)) |
+| 15.12.2026 | **llama.cpp b13304** für `local-coder`: Ausgabe +2–10 %, 300–500 MiB weniger VRAM, Coding unverändert. KV q8_0 bringt nichts ([Messung](benchmarks/llamacpp-b13304-20261215/SUMMARY.md)) |
 | 15.12.2026 | **ACE Music V1 Flash** in ComfyUI: Spielmusik und Lieder (auch Deutsch), 44 s Musik in 39 s ([Test](benchmarks/ace-music-20261215/SUMMARY.md)) |
 | 15.12.2026 | **ComfyUI 0.49.0** im Einsatz: Qwen-Image-Edit 66 s statt 98 s, neu nahtlose Texturen (Seamless Tiling) und ACE Music ([Upgrade](docs/COMFYUI_0_49_UPGRADE.md)) |
 | 15.12.2026 | Getestet, nicht übernommen: **ZAYA1.5-8B** (Coding 23/33, langer Task 0/3) und **Bienenelfe-Mini** (Coding 22/33, GDScript 0/6, aber 250 t/s). `local-coder` bleibt Inkling ([ZAYA](benchmarks/zaya15-20261215/SUMMARY.md), [Bienenelfe](benchmarks/bienenelfe-20261215/SUMMARY.md)) |
@@ -82,6 +85,7 @@ Alle Tests laufen nachts im echten Workflow: Qwen Code als Agent, ein strenger P
   - [llama.cpp-Update](benchmarks/llamacpp-b12953-20261203/SUMMARY.md)
   - [Qwen4-35B-A3B gegen Inkling](benchmarks/qwen4-20261204/SUMMARY.md)
   - [llama.cpp b13146](benchmarks/llamacpp-b13146-20261210/SUMMARY.md)
+  - [llama.cpp b13304 und KV q8_0](benchmarks/llamacpp-b13304-20261215/SUMMARY.md)
 
 | Kanban-App (Inkling, von Grund auf gebaut) | Präsentation (Inkling-Generator) |
 |---|---|
@@ -108,7 +112,7 @@ Alle Tests laufen nachts im echten Workflow: Qwen Code als Agent, ein strenger P
 | Komponente | Version |
 |---|---|
 | Qwen Code | **0.29.4** mit eigenen Patches (ToolSearch-MCP-Alias, Compact State Ledger, …) |
-| llama.cpp | **b13146** (offizielles CUDA-Release, nur für `local-coder`) |
+| llama.cpp | **b13304** (offizielles CUDA-Release, nur für `local-coder`) |
 | Ollama | **0.40.21** |
 | Open WebUI | **0.11.4** (Podman, festes Image-Tag) |
 | ComfyUI | **0.49.0** |
@@ -251,7 +255,7 @@ Erlaubte Provider sind nur `local-coder` (Standard), `local-fast` und `local-qua
 ### 4b. local-coder (Inkling 2 Mini über llama.cpp)
 
 ```bash
-# offizielles CUDA-Release nach /srv/ai/apps/llama.cpp-b13146/llama-b13146 entpacken (inkl. cudart)
+# offizielles CUDA-Release nach /srv/ai/apps/llama.cpp-b13304/llama-b13304 entpacken (inkl. cudart)
 # GGUF nach /srv/ai/models/gguf/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
 ./scripts/deploy-local-coder.sh   # Tool-Adapter :11438 + llama-server :8095 (Start bei Bedarf)
 # Doku: docs/LOCAL_CODER.md

@@ -1,0 +1,49 @@
+zeit,modell,sprache,quelle,ladezeit_ms,audio_ms,erkennungszeit_ms,echtzeitfaktor,pss_kb,apk_bytes,modell_bytes,wer,erwartet,erkannt
+2026-12-17T08:52:59+01:00,qwen3-asr-0.6b-int8,auto,wav:de-satz-01.wav,5015,2009,1158,0.5764,1220427,67466820,1000089910,0.0000,Die Katze sitzt auf der Matte.,Die Katze sitzt auf der Matte.
+2026-12-17T08:53:00+01:00,qwen3-asr-0.6b-int8,auto,wav:de-satz-02.wav,0,1684,1176,0.6983,1220427,67466820,1000089910,0.0000,Heute scheint die Sonne.,Heute scheint die Sonne.
+2026-12-17T08:53:01+01:00,qwen3-asr-0.6b-int8,auto,wav:de-satz-03.wav,0,2020,1041,0.5153,1220427,67466820,1000089910,0.0000,Das Kind spielt im Garten.,Das Kind spielt im Garten.
+2026-12-17T08:53:02+01:00,qwen3-asr-0.6b-int8,auto,wav:de-wort-01.wav,0,1010,728,0.7208,1220427,67466820,1000089910,1.0000,rot,肉。
+2026-12-17T08:53:02+01:00,qwen3-asr-0.6b-int8,auto,wav:de-wort-02.wav,0,1208,898,0.7434,1220427,67466820,1000089910,1.0000,blau,Claro.
+2026-12-17T08:53:03+01:00,qwen3-asr-0.6b-int8,auto,wav:de-wort-03.wav,0,1045,757,0.7244,1220427,67466820,1000089910,1.0000,gelb,Gol.
+2026-12-17T08:53:04+01:00,qwen3-asr-0.6b-int8,auto,wav:de-wort-04.wav,0,1196,735,0.6145,1220427,67466820,1000089910,1.0000,Hund,嗯。
+2026-12-17T08:53:05+01:00,qwen3-asr-0.6b-int8,auto,wav:de-wort-05.wav,0,1022,772,0.7554,1220427,67466820,1000089910,1.0000,Katze,Cute.
+2026-12-17T08:53:06+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-satz-01.wav,0,1835,1088,0.5929,1220427,67466820,1000089910,0.7500,Kot siedzi na macie.,Chod siedzina macie.
+2026-12-17T08:53:07+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-satz-02.wav,0,2113,1123,0.5315,1220427,67466820,1000089910,1.3333,Dzisiaj świeci słońce.,Dziś w świecie słowne.
+2026-12-17T08:53:08+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-satz-03.wav,0,2392,1239,0.5180,1220427,67466820,1000089910,0.0000,Dziecko bawi się w ogrodzie.,Dziecko bawi się w ogrodzie.
+2026-12-17T08:53:09+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-wort-01.wav,0,1127,807,0.7161,1220427,67466820,1000089910,0.0000,czerwony,Czerwony
+2026-12-17T08:53:10+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-wort-02.wav,0,1440,823,0.5715,1220427,67466820,1000089910,0.0000,niebieski,Niebieski.
+2026-12-17T08:53:10+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-wort-03.wav,0,1034,711,0.6876,1220427,67466820,1000089910,1.0000,żółty,The.
+2026-12-17T08:53:11+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-wort-04.wav,0,871,612,0.7026,1220427,67466820,1000089910,1.0000,pies,
+2026-12-17T08:53:12+01:00,qwen3-asr-0.6b-int8,auto,wav:pl-wort-05.wav,0,918,603,0.6569,1220427,67466820,1000089910,1.0000,kot,
+2026-12-17T08:53:27+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-satz-01.wav,1428,2009,4193,2.0871,995827,67466820,913338293,0.0000,Die Katze sitzt auf der Matte.,Die Katze sitzt auf der Matte.
+2026-12-17T08:53:31+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-satz-02.wav,0,1684,3883,2.3058,995827,67466820,913338293,0.0000,Heute scheint die Sonne.,Heute scheint die Sonne.
+2026-12-17T08:53:35+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-satz-03.wav,0,2020,3557,1.7609,995827,67466820,913338293,0.0000,Das Kind spielt im Garten.,Das Kind spielt im Garten.
+2026-12-17T08:53:37+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-wort-01.wav,0,1010,2345,2.3218,995827,67466820,913338293,1.0000,rot,Rood.
+2026-12-17T08:53:39+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-wort-02.wav,0,1208,2362,1.9553,995827,67466820,913338293,1.0000,blau,Claro.
+2026-12-17T08:53:42+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-wort-03.wav,0,1045,2354,2.2526,995827,67466820,913338293,1.0000,gelb,köl.
+2026-12-17T08:53:44+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-wort-04.wav,0,1196,2102,1.7575,995827,67466820,913338293,1.0000,Hund,嗯。
+2026-12-17T08:53:46+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:de-wort-05.wav,0,1022,2085,2.0401,995827,67466820,913338293,1.0000,Katze,Cat.
+2026-12-17T08:53:50+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-satz-01.wav,0,1835,4063,2.2142,995827,67466820,913338293,0.7500,Kot siedzi na macie.,Chod siadź na matce.
+2026-12-17T08:53:55+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-satz-02.wav,0,2113,4647,2.1992,995827,67466820,913338293,0.0000,Dzisiaj świeci słońce.,Dzisiaj świeci słońce.
+2026-12-17T08:53:59+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-satz-03.wav,0,2392,4636,1.9381,995827,67466820,913338293,0.0000,Dziecko bawi się w ogrodzie.,Dziecko bawi się w ogrodzie.
+2026-12-17T08:54:02+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-wort-01.wav,0,1127,2637,2.3398,995827,67466820,913338293,0.0000,czerwony,Czerwony
+2026-12-17T08:54:04+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-wort-02.wav,0,1440,2564,1.7806,995827,67466820,913338293,0.0000,niebieski,Niebieski
+2026-12-17T08:54:07+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-wort-03.wav,0,1034,2115,2.0455,995827,67466820,913338293,1.0000,żółty,Order.
+2026-12-17T08:54:09+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-wort-04.wav,0,871,2093,2.4030,995827,67466820,913338293,1.0000,pies,This.
+2026-12-17T08:54:11+01:00,qwen3-asr-0.6b-int8-rowwise,auto,wav:pl-wort-05.wav,0,918,2081,2.2669,995827,67466820,913338293,1.0000,kot,pop。
+2026-12-17T08:54:22+01:00,cohere-transcribe-2-nano-compact,de,wav:de-satz-01.wav,1993,2009,4329,2.1548,642663,67466820,479961516,0.0000,Die Katze sitzt auf der Matte.,Die Katze sitzt auf der Matte.
+2026-12-17T08:54:24+01:00,cohere-transcribe-2-nano-compact,de,wav:de-satz-02.wav,0,1684,1807,1.0730,642663,67466820,479961516,0.0000,Heute scheint die Sonne.,Heute scheint die Sonne.
+2026-12-17T08:54:26+01:00,cohere-transcribe-2-nano-compact,de,wav:de-satz-03.wav,0,2020,1728,0.8554,642663,67466820,479961516,0.0000,Das Kind spielt im Garten.,Das Kind spielt im Garten.
+2026-12-17T08:54:27+01:00,cohere-transcribe-2-nano-compact,de,wav:de-wort-01.wav,0,1010,1258,1.2455,642663,67466820,479961516,0.0000,rot,Rot.
+2026-12-17T08:54:28+01:00,cohere-transcribe-2-nano-compact,de,wav:de-wort-02.wav,0,1208,1266,1.0480,642663,67466820,479961516,1.0000,blau,Lauf.
+2026-12-17T08:54:29+01:00,cohere-transcribe-2-nano-compact,de,wav:de-wort-03.wav,0,1045,1234,1.1809,642663,67466820,479961516,1.0000,gelb,Kell.
+2026-12-17T08:54:31+01:00,cohere-transcribe-2-nano-compact,de,wav:de-wort-04.wav,0,1196,1218,1.0184,642663,67466820,479961516,0.0000,Hund,Hund.
+2026-12-17T08:54:32+01:00,cohere-transcribe-2-nano-compact,de,wav:de-wort-05.wav,0,1022,1299,1.2710,642663,67466820,479961516,0.0000,Katze,Katze.
+2026-12-17T08:54:34+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-satz-01.wav,0,1835,1755,0.9564,642663,67466820,479961516,0.0000,Kot siedzi na macie.,Kot siedzi na macie.
+2026-12-17T08:54:36+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-satz-02.wav,0,2113,2010,0.9513,642663,67466820,479961516,0.0000,Dzisiaj świeci słońce.,Dzisiaj świeci Słońce.
+2026-12-17T08:54:38+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-satz-03.wav,0,2392,2138,0.8938,642663,67466820,479961516,0.0000,Dziecko bawi się w ogrodzie.,Dziecko bawi się w ogrodzie.
+2026-12-17T08:54:39+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-wort-01.wav,0,1127,1434,1.2724,642663,67466820,479961516,1.0000,czerwony,Czerwone.
+2026-12-17T08:54:41+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-wort-02.wav,0,1440,1437,0.9979,642663,67466820,479961516,0.0000,niebieski,Niebieski.
+2026-12-17T08:54:42+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-wort-03.wav,0,1034,1262,1.2205,642663,67466820,479961516,1.0000,żółty,Rude.
+2026-12-17T08:54:43+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-wort-04.wav,0,871,1166,1.3387,642663,67466820,479961516,1.0000,pies,Jetzt.
+2026-12-17T08:54:45+01:00,cohere-transcribe-2-nano-compact,pl,wav:pl-wort-05.wav,0,918,1261,1.3736,642663,67466820,479961516,1.0000,kot,Gott.

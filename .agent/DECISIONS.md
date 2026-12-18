@@ -316,3 +316,20 @@ Ollama **0.40.3** (Upgrade von 0.35.1) bleibt produktiv; Qwen **0.24.7**-Patches
 - Lizenz: Community License, kommerziell bis 500 000 USD Jahresumsatz erlaubt.
 - Test mit Instrumental-Loop und deutschem Kinderlied, je 44 s. Warm 39 s Rechenzeit. Beleg `benchmarks/ace-music-20261215/`.
 - Noch nicht im KI-Arbeitsplatz als eigener Endpunkt, nur über ComfyUI (Vorlage „ACE Music Flash“).
+
+## 2026-12-15 — local-coder auf llama.cpp b13304, KV bleibt q4_0
+
+- Mike: „1 2 und 4“, also b13304 testen, Wan mit Sparse Attention testen und KV q8_0 prüfen.
+- b13304 mit q4_0: Ausgabe +2–10 %, 300–500 MiB weniger VRAM, Coding 32/33 (b13146: 33/33, Rauschen). Umgestellt sind Unit und `scripts/deploy-local-coder.sh`; die Sicherung liegt in `/srv/ai/backups/`.
+- KV q8_0: Coding 33/33 und damit kein Gewinn, aber 15,2 GB VRAM und bei 28K langsamer. Nicht übernommen.
+- Beleg `benchmarks/llamacpp-b13304-20261215/`.
+- Wan 2.2 mit „Model Sparse Attention“: sol-attn (tau 1.3, `min_tokens` 0) braucht 58 s statt 84 s und liefert vergleichbare Qualität; spark-attn bringt nichts. Noch nicht im Arbeitsplatz-Workflow, Mike soll erst die Videos ansehen. Beleg `benchmarks/wan-sparse-20261215/`.
+
+## 2026-12-17 — Spracherkennung: Cohere Transcribe 2 Nano wird Kandidat für DE/PL
+
+- Mike: „check und wenn was interessantes gleich testen“. Beide Pakete kamen vom Scout am 16.12.: Cohere 2 Nano compact (douinc, 458 MB) und Qwen3-ASR row-wise (sakurasui, 870 MB), beide Apache-2.0. Abgelegt in `/srv/ai/models/stt/`.
+- Emulator `kinder-a16`, ein frischer Prozess je Modell:
+  - Cohere 2 Nano: WER de/pl Sätze 0,00, de-Wörter 0,40, Echtzeit-Faktor 1,18, PSS 0,63 GB.
+  - Qwen3 row-wise: pl-Sätze 0,25 (Original 0,69), aber Echtzeit-Faktor 2,10 statt 0,65 auf x86.
+- In der App sind beide Modelle eingetragen. Cohere erkennt jetzt `*.onnx` und `*.int8.onnx`.
+- Noch nicht in `tools/modelle-laden.sh`. ARM-Messung und Test mit echter Stimme stehen aus.

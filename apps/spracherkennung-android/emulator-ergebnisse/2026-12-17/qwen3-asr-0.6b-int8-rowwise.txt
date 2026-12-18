@@ -1,0 +1,25 @@
+STATUS ok
+modell qwen3-asr-0.6b-int8-rowwise
+sprache auto
+ladezeit_ms 1428
+ort /data/user/0/de.galas.spracherkennung/files/models/qwen3-asr-0.6b-int8-rowwise
+dateien 16
+mittel_wer 0.5469
+csv /storage/emulated/0/Android/data/de.galas.spracherkennung/files/messungen.csv
+---
+de-satz-01.wav wer=0.000 erkannt=Die Katze sitzt auf der Matte.
+de-satz-02.wav wer=0.000 erkannt=Heute scheint die Sonne.
+de-satz-03.wav wer=0.000 erkannt=Das Kind spielt im Garten.
+de-wort-01.wav wer=1.000 erkannt=Rood.
+de-wort-02.wav wer=1.000 erkannt=Claro.
+de-wort-03.wav wer=1.000 erkannt=köl.
+de-wort-04.wav wer=1.000 erkannt=嗯。
+de-wort-05.wav wer=1.000 erkannt=Cat.
+pl-satz-01.wav wer=0.750 erkannt=Chod siadź na matce.
+pl-satz-02.wav wer=0.000 erkannt=Dzisiaj świeci słońce.
+pl-satz-03.wav wer=0.000 erkannt=Dziecko bawi się w ogrodzie.
+pl-wort-01.wav wer=0.000 erkannt=Czerwony
+pl-wort-02.wav wer=0.000 erkannt=Niebieski
+pl-wort-03.wav wer=1.000 erkannt=Order.
+pl-wort-04.wav wer=1.000 erkannt=This.
+pl-wort-05.wav wer=1.000 erkannt=pop。

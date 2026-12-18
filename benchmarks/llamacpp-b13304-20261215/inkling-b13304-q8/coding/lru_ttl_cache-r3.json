@@ -1,0 +1,104 @@
+{
+  "ts": "2026-12-15T23:13:49+0100",
+  "task": "lru_ttl_cache",
+  "title": "LRU eviction and TTL expiry",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 3,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "8f4fd762-fac4-43e2-baff-9800123030bb",
+  "workspace": "/srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q8/coding/lru_ttl_cache-r3",
+  "elapsed_s": 28.713,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": ".......                                                                  [100%]\n7 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command,read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob,edit",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-b13304-20261215/inkling-b13304-q8/coding/lru_ttl_cache-r3",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q8/coding/lru_ttl_cache-r3/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q8/coding/lru_ttl_cache-r3/stats.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/.../coding/lru_ttl_cache-r3/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-b13304-20261215/inkling-b13304-q8/coding/lru_ttl_cache-r3/cache.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: python3 -m pytest -q test_visible.py [in /srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q8/coding/lru_ttl_cache-r3]",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 1,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 1,
+    "tools": 8,
+    "thoughts": 177,
+    "n_gen": null,
+    "gpu_util": 0,
+    "vram": 15335
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 15256,
+      "swap_used_mib": 10957
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}

@@ -81,3 +81,14 @@ Offizielles CUDA-13.5-Release b13146 (sha256 geprüft, cudart im selben Ordner) 
 - VRAM: gleich, 14,5 GB.
 
 Zurück: in `apps/local-coder/systemd/local-coder-server.service` und `scripts/deploy-local-coder.sh` wieder `b12957` eintragen, die Unit nach `~/.config/systemd/user/` kopieren, dann `systemctl --user daemon-reload` und `systemctl --user restart local-coder-server.service`.
+
+## Änderung 15.12.2026: llama.cpp b13146 → b13304
+
+Offizielles CUDA-13.5-Release b13304 unter `/srv/ai/apps/llama.cpp-b13304/llama-b13304`, cudart liegt im selben Ordner. Gegenüber b13146:
+- Ausgabe +2–10 %;
+- 300–500 MiB weniger VRAM;
+- Coding 11×3 unverändert (32–33/33).
+
+KV q8_0 wurde ebenfalls geprüft. Es brachte keinen Gewinn und braucht 15,2 GB VRAM, deshalb bleibt KV q4_0.
+
+Messung: [benchmarks/llamacpp-b13304-20261215/SUMMARY.md](../benchmarks/llamacpp-b13304-20261215/SUMMARY.md). Sicherung der alten Unit: `/srv/ai/backups/local-coder-server.service.bak-20261215-b13146`.

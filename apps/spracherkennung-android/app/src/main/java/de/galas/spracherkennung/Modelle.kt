@@ -27,6 +27,7 @@ data class ModellOrt(
     val bytes: Long,
     val whisperStamm: String? = null,
     val whisperInt8: Boolean = false,
+    val cohereEndung: String = ".int8.onnx",
 )
 
 object Katalog {
@@ -42,6 +43,13 @@ object Katalog {
             info = "Keine Sprachwahl in der Sherpa-API. Deutsch und Polnisch erkennt das Modell selbst.",
         ),
         Modell(
+            id = "qwen3-asr-0.6b-int8-rowwise",
+            anzeige = "Qwen3-ASR 0.6B INT8 row-wise",
+            art = ModellArt.QWEN3,
+            sprachen = listOf(SprachWahl("auto", "Automatisch")),
+            info = "Community-Export (sakurasui): Decoder row-wise int8, lm_head 4 Bit, ~190 MB weniger RAM.",
+        ),
+        Modell(
             id = "cohere-transcribe-14lang-int8",
             anzeige = "Cohere Transcribe 14-lang INT8",
             art = ModellArt.COHERE,
@@ -49,7 +57,17 @@ object Katalog {
                 SprachWahl("de", "Deutsch"),
                 SprachWahl("pl", "Polnisch"),
             ),
-            info = "2.0-nano gibt es nicht als Sherpa-Modell. Sprache muss de oder pl sein.",
+            info = "Sprache muss de oder pl sein.",
+        ),
+        Modell(
+            id = "cohere-transcribe-2-nano-compact",
+            anzeige = "Cohere Transcribe 2 Nano (compact)",
+            art = ModellArt.COHERE,
+            sprachen = listOf(
+                SprachWahl("de", "Deutsch"),
+                SprachWahl("pl", "Polnisch"),
+            ),
+            info = "Community-Export (douinc) von 2.0-nano, 480 MB. Sprache muss de oder pl sein.",
         ),
         Modell(
             id = "whisper-tiny",
@@ -127,11 +145,17 @@ private fun pruefeOrt(
             ModellOrt(wurzel, ausAssets, groesse(assets, wurzel, ausAssets))
         }
         ModellArt.COHERE -> {
-            verlange(assets, wurzel, ausAssets, "encoder.int8.onnx")
-            verlange(assets, wurzel, ausAssets, "encoder.int8.onnx.data")
-            verlange(assets, wurzel, ausAssets, "decoder.int8.onnx")
+            // 14-lang-Export: *.int8.onnx, 2-nano-compact: *.onnx (int4/int8 in den .data-Dateien)
+            val endung = if (existiertDatei(assets, wurzel.trimEnd('/') + "/encoder.int8.onnx", ausAssets)) {
+                ".int8.onnx"
+            } else {
+                ".onnx"
+            }
+            verlange(assets, wurzel, ausAssets, "encoder$endung")
+            verlange(assets, wurzel, ausAssets, "encoder$endung.data")
+            verlange(assets, wurzel, ausAssets, "decoder$endung")
             verlange(assets, wurzel, ausAssets, "tokens.txt")
-            ModellOrt(wurzel, ausAssets, groesse(assets, wurzel, ausAssets))
+            ModellOrt(wurzel, ausAssets, groesse(assets, wurzel, ausAssets), cohereEndung = endung)
         }
         ModellArt.WHISPER -> whisperOrt(assets, wurzel, ausAssets)
     }
@@ -176,8 +200,8 @@ fun erkennerKonfig(modell: Modell, ort: ModellOrt, sprache: String): OfflineReco
         ModellArt.COHERE -> {
             val spracheFest = if (sprache == "de" || sprache == "pl") sprache else "de"
             val cohere = OfflineCohereTranscribeModelConfig()
-            cohere.encoder = "$basis/encoder.int8.onnx"
-            cohere.decoder = "$basis/decoder.int8.onnx"
+            cohere.encoder = "$basis/encoder${ort.cohereEndung}"
+            cohere.decoder = "$basis/decoder${ort.cohereEndung}"
             cohere.language = spracheFest
             cohere.usePunct = true
             cohere.useItn = true

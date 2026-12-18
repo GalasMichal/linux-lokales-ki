@@ -1,0 +1,82 @@
+{
+  "warmup": {
+    "ok": true,
+    "wall_s": 124.1,
+    "files": [
+      {
+        "filename": "wan_sparse_warmup_00002_.mp4",
+        "subfolder": "video",
+        "type": "output",
+        "metadata": {
+          "kind": "video",
+          "width": 704,
+          "height": 1280,
+          "duration": 2.0416666666666665,
+          "fps": 24.0,
+          "frame_count": 49
+        }
+      }
+    ],
+    "error": null
+  },
+  "dicht": {
+    "ok": true,
+    "wall_s": 84.1,
+    "files": [
+      {
+        "filename": "wan_sparse_dicht_00002_.mp4",
+        "subfolder": "video",
+        "type": "output",
+        "metadata": {
+          "kind": "video",
+          "width": 704,
+          "height": 1280,
+          "duration": 2.0416666666666665,
+          "fps": 24.0,
+          "frame_count": 49
+        }
+      }
+    ],
+    "error": null
+  },
+  "spark20": {
+    "ok": true,
+    "wall_s": 86.1,
+    "files": [
+      {
+        "filename": "wan_sparse_spark20_00001_.mp4",
+        "subfolder": "video",
+        "type": "output",
+        "metadata": {
+          "kind": "video",
+          "width": 704,
+          "height": 1280,
+          "duration": 2.0416666666666665,
+          "fps": 24.0,
+          "frame_count": 49
+        }
+      }
+    ],
+    "error": null
+  },
+  "sol13": {
+    "ok": true,
+    "wall_s": 58.0,
+    "files": [
+      {
+        "filename": "wan_sparse_sol13_00001_.mp4",
+        "subfolder": "video",
+        "type": "output",
+        "metadata": {
+          "kind": "video",
+          "width": 704,
+          "height": 1280,
+          "duration": 2.0416666666666665,
+          "fps": 24.0,
+          "frame_count": 49
+        }
+      }
+    ],
+    "error": null
+  }
+}

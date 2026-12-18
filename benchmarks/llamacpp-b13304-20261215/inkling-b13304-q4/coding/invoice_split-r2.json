@@ -1,0 +1,140 @@
+{
+  "ts": "2026-12-15T22:47:16+0100",
+  "task": "invoice_split",
+  "title": "Exact money allocation and tax rounding",
+  "core": true,
+  "num_ctx": 65536,
+  "model": "bench-llama",
+  "reasoning": "medium",
+  "bench_variant": "realistic_80k_default",
+  "protocol_file": null,
+  "run_id": 2,
+  "attempt": 1,
+  "retry_of": null,
+  "sessionId": "57703e3e-7654-47a5-b8f8-ef426fe840d9",
+  "workspace": "/srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2",
+  "elapsed_s": 42.934,
+  "pass": true,
+  "resolved": true,
+  "fail_to_pass": true,
+  "pass_to_pass": true,
+  "musts_ok": true,
+  "score": {
+    "fail_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.01s\n"
+    },
+    "pass_to_pass": {
+      "pass": true,
+      "code": 0,
+      "out": "..                                                                       [100%]\n2 passed in 0.00s\n"
+    },
+    "musts": {
+      "pass": true,
+      "code": 0,
+      "out": "........                                                                 [100%]\n8 passed in 0.00s\n"
+    },
+    "resolved": true
+  },
+  "tools": [
+    {
+      "name": "ToolSearch: select:run_shell_command",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:glob",
+      "status": "completed"
+    },
+    {
+      "name": "Glob: '**/*' in llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:read_file",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "ReadFile: llamacpp-b13304-20261215/.../coding/invoice_split-r2/test_visible.py",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:edit",
+      "status": "completed"
+    },
+    {
+      "name": "ToolSearch: select:write_file",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/money.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "WriteFile: Writing to llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/invoice.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2 && python3 -m pytest -q test_visible.py (Run visible pytest)",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Edit: llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2/allocate.py",
+      "status": "completed"
+    },
+    {
+      "name": "Shell: cd /srv/ai/workspaces/llamacpp-b13304-20261215/inkling-b13304-q4/coding/invoice_split-r2 && python3 -m pytest -q test_visible.py (Re-run visible pytest)",
+      "status": "completed"
+    }
+  ],
+  "tools_failed": 0,
+  "peeked": false,
+  "votes": 7,
+  "vote_log_tail": [],
+  "prompt_error": null,
+  "health": {
+    "active": false,
+    "wait_perm": false,
+    "pending": 0,
+    "votes": 7,
+    "tools": 17,
+    "thoughts": 1696,
+    "n_gen": null,
+    "gpu_util": 45,
+    "vram": 14208
+  },
+  "before": {
+    "mem": {
+      "mem_available_mib": 14189,
+      "swap_used_mib": 10791
+    },
+    "warmup": {
+      "skipped": true
+    }
+  },
+  "empty_start": false,
+  "error_class": "pass",
+  "perm_blocked": false,
+  "productive_local_quality_untouched": true,
+  "turn_aborted": false
+}
